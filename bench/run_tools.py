@@ -254,8 +254,9 @@ def run_target(model, tag, app, unit, lean, chat=chat):
     prompt = build_prompt(app, unit, lean)
     messages = [{"role": "user", "content": prompt}]
     start = time.time(); deadline = start + BUDGET
-    state = {"code": None, "dirty": False, "last_version": start}
+    state = {"code": None, "dirty": False, "last_version": start, "last_result": None}
     versions, turns, ended, nudged = [], [], None, False
+    asked, stale_turns = {}, 0   # identical lookups made so far; turns in a row that only repeated them
 
     def test_now():
         """Builds and runs the current file as a new version; returns what the model is told."""
@@ -269,8 +270,19 @@ def run_target(model, tag, app, unit, lean, chat=chat):
                          "passes": bool(s.get("passes")), "checks": r.get("total"), "failed": r.get("failed"), "coverage": s.get("coverage"),
                          "mutants": None, "real_bugs": None, "no_code": False, "scorer_failed": bool(s.get("scorer_failed"))})
         state["last_version"], state["dirty"] = now, False
+        state["last_result"] = describe(s, app, unit)
         print(tag, unit, f"version {n}", {k: versions[-1][k] for k in ("built", "passes", "checks", "failed", "coverage")}, f"at {(now - start) / 60:.1f} min", flush=True)
-        return describe(s, app, unit)
+        return state["last_result"]
+
+    def lookup(fn, c, args):
+        """A lookup tool, with a guard against asking the identical question over and over."""
+        key = (c["name"], json.dumps(args, sort_keys=True))
+        asked[key] = asked.get(key, 0) + 1
+        if asked[key] >= 3:
+            return (f"You have made this exact call {asked[key]} times and the result does not change. Do not make it again. "
+                    "Use what you already have: submit the test file in a single ```c code block, or look up something different.")
+        out = fn(args, app, unit)
+        return out if asked[key] == 1 else "(You made this exact call before; the result is the same.)\n" + out
 
     while True:
         if time.time() >= deadline:
@@ -297,11 +309,11 @@ def run_target(model, tag, app, unit, lean, chat=chat):
             if args is None:
                 out = "The arguments of that call were not valid JSON. Send the call again."
             elif c["name"] == "list_dir":
-                out = tool_list_dir(args, app, unit)
+                out = lookup(tool_list_dir, c, args)
             elif c["name"] == "read_file":
-                out = tool_read_file(args, app, unit)
+                out = lookup(tool_read_file, c, args)
             elif c["name"] == "search":
-                out = tool_search(args, app, unit)
+                out = lookup(tool_search, c, args)
             elif c["name"] == "edit_test_file":
                 old, new = args.get("old_text"), args.get("new_text")
                 if state["code"] is None:
@@ -316,6 +328,8 @@ def run_target(model, tag, app, unit, lean, chat=chat):
             elif c["name"] == "run_tests":
                 if state["code"] is None:
                     out = "There is no test file yet. Submit the whole file first, in a single ```c code block without a tool call."
+                elif versions and not state["dirty"]:
+                    out = "The test file has not changed since the last run, so the result is the same:\n\n" + state["last_result"]
                 else:
                     out = test_now()
             else:
@@ -324,7 +338,12 @@ def run_target(model, tag, app, unit, lean, chat=chat):
         if r["calls"]:
             msg["tool_calls"] = [{"id": c["id"], "type": "function", "function": {"name": c["name"], "arguments": c["arguments"]}} for c in r["calls"]]
             messages += [msg] + results
+            # a model that answers every warning with the same call again is stuck; stop instead of burning the hour
+            stale_turns = stale_turns + 1 if all(x["content"].startswith("You have made this exact call") for x in results) else 0
+            if stale_turns >= 15:
+                ended = "stuck_repeating"; break
             continue
+        stale_turns = 0
         messages.append(msg)
         code = rm.extract(r["text"])
         if code.strip():  # a whole file in the reply is a submission
