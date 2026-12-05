@@ -102,14 +102,16 @@
   "kind": "drop_assignment",
   "old": "        TimeIndex  = SC_SEQUENCE_IDX_FIRST;",
   "new": "        ;",
-  "nasa": "killed"
+  "nasa": "killed",
+  "unstable": true
  },
  {
   "line": 558,
   "kind": "drop_assignment",
   "old": "        NumSkipped = 0;",
   "new": "        ;",
-  "nasa": "killed"
+  "nasa": "killed",
+  "unstable": true
  },
  {
   "line": 620,

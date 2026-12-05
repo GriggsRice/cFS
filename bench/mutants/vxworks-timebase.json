@@ -46,7 +46,8 @@
   "kind": "drop_assignment",
   "old": "            status = 0;",
   "new": "            ;",
-  "nasa": "survived"
+  "nasa": "survived",
+  "unstable": true
  },
  {
   "line": 247,
@@ -123,7 +124,8 @@
   "kind": "drop_assignment",
   "old": "            i = OSAL_TIMEBASE_REG_WAIT_LIMIT;",
   "new": "            ;",
-  "nasa": "survived"
+  "nasa": "survived",
+  "unstable": true
  },
  {
   "line": 489,
@@ -158,7 +160,8 @@
   "kind": "drop_assignment",
   "old": "        return_code = OS_SUCCESS;",
   "new": "        ;",
-  "nasa": "killed"
+  "nasa": "killed",
+  "unstable": true
  },
  {
   "line": 562,
@@ -172,7 +175,8 @@
   "kind": "drop_assignment",
   "old": "                return_code = OS_SUCCESS;",
   "new": "                ;",
-  "nasa": "killed"
+  "nasa": "killed",
+  "unstable": true
  },
  {
   "line": 566,

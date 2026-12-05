@@ -7,9 +7,12 @@ for tag in sys.argv[1:]:
     for f in sorted(glob.glob(f"{B}/results/{tag}/*/run.json")):
         r = json.load(open(f)); u = r["unit"]; at = r["attempts"]; a = at[-1]
         nasa = json.load(open(f"{B}/results/nasa/{u}.json"))
-        nm = nasa.get("mutants") or [m["nasa"] for m in json.load(open(f"{B}/mutants/{u}.json"))]
-        nk, n = nm.count("killed"), len(nm)
-        k = (a.get("mutants") or []).count("killed") if a.get("passes") else 0
+        ms = json.load(open(f"{B}/mutants/{u}.json"))
+        keep = [i for i, m in enumerate(ms) if not m.get("unstable")]  # planted faults with a repeatable verdict
+        nm = nasa.get("mutants") or [m["nasa"] for m in ms]
+        nk, n = sum(nm[i] == "killed" for i in keep), len(keep)
+        am = a.get("mutants") or []
+        k = sum(am[i] == "killed" for i in keep if i < len(am)) if a.get("passes") else 0
         nr = nasa.get("real_bugs") or {}; mr = (a.get("real_bugs") or {}) if a.get("passes") else {}
         rc = sum(v == "caught" for v in mr.values()); nrc = sum(v == "caught" for v in nr.values())
         s = sum(x.get("seconds") or 0 for x in at); usd = sum(x.get("cost_usd") or 0 for x in at)

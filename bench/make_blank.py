@@ -16,14 +16,21 @@ MARK = "PLACEHOLDER (cFS unit-test evaluation)"
 
 
 def placeholder(app, unit, evaluated):
+    """A test file that builds, links and reports that nothing has been written.
+
+    It has to register one test: a file that uses nothing from UT-Assert does not link, because the linker then takes
+    the application entry point from the OSAL BSP instead of from the test framework.
+    """
     src = rt.target_paths(app, unit)[0] if evaluated else None
     what = (f"the tests for {src} have been removed. Write them in this file." if evaluated
             else "this test file is hidden for the evaluation and is not scored.")
     head = f"/* {MARK}: {what} */\n"
+    body = 'static void Placeholder(void)\n{\n    UtAssert_Failed("No tests have been written for this file");\n}\n\n'
     if app == "osal":
         layer = unit.split("-", 1)[0]
-        return head + f'#include "os-{layer}-coveragetest.h"\n\nvoid Osapi_Test_Setup(void)\n{{\n}}\n\nvoid Osapi_Test_Teardown(void)\n{{\n}}\n\nvoid UtTest_Setup(void)\n{{\n}}\n'
-    return head + '#include "uttest.h"\n\nvoid UtTest_Setup(void)\n{\n}\n'
+        return (head + f'#include "os-{layer}-coveragetest.h"\n\n' + body + "void Osapi_Test_Setup(void)\n{\n}\n\nvoid Osapi_Test_Teardown(void)\n{\n}\n\n"
+                "void UtTest_Setup(void)\n{\n    UtTest_Add(Placeholder, Osapi_Test_Setup, Osapi_Test_Teardown, \"Placeholder\");\n}\n")
+    return head + '#include "utassert.h"\n#include "uttest.h"\n\n' + body + 'void UtTest_Setup(void)\n{\n    UtTest_Add(Placeholder, NULL, NULL, "Placeholder");\n}\n'
 
 
 def main():

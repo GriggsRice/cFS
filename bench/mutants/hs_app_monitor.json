@@ -81,7 +81,8 @@
   "kind": "drop_assignment",
   "old": "        EntryResult = HS_AMTVal_NO_ERR;",
   "new": "        ;",
-  "nasa": "survived"
+  "nasa": "survived",
+  "unstable": true
  },
  {
   "line": 351,

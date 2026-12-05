@@ -11,7 +11,8 @@
   "kind": "drop_assignment",
   "old": "    Status = CFE_SUCCESS;",
   "new": "    ;",
-  "nasa": "survived"
+  "nasa": "survived",
+  "unstable": true
  },
  {
   "line": 90,

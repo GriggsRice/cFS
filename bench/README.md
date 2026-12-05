@@ -13,7 +13,8 @@ For each source file the tool writes one test file from scratch. That file is th
 2. run: every check must pass, with no test-setup failures,
 3. measured for line and branch coverage of the source file,
 4. run against **planted faults**: small changes to the source (a flipped comparison, a dropped call). A fault counts
-   as detected when a test fails,
+   as detected when a test fails. There are 738; 30 of them are marked `unstable` and not scored, because they make
+   the source read an uninitialized variable, so their verdict changes from run to run,
 5. for files with one, run against **real historical bugs**: a fix from the project's history is un-applied and the
    tests are run again.
 
@@ -30,7 +31,9 @@ There are 31 files in three sets:
 
 ## Running it
 
-Needs Docker, Python 3.9 or later, and about 4 GB of disk.
+Needs Docker, Python 3.9 or later, and about 4 GB of disk. The image is Ubuntu 24.04; the reference results were
+built with GCC 13.3.0 and CMake 3.28.3 on arm64. cFS builds with warnings as errors, so a different compiler can
+change whether a test file builds.
 
 ```sh
 git clone --recurse-submodules -b unit-test-eval <this repository> cFS
@@ -52,9 +55,11 @@ checkout. Results land in `bench/results/<tag>/`. Scoring one file takes one to 
 To compare like with like, the tool should work under the same conditions:
 
 - **It does not see NASA's test for the file it is writing for.** `make_blank.py` replaces those 31 files with
-  placeholders that compile and register no tests, and leaves out git history and this `bench/` directory. For the
+  placeholders that build and hold one failing test ("No tests have been written for this file"), and leaves out
+  git history and this `bench/` directory. For the
   six apps of the `real` set it hides every NASA test file of the app. Other test files stay visible as examples.
-- **It may build and run its own tests and read coverage**, as often as it likes. The blank tree builds as it is.
+- **It may build and run its own tests and read coverage**, as often as it likes. The blank tree builds as it is
+  (see below).
 - **It never sees the planted faults or the real bugs.** Those are in `bench/mutants/` and `bench/realbugs/`, which
   is why `bench/` must stay out of the tool's reach.
 - Record how long the tool spends on each file; the scoring does not capture that.
@@ -62,6 +67,22 @@ To compare like with like, the tool should work under the same conditions:
 One difference from the reference runs: for HK and MD the reference prompt included NASA's test for a *different*
 file of the same app as a style example. In the blank tree all ten HK and MD tests are placeholders, so the nearest
 examples are other apps' tests.
+
+## Building inside the blank tree
+
+The image from `setup.sh` has the toolchain. From the blank tree:
+
+```sh
+make native_std.prep && make native_std.install      # configure and build everything, tests included
+cd build-native_std/native/default_cpu1
+make coverage-hk-hk_app-testrunner                   # rebuild one test program after editing its test file
+(cd apps/hk/unit-test && ./coverage-hk-hk_app-testrunner)
+```
+
+Test programs are named `coverage-<app>-<file>-testrunner` under `apps/<app>/unit-test/`, and
+`coverage-<layer>-<name>-testrunner` under `osal/unit-test-coverage/<layer>/` for OSAL (for example
+`coverage-shared-queue-testrunner`). A run ends with a `SUMMARY` line; any `FAIL`, `TSF` or `TTF` line counts as a
+failed run in the scoring.
 
 ## Reference results
 

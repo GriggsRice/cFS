@@ -165,6 +165,7 @@
   "kind": "drop_assignment",
   "old": "    InactiveCount = 0;",
   "new": "    ;",
-  "nasa": "killed"
+  "nasa": "killed",
+  "unstable": true
  }
 ]

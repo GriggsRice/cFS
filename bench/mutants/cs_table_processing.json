@@ -18,7 +18,8 @@
   "kind": "drop_assignment",
   "old": "    EntryName = RefName;",
   "new": "    ;",
-  "nasa": "killed"
+  "nasa": "killed",
+  "unstable": true
  },
  {
   "line": 277,
@@ -53,7 +54,8 @@
   "kind": "drop_call",
   "old": "    memset(&Metrics, 0, sizeof(Metrics));",
   "new": "    ;",
-  "nasa": "killed"
+  "nasa": "killed",
+  "unstable": true
  },
  {
   "line": 396,
@@ -74,7 +76,8 @@
   "kind": "drop_assignment",
   "old": "    Entry = (CS_Def_App_Table_Entry_t *)TblPtr;",
   "new": "    ;",
-  "nasa": "killed"
+  "nasa": "killed",
+  "unstable": true
  },
  {
   "line": 478,
@@ -102,7 +105,8 @@
   "kind": "drop_assignment",
   "old": "        AppNameLen = 0;",
   "new": "        ;",
-  "nasa": "survived"
+  "nasa": "survived",
+  "unstable": true
  },
  {
   "line": 595,
@@ -130,7 +134,8 @@
   "kind": "drop_call",
   "old": "            CS_ExtractNames(DefEntry, TableAppName, sizeof(TableAppName), TableTableName, sizeof(TableTableName));",
   "new": "            ;",
-  "nasa": "killed"
+  "nasa": "killed",
+  "unstable": true
  },
  {
   "line": 657,
@@ -158,7 +163,8 @@
   "kind": "drop_assignment",
   "old": "        Result = CFE_SUCCESS; /* nothing to do */",
   "new": "        ;",
-  "nasa": "killed"
+  "nasa": "killed",
+  "unstable": true
  },
  {
   "line": 921,

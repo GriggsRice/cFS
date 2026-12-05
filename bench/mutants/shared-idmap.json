@@ -81,7 +81,8 @@
   "kind": "drop_assignment",
   "old": "        final_id = token->obj_id;",
   "new": "        ;",
-  "nasa": "killed"
+  "nasa": "killed",
+  "unstable": true
  },
  {
   "line": 902,

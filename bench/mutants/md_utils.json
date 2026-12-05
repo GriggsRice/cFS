@@ -144,14 +144,16 @@
   "kind": "drop_assignment",
   "old": "        IsAligned = false;",
   "new": "        ;",
-  "nasa": "killed"
+  "nasa": "killed",
+  "unstable": true
  },
  {
   "line": 175,
   "kind": "drop_assignment",
   "old": "        IsAligned = false;",
   "new": "        ;",
-  "nasa": "killed"
+  "nasa": "killed",
+  "unstable": true
  },
  {
   "line": 179,
@@ -172,7 +174,8 @@
   "kind": "drop_assignment",
   "old": "            Valid          = true;",
   "new": "            ;",
-  "nasa": "survived"
+  "nasa": "survived",
+  "unstable": true
  },
  {
   "line": 220,

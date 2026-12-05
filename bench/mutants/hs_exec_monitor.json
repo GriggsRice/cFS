@@ -60,7 +60,8 @@
   "kind": "drop_assignment",
   "old": "        EntryResult  = HS_XCTVal_NO_ERR;",
   "new": "        ;",
-  "nasa": "killed"
+  "nasa": "killed",
+  "unstable": true
  },
  {
   "line": 329,

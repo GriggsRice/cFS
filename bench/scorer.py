@@ -133,6 +133,8 @@ def mutation(mutants):
     try:
         for m in mutants:
             assert src[m["line"]] == m["old"]
+            if m.get("unstable"):  # makes the source read an uninitialized variable: the verdict is not repeatable, so it is not scored
+                res.append("unstable"); continue
             open(f"{ROOT}/{SRC_REL}", "w").write("\n".join(src[:m["line"]] + [m["new"]] + src[m["line"] + 1:]))
             built, _ = build()
             if not built:

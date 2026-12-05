@@ -102,7 +102,8 @@
   "kind": "drop_assignment",
   "old": "    dedicated_timebase_id = OS_OBJECT_ID_UNDEFINED;",
   "new": "    ;",
-  "nasa": "killed"
+  "nasa": "killed",
+  "unstable": true
  },
  {
   "line": 395,
@@ -144,7 +145,8 @@
   "kind": "drop_assignment",
   "old": "            list_timecb          = OS_OBJECT_TABLE_GET(OS_timecb_table, listcb_token);",
   "new": "            ;",
-  "nasa": "survived"
+  "nasa": "survived",
+  "unstable": true
  },
  {
   "line": 443,

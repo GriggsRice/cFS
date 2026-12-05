@@ -31,6 +31,13 @@ def find(d, app, unit):
     return None
 
 
+def planted(unit, verdicts):
+    """Detected and total planted faults, leaving out the ones marked unstable."""
+    ms = json.load(open(os.path.join(rm.BENCH, "mutants", f"{unit}.json")))
+    keep = [i for i, m in enumerate(ms) if not m.get("unstable")]
+    return f"{sum(verdicts[i] == 'killed' for i in keep if i < len(verdicts))}/{len(keep)}"
+
+
 def nasa(units):
     for app, unit in TARGETS:
         if units and unit not in units:
@@ -43,7 +50,7 @@ def nasa(units):
         p = subprocess.run(cmd, capture_output=True, text=True)
         s = json.load(open(out)) if p.returncode == 0 and os.path.exists(out) else {}
         m = s.get("mutants") or []
-        print(f"nasa {unit:22s} passes {s.get('passes')}  planted {m.count('killed')}/{len(m)}  real {s.get('real_bugs')}" if s else f"nasa {unit}: scorer failed: {(p.stdout + p.stderr)[-400:]}", flush=True)
+        print(f"nasa {unit:22s} passes {s.get('passes')}  planted {planted(unit, m)}  real {s.get('real_bugs')}" if s else f"nasa {unit}: scorer failed: {(p.stdout + p.stderr)[-400:]}", flush=True)
 
 
 def main():
@@ -70,7 +77,7 @@ def main():
              "no_code": False, "scorer_failed": bool(s.get("scorer_failed"))}
         json.dump({"model": tag, "app": app, "unit": unit, "source": os.path.relpath(found, d), "attempts": [a]}, open(os.path.join(out, "run.json"), "w"), indent=1)
         m = a["mutants"] or []
-        print(f"{unit:22s} built {a['built']}  passes {a['passes']}  coverage {a['coverage']}  planted {m.count('killed')}/{len(m)}  real {a['real_bugs']}", flush=True)
+        print(f"{unit:22s} built {a['built']}  passes {a['passes']}  coverage {a['coverage']}  planted {planted(unit, m)}  real {a['real_bugs']}", flush=True)
     if missing:
         print(f"\nno test file found for {len(missing)} files: {' '.join(missing)}")
     subprocess.run([sys.executable, os.path.join(rm.BENCH, "tabulate.py"), tag])
