@@ -1,0 +1,19 @@
+diff --git a/fsw/src/ds_app.c b/fsw/src/ds_app.c
+index 4f7ed7b..46e6f46 100644
+--- a/fsw/src/ds_app.c
++++ b/fsw/src/ds_app.c
+@@ -115,13 +115,11 @@ void DS_AppMain(void)
+         else if (Result == CFE_SB_TIME_OUT)
+         {
+             /*
+-             * Process data storage file age limits and check for
+-             * table updates.  This is usually done during the
++             * Check for table updates.  This is usually done during the
+              * housekeeping cycle, but if housekeeping requests are
+              * coming at a rate slower than 1Hz, we perform the operations
+              * here.
+              */
+-            DS_FileTestAge(DS_SECS_PER_TIMEOUT);
+             DS_TableManageDestFile();
+             DS_TableManageFilter();
+         }

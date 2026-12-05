@@ -1,0 +1,102 @@
+{
+ "model": "lmstudio-community/qwen4-35b-a3b",
+ "app": "ds",
+ "unit": "ds_app",
+ "prompt_chars": 179162,
+ "attempts": [
+  {
+   "seconds": 264.5,
+   "first_s": 41.4,
+   "input_tokens": 45776,
+   "output_tokens": 16973,
+   "finish": "stop",
+   "reasoning_chars": 41326,
+   "test_lines": 513,
+   "built": false,
+   "passes": false,
+   "checks": null,
+   "failed": null,
+   "coverage": null,
+   "mutants": null,
+   "real_bugs": null,
+   "no_code": false,
+   "scorer_failed": false
+  },
+  {
+   "seconds": 102.0,
+   "first_s": 6.6,
+   "input_tokens": 52771,
+   "output_tokens": 7198,
+   "finish": "stop",
+   "reasoning_chars": 5858,
+   "test_lines": 503,
+   "built": true,
+   "passes": false,
+   "checks": 158,
+   "failed": 5,
+   "coverage": {
+    "lines": 100.0,
+    "branches_taken": 100.0,
+    "branches_executed": 100.0
+   },
+   "mutants": null,
+   "real_bugs": null,
+   "no_code": false,
+   "scorer_failed": false
+  },
+  {
+   "seconds": 232.1,
+   "first_s": 5.8,
+   "input_tokens": 58765,
+   "output_tokens": 16819,
+   "finish": "stop",
+   "reasoning_chars": 40239,
+   "test_lines": 516,
+   "built": true,
+   "passes": true,
+   "checks": 166,
+   "failed": 0,
+   "coverage": {
+    "lines": 100.0,
+    "branches_taken": 100.0,
+    "branches_executed": 100.0
+   },
+   "mutants": [
+    "killed",
+    "killed",
+    "survived",
+    "killed",
+    "survived",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "survived",
+    "killed",
+    "survived",
+    "killed",
+    "survived",
+    "survived",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed"
+   ],
+   "real_bugs": {
+    "ds-7e51471": "caught",
+    "ds-2dddd70": "caught",
+    "ds-8dbe4a6": "missed",
+    "ds-7d91157": "caught"
+   },
+   "no_code": false,
+   "scorer_failed": false
+  }
+ ]
+}

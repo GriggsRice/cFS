@@ -1,0 +1,46 @@
+{
+ "app": "ds",
+ "unit": "ds_app",
+ "bugs": [
+  {
+   "id": "ds-7e51471",
+   "commit": "7e514715fd82b505d07e9a0435e5b3494702781e",
+   "date": "2026-11-12",
+   "subject": "Issue nasa/DS#155, use RunStatus to guard fatal exit diagnostics",
+   "file": "fsw/src/ds_app.c",
+   "patch": "/bench/realbugs/patches/ds-7e51471.patch",
+   "fuzzy": false,
+   "nasa_app_level": "catch"
+  },
+  {
+   "id": "ds-2dddd70",
+   "commit": "2dddd70d20e5561007eda96886890cb6888616d5",
+   "date": "2024-07-23",
+   "subject": "Issue nasa/DS#155, Prevent DS app exit on CFE_SB_NO_MESSAGE",
+   "file": "fsw/src/ds_app.c",
+   "patch": "/bench/realbugs/patches/ds-2dddd70.patch",
+   "fuzzy": false,
+   "nasa_app_level": "catch"
+  },
+  {
+   "id": "ds-8dbe4a6",
+   "commit": "8dbe4a60629a1558d902865e7711a496d3ac94b0",
+   "date": "2023-03-22",
+   "subject": "Fix #93, Remove file age check bug",
+   "file": "fsw/src/ds_app.c",
+   "patch": "/bench/realbugs/patches/ds-8dbe4a6.patch",
+   "fuzzy": false,
+   "nasa_app_level": "miss"
+  },
+  {
+   "id": "ds-7d91157",
+   "commit": "7d91157622c0d8735e066da6d2052c03461c9f8b",
+   "date": "2023-03-04",
+   "subject": "Fix #85, Change EVS_Register failure from SendEvent to WriteToSysLog",
+   "file": "fsw/src/ds_app.c",
+   "patch": "/bench/realbugs/patches/ds-7d91157.patch",
+   "fuzzy": true,
+   "nasa_app_level": "catch"
+  }
+ ]
+}

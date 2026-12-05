@@ -1,0 +1,16 @@
+{
+ "app": "cs",
+ "unit": "cs_compute",
+ "bugs": [
+  {
+   "id": "cs-8e58df7",
+   "commit": "8e58df7f39e3f63c62d46df74d57e4fae4b3935d",
+   "date": "2026-11-18",
+   "subject": "Issue nasa/CS#20, app checksum handling after restart (#157)",
+   "file": "fsw/src/cs_compute.c",
+   "patch": "/bench/realbugs/patches/cs-8e58df7.patch",
+   "fuzzy": false,
+   "nasa_app_level": "catch"
+  }
+ ]
+}

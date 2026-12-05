@@ -1,0 +1,198 @@
+[
+ {
+  "line": 124,
+  "kind": "operator",
+  "old": "    if (usecs < 1000000)",
+  "new": "    if (usecs <= 1000000)",
+  "nasa": "survived"
+ },
+ {
+  "line": 131,
+  "kind": "drop_assignment",
+  "old": "        time_spec->tv_sec  = usecs / 1000000;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 179,
+  "kind": "operator",
+  "old": "        if (ret == OK && signo == impl->assigned_signal)",
+  "new": "        if (ret != OK && signo == impl->assigned_signal)",
+  "nasa": "killed"
+ },
+ {
+  "line": 184,
+  "kind": "drop_assignment",
+  "old": "                tick_time        = impl->configured_start_time;",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 185,
+  "kind": "drop_assignment",
+  "old": "                impl->reset_flag = false;",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 215,
+  "kind": "operator",
+  "old": "        if (local->assigned_signal == 0)",
+  "new": "        if (local->assigned_signal != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 218,
+  "kind": "drop_assignment",
+  "old": "            status = 0;",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 247,
+  "kind": "drop_assignment",
+  "old": "            local->timer_state = OS_TimerRegState_SUCCESS;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 310,
+  "kind": "drop_assignment",
+  "old": "    OS_ClockAccuracyNsec = (1000000000 + (OS_SharedGlobalVars.TicksPerSecond / 2)) / OS_SharedGlobalVars.TicksPerSecond;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 346,
+  "kind": "drop_assignment",
+  "old": "    return_code = OS_SUCCESS;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 354,
+  "kind": "drop_assignment",
+  "old": "    local->handler_mutex   = (SEM_ID)0;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 355,
+  "kind": "drop_assignment",
+  "old": "    local->host_timerid    = 0;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 397,
+  "kind": "operator",
+  "old": "        if (local->assigned_signal == 0)",
+  "new": "        if (local->assigned_signal != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 400,
+  "kind": "drop_call",
+  "old": "            OS_DEBUG(\"No free RT signals to use for simulated time base\\n\");",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 424,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 434,
+  "kind": "operator",
+  "old": "        if (local->handler_mutex == (SEM_ID)0)",
+  "new": "        if (local->handler_mutex != (SEM_ID)0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 472,
+  "kind": "drop_call",
+  "old": "            OS_DEBUG(\"taskSpawn() - vxWorks errno: %d\\n\", errno);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 488,
+  "kind": "drop_assignment",
+  "old": "            i = OSAL_TIMEBASE_REG_WAIT_LIMIT;",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 489,
+  "kind": "operator",
+  "old": "            while (local->timer_state == OS_TimerRegState_INIT && i > 0)",
+  "new": "            while (local->timer_state != OS_TimerRegState_INIT && i > 0)",
+  "nasa": "survived"
+ },
+ {
+  "line": 501,
+  "kind": "drop_call",
+  "old": "                OS_DEBUG(\"Error during timer registration\\n\");",
+  "new": "                ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 503,
+  "kind": "drop_assignment",
+  "old": "                return_code = OS_TIMER_ERR_INTERNAL;",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 527,
+  "kind": "operator",
+  "old": "    if (local->assigned_signal <= 0)",
+  "new": "    if (local->assigned_signal < 0)",
+  "nasa": "survived"
+ },
+ {
+  "line": 530,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_SUCCESS;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 562,
+  "kind": "operator",
+  "old": "            if (status == OK)",
+  "new": "            if (status != OK)",
+  "nasa": "killed"
+ },
+ {
+  "line": 564,
+  "kind": "drop_assignment",
+  "old": "                return_code = OS_SUCCESS;",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 566,
+  "kind": "drop_assignment",
+  "old": "                local->configured_start_time = (timeout.it_value.tv_sec * 1000000) + (timeout.it_value.tv_nsec / 1000);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 570,
+  "kind": "operator",
+  "old": "                if (local->configured_start_time != start_time)",
+  "new": "                if (local->configured_start_time == start_time)",
+  "nasa": "survived"
+ },
+ {
+  "line": 633,
+  "kind": "drop_call",
+  "old": "    taskDelete(local->handler_task);",
+  "new": "    ;",
+  "nasa": "survived"
+ }
+]

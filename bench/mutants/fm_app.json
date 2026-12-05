@@ -1,0 +1,177 @@
+[
+ {
+  "line": 71,
+  "kind": "drop_call",
+  "old": "    CFE_ES_PerfLogEntry(FM_APPMAIN_PERF_ID);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 81,
+  "kind": "operator",
+  "old": "    if (Result != CFE_SUCCESS)",
+  "new": "    if (Result == CFE_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 86,
+  "kind": "drop_assignment",
+  "old": "        RunStatus = CFE_ES_RunStatus_APP_ERROR;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 95,
+  "kind": "drop_call",
+  "old": "        CFE_ES_PerfLogExit(FM_APPMAIN_PERF_ID);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 98,
+  "kind": "drop_assignment",
+  "old": "        Result = CFE_SB_ReceiveBuffer(&BufPtr, FM_AppData.CmdPipe, FM_SB_TIMEOUT);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 101,
+  "kind": "drop_call",
+  "old": "        CFE_ES_PerfLogEntry(FM_APPMAIN_PERF_ID);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 103,
+  "kind": "operator",
+  "old": "        if (Result == CFE_SUCCESS)",
+  "new": "        if (Result != CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 105,
+  "kind": "operator",
+  "old": "            if (BufPtr != NULL)",
+  "new": "            if (BufPtr == NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 108,
+  "kind": "drop_call",
+  "old": "                FM_TaskPipe(BufPtr);",
+  "new": "                ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 118,
+  "kind": "drop_assignment",
+  "old": "                RunStatus = CFE_ES_RunStatus_APP_ERROR;",
+  "new": "                ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 121,
+  "kind": "operator",
+  "old": "        else if (Result != CFE_SB_TIME_OUT && Result != CFE_SB_NO_MESSAGE)",
+  "new": "        else if (Result != CFE_SB_TIME_OUT || Result != CFE_SB_NO_MESSAGE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 130,
+  "kind": "drop_assignment",
+  "old": "            RunStatus = CFE_ES_RunStatus_APP_ERROR;",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 145,
+  "kind": "drop_call",
+  "old": "    CFE_ES_WriteToSysLog(\"FM application terminating: result = 0x%08X\\n\", (unsigned int)Result);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 150,
+  "kind": "drop_call",
+  "old": "    CFE_ES_PerfLogExit(FM_APPMAIN_PERF_ID);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 173,
+  "kind": "drop_call",
+  "old": "    CFE_MSG_Init(CFE_MSG_PTR(FM_AppData.HkTlm.TelemetryHeader), CFE_SB_ValueToMsgId(FM_HK_TLM_MID), sizeof(FM_HkTlm_t));",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 178,
+  "kind": "operator",
+  "old": "    if (Result != CFE_SUCCESS)",
+  "new": "    if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 180,
+  "kind": "drop_call",
+  "old": "        CFE_ES_WriteToSysLog(\"FM App: Error registering for Event Services, RC = 0x%08X\\n\", (unsigned int)Result);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 185,
+  "kind": "drop_assignment",
+  "old": "        Result = CFE_SB_CreatePipe(&FM_AppData.CmdPipe, FM_APP_PIPE_DEPTH, FM_APP_PIPE_NAME);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 186,
+  "kind": "operator",
+  "old": "        if (Result != CFE_SUCCESS)",
+  "new": "        if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 197,
+  "kind": "drop_assignment",
+  "old": "            Result = CFE_SB_Subscribe(CFE_SB_ValueToMsgId(FM_SEND_HK_MID), FM_AppData.CmdPipe);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 211,
+  "kind": "operator",
+  "old": "    if (Result == CFE_SUCCESS)",
+  "new": "    if (Result != CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 214,
+  "kind": "drop_assignment",
+  "old": "        Result = CFE_SB_Subscribe(CFE_SB_ValueToMsgId(FM_CMD_MID), FM_AppData.CmdPipe);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 216,
+  "kind": "operator",
+  "old": "        if (Result != CFE_SUCCESS)",
+  "new": "        if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 229,
+  "kind": "operator",
+  "old": "            if (Result != CFE_SUCCESS)",
+  "new": "            if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 254,
+  "kind": "drop_call",
+  "old": "    FM_CompressionService_Init();",
+  "new": "    ;",
+  "nasa": "survived"
+ }
+]

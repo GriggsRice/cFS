@@ -1,0 +1,58 @@
+{
+ "app": "osal",
+ "unit": "vxworks-timebase",
+ "candidate": "nasa",
+ "started": "2026-12-05 15:46:16",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 30,
+  "passed": 30,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": ""
+ },
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 100.0,
+  "branches_executed": 100.0
+ },
+ "mutants": [
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "survived",
+  "killed",
+  "survived",
+  "survived",
+  "killed",
+  "survived",
+  "survived",
+  "killed",
+  "survived",
+  "survived",
+  "survived",
+  "survived",
+  "killed",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "survived",
+  "survived"
+ ],
+ "real_bugs": {
+  "osal-c8b9301": "caught",
+  "osal-bb2f5a2": "caught"
+ },
+ "seconds": 41.1
+}

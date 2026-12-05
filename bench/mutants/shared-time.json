@@ -1,0 +1,177 @@
+[
+ {
+  "line": 110,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(timer_id);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 119,
+  "kind": "operator",
+  "old": "    if (objtype == OS_OBJECT_TYPE_OS_TIMEBASE)",
+  "new": "    if (objtype != OS_OBJECT_TYPE_OS_TIMEBASE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 131,
+  "kind": "operator",
+  "old": "    if (return_code != OS_SUCCESS)",
+  "new": "    if (return_code == OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 170,
+  "kind": "drop_assignment",
+  "old": "            timecb->next_cb = OS_ObjectIdFromToken(&listcb_token);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 176,
+  "kind": "drop_assignment",
+  "old": "                list_timecb->prev_cb = OS_ObjectIdFromToken(&timecb_token);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 178,
+  "kind": "drop_assignment",
+  "old": "                list_timecb->next_cb = OS_ObjectIdFromToken(&timecb_token);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 184,
+  "kind": "drop_call",
+  "old": "        OS_TimeBaseUnlock_Impl(&timebase_token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 191,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&timebase_token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 249,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(timer_id);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 289,
+  "kind": "drop_call",
+  "old": "        OS_TimeBaseDelete(timebase_ref_id);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 315,
+  "kind": "operator",
+  "old": "    ARGCHECK(start_time < (UINT32_MAX / 2), OS_TIMER_ERR_INVALID_ARGS);",
+  "new": "    ARGCHECK(start_time <= (UINT32_MAX / 2), OS_TIMER_ERR_INVALID_ARGS);",
+  "nasa": "survived"
+ },
+ {
+  "line": 316,
+  "kind": "drop_call",
+  "old": "    ARGCHECK(interval_time < (UINT32_MAX / 2), OS_TIMER_ERR_INVALID_ARGS);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 338,
+  "kind": "drop_assignment",
+  "old": "            dedicated_timebase_id = OS_ObjectIdFromToken(&timecb->timebase_token);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 362,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS && OS_ObjectIdDefined(dedicated_timebase_id))",
+  "new": "    if (return_code != OS_SUCCESS && OS_ObjectIdDefined(dedicated_timebase_id))",
+  "nasa": "survived"
+ },
+ {
+  "line": 387,
+  "kind": "drop_assignment",
+  "old": "    dedicated_timebase_id = OS_OBJECT_ID_UNDEFINED;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 395,
+  "kind": "operator",
+  "old": "    if (objtype == OS_OBJECT_TYPE_OS_TIMEBASE)",
+  "new": "    if (objtype != OS_OBJECT_TYPE_OS_TIMEBASE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 401,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 406,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdTransferToken(&timecb->timebase_token, &timebase_token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 408,
+  "kind": "drop_call",
+  "old": "        OS_TimeBaseLock_Impl(&timecb->timebase_token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 434,
+  "kind": "operator",
+  "old": "            == OS_SUCCESS)",
+  "new": "            != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 442,
+  "kind": "drop_assignment",
+  "old": "            list_timecb          = OS_OBJECT_TABLE_GET(OS_timecb_table, listcb_token);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 443,
+  "kind": "drop_assignment",
+  "old": "            list_timecb->prev_cb = timecb->prev_cb;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 458,
+  "kind": "drop_call",
+  "old": "    OS_ObjectIdRelease(&timebase_token);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 517,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(timer_prop);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 540,
+  "kind": "drop_assignment",
+  "old": "        timer_prop->interval_time = (uint32)timecb->interval_time;",
+  "new": "        ;",
+  "nasa": "killed"
+ }
+]

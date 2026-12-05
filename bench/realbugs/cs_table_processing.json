@@ -1,0 +1,16 @@
+{
+ "app": "cs",
+ "unit": "cs_table_processing",
+ "bugs": [
+  {
+   "id": "cs-390e87a",
+   "commit": "390e87a22587750b3cc7b7a2b05ce33c64c41729",
+   "date": "2026-03-31",
+   "subject": "Fix #32, adjust buffer termination",
+   "file": "fsw/src/cs_table_processing.c",
+   "patch": "/bench/realbugs/patches/cs-390e87a.patch",
+   "fuzzy": false,
+   "nasa_app_level": "miss"
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+[
+ {
+  "line": 57,
+  "kind": "drop_call",
+  "old": "        CFE_ES_WriteToSysLog(\"MD:Application Init Failed,RC=%08x\\n\", (unsigned int)Status);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 58,
+  "kind": "drop_assignment",
+  "old": "        MD_AppData.RunStatus = CFE_ES_RunStatus_APP_ERROR;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 62,
+  "kind": "operator",
+  "old": "    while (CFE_ES_RunLoop(&MD_AppData.RunStatus) == true)",
+  "new": "    while (CFE_ES_RunLoop(&MD_AppData.RunStatus) == false)",
+  "nasa": "killed"
+ },
+ {
+  "line": 65,
+  "kind": "operator",
+  "old": "        for (TblIndex = 0; TblIndex < MD_INTERFACE_NUM_DWELL_TABLES; TblIndex++)",
+  "new": "        for (TblIndex = 0; TblIndex < MD_INTERFACE_NUM_DWELL_TABLES; TblIndex--)",
+  "nasa": "survived"
+ },
+ {
+  "line": 89,
+  "kind": "drop_assignment",
+  "old": "            MD_AppData.RunStatus = CFE_ES_RunStatus_APP_ERROR;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 126,
+  "kind": "drop_call",
+  "old": "    MD_InitControlStructures();",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 154,
+  "kind": "operator",
+  "old": "    if (Status == CFE_SUCCESS)",
+  "new": "    if (Status != CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 185,
+  "kind": "drop_call",
+  "old": "        strncpy(DwellControlPtr->Signature, \"\", MD_INTERFACE_SIGNATURE_FIELD_LENGTH);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 211,
+  "kind": "drop_assignment",
+  "old": "        MD_AppData.MD_DwellPkt[TblIndex].Payload.Signature[0] = '\\0';",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 262,
+  "kind": "operator",
+  "old": "    if (Status == CFE_SUCCESS)",
+  "new": "    if (Status != CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 286,
+  "kind": "operator",
+  "old": "    bool                 TableInitValidFlag = true; /* for all tables so far*/",
+  "new": "    bool                 TableInitValidFlag = false; ",
+  "nasa": "killed"
+ },
+ {
+  "line": 297,
+  "kind": "operator",
+  "old": "    for (TblIndex = 0; (TblIndex < MD_INTERFACE_NUM_DWELL_TABLES) && (TableInitValidFlag == true); TblIndex++)",
+  "new": "    for (TblIndex = 0; (TblIndex < MD_INTERFACE_NUM_DWELL_TABLES) || (TableInitValidFlag == true); TblIndex++)",
+  "nasa": "killed"
+ },
+ {
+  "line": 315,
+  "kind": "operator",
+  "old": "            TableInitValidFlag = false;",
+  "new": "            TableInitValidFlag = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 324,
+  "kind": "operator",
+  "old": "        if (Status < 0)",
+  "new": "        if (Status <= 0)",
+  "nasa": "survived"
+ },
+ {
+  "line": 367,
+  "kind": "operator",
+  "old": "                    if (MD_LoadTablePtr->Enabled == MD_Dwell_States_ENABLED)",
+  "new": "                    if (MD_LoadTablePtr->Enabled != MD_Dwell_States_ENABLED)",
+  "nasa": "survived"
+ },
+ {
+  "line": 422,
+  "kind": "operator",
+  "old": "        if ((RecoveredValidTable == false) && (TableInitValidFlag == true))",
+  "new": "        if ((RecoveredValidTable == true) && (TableInitValidFlag == true))",
+  "nasa": "killed"
+ },
+ {
+  "line": 439,
+  "kind": "operator",
+  "old": "                TblInits++;",
+  "new": "                TblInits--;",
+  "nasa": "survived"
+ },
+ {
+  "line": 473,
+  "kind": "operator",
+  "old": "    bool                 FinishedManaging = false;",
+  "new": "    bool                 FinishedManaging = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 486,
+  "kind": "operator",
+  "old": "            if (Status != CFE_SUCCESS)",
+  "new": "            if (Status == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 490,
+  "kind": "drop_assignment",
+  "old": "                FinishedManaging = true;",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 502,
+  "kind": "operator",
+  "old": "                if (GetAddressResult == CFE_TBL_INFO_UPDATED)",
+  "new": "                if (GetAddressResult != CFE_TBL_INFO_UPDATED)",
+  "nasa": "killed"
+ },
+ {
+  "line": 504,
+  "kind": "drop_call",
+  "old": "                    MD_CopyUpdatedTbl(MD_LoadTablePtr, TblIndex);",
+  "new": "                    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 516,
+  "kind": "operator",
+  "old": "                                      (unsigned int)TblIndex + 1,",
+  "new": "                                      (unsigned int)TblIndex - 1,",
+  "nasa": "survived"
+ },
+ {
+  "line": 583,
+  "kind": "drop_assignment",
+  "old": "        HkPktPtr->Payload.NumWaitsPerPkt[TblIndex]    = ThisDwellTablePtr->Rate;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 587,
+  "kind": "drop_assignment",
+  "old": "        HkPktPtr->Payload.Countdown[TblIndex]         = ThisDwellTablePtr->Countdown;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 590,
+  "kind": "drop_assignment",
+  "old": "    HkPktPtr->Payload.DwellEnabledMask = MemDwellEnableBits;",
+  "new": "    ;",
+  "nasa": "killed"
+ }
+]

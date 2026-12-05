@@ -1,0 +1,71 @@
+{
+ "model": "claude-sonnet-5-5",
+ "app": "hk",
+ "unit": "hk_utils",
+ "prompt_chars": 103656,
+ "attempts": [
+  {
+   "seconds": 390.3,
+   "first_s": 1.7,
+   "input_tokens": 47222,
+   "output_tokens": 64000,
+   "finish": "max_tokens",
+   "cost_usd": 0.7344,
+   "test_lines": 679,
+   "built": false,
+   "passes": false,
+   "checks": null,
+   "failed": null,
+   "coverage": null,
+   "mutants": null,
+   "no_code": false,
+   "scorer_failed": false
+  },
+  {
+   "seconds": 181.0,
+   "first_s": 2.6,
+   "input_tokens": 112266,
+   "output_tokens": 40397,
+   "finish": "end_turn",
+   "cost_usd": 0.6285,
+   "test_lines": 1584,
+   "built": true,
+   "passes": true,
+   "checks": 414,
+   "failed": 0,
+   "coverage": {
+    "lines": 100.0,
+    "branches_taken": 100.0,
+    "branches_executed": 100.0
+   },
+   "mutants": [
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "survived",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed"
+   ],
+   "no_code": false,
+   "scorer_failed": false
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "app": "osal",
+ "unit": "shared-time",
+ "bugs": [
+  {
+   "id": "osal-1e0025b",
+   "commit": "1e0025bff4197e1d8a7fb46ab79245fe84d0f192",
+   "date": "2021-05-25",
+   "subject": "Fix #1023, resolve discrepancies between timer API and unit tests",
+   "file": "src/os/shared/src/osapi-time.c",
+   "patch": "/bench/realbugs/patches/osal-1e0025b.patch",
+   "fuzzy": false,
+   "nasa_app_level": true
+  }
+ ]
+}

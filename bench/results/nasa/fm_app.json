@@ -1,0 +1,54 @@
+{
+ "app": "fm",
+ "unit": "fm_app",
+ "candidate": "nasa",
+ "started": "2026-12-05 13:39:50",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 81,
+  "passed": 81,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": ""
+ },
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 100.0,
+  "branches_executed": 100.0
+ },
+ "mutants": [
+  "survived",
+  "survived",
+  "survived",
+  "survived",
+  "killed",
+  "survived",
+  "killed",
+  "killed",
+  "survived",
+  "survived",
+  "killed",
+  "survived",
+  "killed",
+  "survived",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "survived"
+ ],
+ "real_bugs": {
+  "fm-9d5d771": "caught"
+ },
+ "seconds": 6.2
+}

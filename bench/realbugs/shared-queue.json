@@ -1,0 +1,16 @@
+{
+ "app": "osal",
+ "unit": "shared-queue",
+ "bugs": [
+  {
+   "id": "osal-60836bb",
+   "commit": "60836bb5a6360a6b1969bf09e9a92ae51981ec5a",
+   "date": "2021-06-03",
+   "subject": "Partial #1052, Queue test cases",
+   "file": "src/os/shared/src/osapi-queue.c",
+   "patch": "/bench/realbugs/patches/osal-60836bb.patch",
+   "fuzzy": false,
+   "nasa_app_level": true
+  }
+ ]
+}

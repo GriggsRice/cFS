@@ -1,0 +1,16 @@
+{
+ "app": "fm",
+ "unit": "fm_app",
+ "bugs": [
+  {
+   "id": "fm-9d5d771",
+   "commit": "9d5d77172668c5b44dfd1e1fc51c7cd971091f19",
+   "date": "2023-03-05",
+   "subject": "Fix #87, Change EVS_Register failure from SendEvent to WriteToSysLog",
+   "file": "fsw/src/fm_app.c",
+   "patch": "/bench/realbugs/patches/fm-9d5d771.patch",
+   "fuzzy": false,
+   "nasa_app_level": "catch"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+diff --git a/fsw/src/ds_app.c b/fsw/src/ds_app.c
+index d3981e5..e017e12 100644
+--- a/fsw/src/ds_app.c
++++ b/fsw/src/ds_app.c
+@@ -123,6 +123,10 @@ void DS_AppMain(void)
+             DS_TableManageDestFile();
+             DS_TableManageFilter();
+         }
++        else if (Result == CFE_SB_NO_MESSAGE)
++        {
++            /* no action, but also no error */
++        }
+         else
+         {
+             /*

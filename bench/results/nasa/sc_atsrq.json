@@ -1,0 +1,50 @@
+{
+ "app": "sc",
+ "unit": "sc_atsrq",
+ "candidate": "nasa",
+ "started": "2026-12-05 13:40:30",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 196,
+  "passed": 196,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": ""
+ },
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 100.0,
+  "branches_executed": 100.0
+ },
+ "mutants": [
+  "survived",
+  "survived",
+  "killed",
+  "survived",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "survived",
+  "survived",
+  "killed",
+  "killed",
+  "killed"
+ ],
+ "real_bugs": {
+  "sc-ee21c30": "caught"
+ },
+ "seconds": 6.2
+}

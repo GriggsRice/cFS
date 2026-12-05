@@ -1,0 +1,51 @@
+{
+ "app": "osal",
+ "unit": "shared-idmap",
+ "candidate": "nasa",
+ "started": "2026-12-05 15:45:17",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 816,
+  "passed": 816,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": ""
+ },
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 100.0,
+  "branches_executed": 100.0
+ },
+ "mutants": [
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed"
+ ],
+ "real_bugs": {
+  "osal-8d4bf62": "caught",
+  "osal-d81c5ab-idmap": "caught"
+ },
+ "seconds": 8.5
+}

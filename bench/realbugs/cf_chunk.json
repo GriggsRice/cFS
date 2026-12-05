@@ -1,0 +1,16 @@
+{
+ "app": "cf",
+ "unit": "cf_chunk",
+ "bugs": [
+  {
+   "id": "cf-16b9bdd",
+   "commit": "16b9bdd99c96fa9cc544f6625380c8aefd5009be",
+   "date": "2026-09-06",
+   "subject": "Fix #517, Ignore empty ranges in CF_ChunkListAdd",
+   "file": "fsw/src/cf_chunk.c",
+   "patch": "/bench/realbugs/patches/cf-16b9bdd.patch",
+   "fuzzy": false,
+   "nasa_app_level": "catch"
+  }
+ ]
+}

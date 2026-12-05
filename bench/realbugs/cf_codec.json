@@ -1,0 +1,16 @@
+{
+ "app": "cf",
+ "unit": "cf_codec",
+ "bugs": [
+  {
+   "id": "cf-6774abf",
+   "commit": "6774abfb74fc270e27ae49da144e0c4484c3a4c8",
+   "date": "2023-10-17",
+   "subject": "Fix #363, decoding segs using incorrect macro",
+   "file": "fsw/src/cf_codec.c",
+   "patch": "/bench/realbugs/patches/cf-6774abf.patch",
+   "fuzzy": false,
+   "nasa_app_level": "miss"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "app": "hs",
+ "unit": "hs_app_monitor",
+ "bugs": [
+  {
+   "id": "hs-98d1c1d-hs_app_monitor",
+   "commit": "98d1c1dc3044389d0cc980080285ad4ce01becd9",
+   "date": "2026-09-14",
+   "subject": "Fix #151, feedback from review",
+   "file": "fsw/src/hs_app_monitor.c",
+   "patch": "/bench/realbugs/patches/hs-98d1c1d-hs_app_monitor.patch",
+   "fuzzy": false,
+   "nasa_app_level": "miss"
+  }
+ ]
+}

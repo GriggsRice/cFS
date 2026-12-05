@@ -1,0 +1,59 @@
+{
+ "model": "claude-opus-5-5",
+ "app": "cf",
+ "unit": "cf_chunk",
+ "prompt_chars": 379923,
+ "attempts": [
+  {
+   "seconds": 189.8,
+   "first_s": 4.8,
+   "input_tokens": 165050,
+   "cached_tokens": 0,
+   "output_tokens": 25454,
+   "finish": "end_turn",
+   "cost_usd": 1.3343,
+   "test_lines": 1016,
+   "built": true,
+   "passes": true,
+   "checks": 450,
+   "failed": 0,
+   "coverage": {
+    "lines": 100.0,
+    "branches_taken": 100.0,
+    "branches_executed": 100.0
+   },
+   "mutants": [
+    "survived",
+    "killed",
+    "survived",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "survived",
+    "killed",
+    "survived",
+    "killed",
+    "survived",
+    "survived",
+    "killed",
+    "killed",
+    "killed",
+    "survived",
+    "killed",
+    "survived",
+    "killed"
+   ],
+   "real_bugs": {
+    "cf-16b9bdd": "caught"
+   },
+   "no_code": false,
+   "scorer_failed": false
+  }
+ ]
+}

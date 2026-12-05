@@ -1,0 +1,177 @@
+[
+ {
+  "line": 112,
+  "kind": "operator",
+  "old": "    if (!CS_StateValid(EntryState) && EntryState != CS_ChecksumState_EMPTY)",
+  "new": "    if (!CS_StateValid(EntryState) || EntryState != CS_ChecksumState_EMPTY)",
+  "nasa": "killed"
+ },
+ {
+  "line": 205,
+  "kind": "operator",
+  "old": "        ++Metrics->EmptyCount;",
+  "new": "        --Metrics->EmptyCount;",
+  "nasa": "survived"
+ },
+ {
+  "line": 266,
+  "kind": "drop_assignment",
+  "old": "    EntryName = RefName;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 277,
+  "kind": "drop_call",
+  "old": "            snprintf(Metrics->ErrorMessage, sizeof(Metrics->ErrorMessage), \"position=%d\", (int)Count);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 293,
+  "kind": "operator",
+  "old": "        if (memchr(NameField, 0, NameSize) == NULL)",
+  "new": "        if (memchr(NameField, 0, NameSize) != NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 324,
+  "kind": "operator",
+  "old": "        if (PspStatus != CFE_PSP_SUCCESS)",
+  "new": "        if (PspStatus == CFE_PSP_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 326,
+  "kind": "drop_assignment",
+  "old": "            Metrics->PendingError = CS_ValidationError_MEM_RANGE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 348,
+  "kind": "drop_call",
+  "old": "    memset(&Metrics, 0, sizeof(Metrics));",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 396,
+  "kind": "drop_call",
+  "old": "        CS_ValidateEntryAddress(&Metrics, Entry->StartAddress, Entry->NumBytesToChecksum, CFE_PSP_MEM_ANY);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 400,
+  "kind": "operator",
+  "old": "        ++Entry;",
+  "new": "        --Entry;",
+  "nasa": "survived"
+ },
+ {
+  "line": 473,
+  "kind": "drop_assignment",
+  "old": "    Entry = (CS_Def_App_Table_Entry_t *)TblPtr;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 478,
+  "kind": "drop_call",
+  "old": "        CS_ValidateEntryName(&Metrics, Entry->Name, sizeof(Entry->Name));",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 531,
+  "kind": "drop_assignment",
+  "old": "            ResultsEntry->State              = DefEntry->State;",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 574,
+  "kind": "operator",
+  "old": "    if (Sep == NULL)",
+  "new": "    if (Sep != NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 578,
+  "kind": "drop_assignment",
+  "old": "        AppNameLen = 0;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 595,
+  "kind": "drop_assignment",
+  "old": "        TableNameLen = TableSz - 1;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 600,
+  "kind": "drop_call",
+  "old": "    memcpy(TableBuf, Sep, TableNameLen);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 649,
+  "kind": "drop_call",
+  "old": "        memset(ResultsEntry, 0, sizeof(*ResultsEntry));",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 654,
+  "kind": "drop_call",
+  "old": "            CS_ExtractNames(DefEntry, TableAppName, sizeof(TableAppName), TableTableName, sizeof(TableTableName));",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 657,
+  "kind": "operator",
+  "old": "            Owned       = false;",
+  "new": "            Owned       = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 794,
+  "kind": "drop_assignment",
+  "old": "        Result = CFE_SUCCESS;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 832,
+  "kind": "operator",
+  "old": "    if (Result >= CFE_SUCCESS)",
+  "new": "    if (Result > CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 865,
+  "kind": "drop_assignment",
+  "old": "        Result = CFE_SUCCESS; /* nothing to do */",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 921,
+  "kind": "operator",
+  "old": "    if (Result >= CFE_SUCCESS)",
+  "new": "    if (Result > CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 924,
+  "kind": "drop_assignment",
+  "old": "        Result     = GetResult2;",
+  "new": "        ;",
+  "nasa": "killed"
+ }
+]

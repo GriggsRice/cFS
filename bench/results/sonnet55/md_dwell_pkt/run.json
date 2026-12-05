@@ -1,0 +1,77 @@
+{
+ "model": "claude-sonnet-5-5",
+ "app": "md",
+ "unit": "md_dwell_pkt",
+ "prompt_chars": 116507,
+ "attempts": [
+  {
+   "seconds": 138.9,
+   "first_s": 2.0,
+   "input_tokens": 54654,
+   "output_tokens": 25906,
+   "finish": "end_turn",
+   "cost_usd": 0.3684,
+   "test_lines": 739,
+   "built": true,
+   "passes": false,
+   "checks": 239,
+   "failed": 4,
+   "coverage": {
+    "lines": 100.0,
+    "branches_taken": 100.0,
+    "branches_executed": 100.0
+   },
+   "mutants": null,
+   "no_code": false,
+   "scorer_failed": false
+  },
+  {
+   "seconds": 69.1,
+   "first_s": 2.0,
+   "input_tokens": 80856,
+   "output_tokens": 15599,
+   "finish": "end_turn",
+   "cost_usd": 0.3177,
+   "test_lines": 735,
+   "built": true,
+   "passes": true,
+   "checks": 235,
+   "failed": 0,
+   "coverage": {
+    "lines": 100.0,
+    "branches_taken": 100.0,
+    "branches_executed": 100.0
+   },
+   "mutants": [
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed"
+   ],
+   "no_code": false,
+   "scorer_failed": false
+  }
+ ]
+}

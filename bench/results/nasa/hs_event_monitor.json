@@ -1,0 +1,53 @@
+{
+ "app": "hs",
+ "unit": "hs_event_monitor",
+ "candidate": "nasa",
+ "started": "2026-12-05 13:40:10",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 142,
+  "passed": 142,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": ""
+ },
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 100.0,
+  "branches_executed": 100.0
+ },
+ "mutants": [
+  "killed",
+  "survived",
+  "survived",
+  "killed",
+  "survived",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "survived",
+  "survived",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed"
+ ],
+ "real_bugs": {
+  "hs-98d1c1d-hs_event_monitor": "missed"
+ },
+ "seconds": 6.6
+}

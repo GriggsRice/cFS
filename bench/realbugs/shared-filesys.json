@@ -1,0 +1,16 @@
+{
+ "app": "osal",
+ "unit": "shared-filesys",
+ "bugs": [
+  {
+   "id": "osal-6b59b35",
+   "commit": "6b59b3524563e6a4745e614269bfb5eaac8f4242",
+   "date": "2021-06-04",
+   "subject": "Partial #1052, Filesys test cases",
+   "file": "src/os/shared/src/osapi-filesys.c",
+   "patch": "/bench/realbugs/patches/osal-6b59b35.patch",
+   "fuzzy": false,
+   "nasa_app_level": true
+  }
+ ]
+}

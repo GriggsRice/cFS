@@ -1,0 +1,53 @@
+{
+ "model": "claude-opus-5-5",
+ "app": "md",
+ "unit": "md_dwell_tbl",
+ "prompt_chars": 124252,
+ "attempts": [
+  {
+   "seconds": 350.3,
+   "first_s": 0.9,
+   "input_tokens": 58490,
+   "output_tokens": 47695,
+   "finish": "end_turn",
+   "cost_usd": 1.1879,
+   "test_lines": 1134,
+   "built": true,
+   "passes": true,
+   "checks": 373,
+   "failed": 0,
+   "coverage": {
+    "lines": 100.0,
+    "branches_taken": 100.0,
+    "branches_executed": 100.0
+   },
+   "mutants": [
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "survived",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed"
+   ],
+   "no_code": false,
+   "scorer_failed": false
+  }
+ ]
+}

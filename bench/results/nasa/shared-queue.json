@@ -1,0 +1,53 @@
+{
+ "app": "osal",
+ "unit": "shared-queue",
+ "candidate": "nasa",
+ "started": "2026-12-05 15:45:26",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 33,
+  "passed": 33,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": ""
+ },
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 100.0,
+  "branches_executed": 100.0
+ },
+ "mutants": [
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "survived",
+  "survived",
+  "survived",
+  "survived",
+  "survived",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "survived",
+  "survived"
+ ],
+ "real_bugs": {
+  "osal-60836bb": "caught"
+ },
+ "seconds": 7.6
+}

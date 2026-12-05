@@ -1,0 +1,63 @@
+{
+ "model": "claude-sonnet-5-5",
+ "app": "ds",
+ "unit": "ds_app",
+ "prompt_chars": 179162,
+ "attempts": [
+  {
+   "seconds": 69.2,
+   "first_s": 2.0,
+   "input_tokens": 77926,
+   "cached_tokens": 0,
+   "output_tokens": 12689,
+   "finish": "end_turn",
+   "cost_usd": 0.3217,
+   "test_lines": 401,
+   "built": true,
+   "passes": true,
+   "checks": 118,
+   "failed": 0,
+   "coverage": {
+    "lines": 100.0,
+    "branches_taken": 100.0,
+    "branches_executed": 100.0
+   },
+   "mutants": [
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "survived",
+    "killed",
+    "survived",
+    "survived",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed"
+   ],
+   "real_bugs": {
+    "ds-7e51471": "caught",
+    "ds-2dddd70": "caught",
+    "ds-8dbe4a6": "missed",
+    "ds-7d91157": "caught"
+   },
+   "no_code": false,
+   "scorer_failed": false
+  }
+ ]
+}

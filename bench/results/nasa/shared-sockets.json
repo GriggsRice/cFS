@@ -1,0 +1,54 @@
+{
+ "app": "osal",
+ "unit": "shared-sockets",
+ "candidate": "nasa",
+ "started": "2026-12-05 15:45:33",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 117,
+  "passed": 117,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": ""
+ },
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 100.0,
+  "branches_executed": 100.0
+ },
+ "mutants": [
+  "survived",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "survived",
+  "survived",
+  "survived",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "survived"
+ ],
+ "real_bugs": {
+  "osal-479c021": "caught",
+  "osal-847a6d2": "caught"
+ },
+ "seconds": 7.9
+}

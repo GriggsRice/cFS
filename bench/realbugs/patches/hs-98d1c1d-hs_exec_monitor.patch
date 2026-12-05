@@ -1,0 +1,13 @@
+diff --git a/fsw/src/hs_exec_monitor.c b/fsw/src/hs_exec_monitor.c
+index 574d86a..54f3ba8 100644
+--- a/fsw/src/hs_exec_monitor.c
++++ b/fsw/src/hs_exec_monitor.c
+@@ -392,7 +392,7 @@ void HS_ExecMon_StatusRefresh(void)
+     /*
+     ** Clear all MsgActs Cooldowns
+     */
+-    for (TableIndex = 0; TableIndex < HS_MAX_MSG_ACT_TYPES; ++TableIndex)
++    for (TableIndex = 0; TableIndex < HS_MAX_EXEC_CNT_SLOTS; ++TableIndex)
+     {
+         XCEntryPtr = HS_GetXCTEntryByIndex(TableIndex);
+         XCStatePtr = HS_GetXCStateByIndex(TableIndex);

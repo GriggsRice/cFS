@@ -1,0 +1,184 @@
+[
+ {
+  "line": 42,
+  "kind": "drop_assignment",
+  "old": "        LocalMask = LocalMask >> (TableId - 1);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 47,
+  "kind": "operator",
+  "old": "    if ((LocalMask & (uint16)1) == (uint16)1)",
+  "new": "    if ((LocalMask & (uint16)1) != (uint16)1)",
+  "nasa": "killed"
+ },
+ {
+  "line": 48,
+  "kind": "drop_assignment",
+  "old": "        Status = true;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 67,
+  "kind": "operator",
+  "old": "    while ((EntryIndex < MD_INTERFACE_DWELL_TABLE_SIZE) && (TblPtr->Entry[EntryIndex].Length != 0))",
+  "new": "    while ((EntryIndex <= MD_INTERFACE_DWELL_TABLE_SIZE) && (TblPtr->Entry[EntryIndex].Length != 0))",
+  "nasa": "survived"
+ },
+ {
+  "line": 69,
+  "kind": "operator",
+  "old": "        NumDwellAddresses++;",
+  "new": "        NumDwellAddresses--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 76,
+  "kind": "drop_assignment",
+  "old": "    TblPtr->AddrCount = NumDwellAddresses;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 77,
+  "kind": "drop_assignment",
+  "old": "    TblPtr->DataSize  = NumDwellDataBytes;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 78,
+  "kind": "drop_assignment",
+  "old": "    TblPtr->Rate      = NumDwellDelayCounts;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 94,
+  "kind": "operator",
+  "old": "        IsValid = true;",
+  "new": "        IsValid = false;",
+  "nasa": "killed"
+ },
+ {
+  "line": 108,
+  "kind": "drop_assignment",
+  "old": "        IsValid = true;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 117,
+  "kind": "operator",
+  "old": "    bool IsValid = false;",
+  "new": "    bool IsValid = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 119,
+  "kind": "operator",
+  "old": "    if ((TableId >= 1) && (TableId <= MD_INTERFACE_NUM_DWELL_TABLES))",
+  "new": "    if ((TableId > 1) && (TableId <= MD_INTERFACE_NUM_DWELL_TABLES))",
+  "nasa": "killed"
+ },
+ {
+  "line": 121,
+  "kind": "drop_assignment",
+  "old": "        IsValid = true;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 131,
+  "kind": "operator",
+  "old": "    bool IsValid = false;",
+  "new": "    bool IsValid = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 133,
+  "kind": "operator",
+  "old": "    if ((FieldLength == 0) || (FieldLength == 1) || (FieldLength == 2) || (FieldLength == 4))",
+  "new": "    if ((FieldLength != 0) || (FieldLength == 1) || (FieldLength == 2) || (FieldLength == 4))",
+  "nasa": "killed"
+ },
+ {
+  "line": 135,
+  "kind": "operator",
+  "old": "        IsValid = true;",
+  "new": "        IsValid = false;",
+  "nasa": "killed"
+ },
+ {
+  "line": 149,
+  "kind": "operator",
+  "old": "        IsAligned = false;",
+  "new": "        IsAligned = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 151,
+  "kind": "operator",
+  "old": "    else if (Size % sizeof(uint32) != 0)",
+  "new": "    else if (Size % sizeof(uint32) == 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 153,
+  "kind": "operator",
+  "old": "        IsAligned = false;",
+  "new": "        IsAligned = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 157,
+  "kind": "operator",
+  "old": "        IsAligned = true;",
+  "new": "        IsAligned = false;",
+  "nasa": "killed"
+ },
+ {
+  "line": 171,
+  "kind": "drop_assignment",
+  "old": "        IsAligned = false;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 175,
+  "kind": "drop_assignment",
+  "old": "        IsAligned = false;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 179,
+  "kind": "drop_assignment",
+  "old": "        IsAligned = true;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 205,
+  "kind": "operator",
+  "old": "        Valid         = true;",
+  "new": "        Valid         = false;",
+  "nasa": "killed"
+ },
+ {
+  "line": 217,
+  "kind": "drop_assignment",
+  "old": "            Valid          = true;",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 220,
+  "kind": "operator",
+  "old": "            Valid = false;",
+  "new": "            Valid = true;",
+  "nasa": "killed"
+ }
+]

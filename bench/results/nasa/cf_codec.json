@@ -1,0 +1,48 @@
+{
+ "app": "cf",
+ "unit": "cf_codec",
+ "candidate": "nasa",
+ "started": "2026-12-05 13:38:03",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 296,
+  "passed": 296,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": ""
+ },
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 100.0,
+  "branches_executed": 100.0
+ },
+ "mutants": [
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "killed",
+  "survived"
+ ],
+ "real_bugs": {
+  "cf-6774abf": "missed"
+ },
+ "seconds": 6.4
+}

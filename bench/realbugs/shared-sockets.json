@@ -1,0 +1,26 @@
+{
+ "app": "osal",
+ "unit": "shared-sockets",
+ "bugs": [
+  {
+   "id": "osal-479c021",
+   "commit": "479c02167399331b25539ca1e4746e6fbf59e836",
+   "date": "2021-04-27",
+   "subject": "Fix #969, socket accept using incorrect record",
+   "file": "src/os/shared/src/osapi-sockets.c",
+   "patch": "/bench/realbugs/patches/osal-479c021.patch",
+   "fuzzy": false,
+   "nasa_app_level": true
+  },
+  {
+   "id": "osal-847a6d2",
+   "commit": "847a6d2306650614c7e9d910a521a0d8a29b07b9",
+   "date": "2020-12-29",
+   "subject": "Fix #544, add pointer check",
+   "file": "src/os/shared/src/osapi-sockets.c",
+   "patch": "/bench/realbugs/patches/osal-847a6d2.patch",
+   "fuzzy": false,
+   "nasa_app_level": true
+  }
+ ]
+}

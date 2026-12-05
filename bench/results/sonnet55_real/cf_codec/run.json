@@ -1,0 +1,53 @@
+{
+ "model": "claude-sonnet-5-5",
+ "app": "cf",
+ "unit": "cf_codec",
+ "prompt_chars": 405138,
+ "attempts": [
+  {
+   "seconds": 328.5,
+   "first_s": 3.8,
+   "input_tokens": 177538,
+   "cached_tokens": 0,
+   "output_tokens": 57563,
+   "finish": "end_turn",
+   "cost_usd": 1.0195,
+   "test_lines": 1684,
+   "built": true,
+   "passes": true,
+   "checks": 539,
+   "failed": 0,
+   "coverage": {
+    "lines": 100.0,
+    "branches_taken": 100.0,
+    "branches_executed": 100.0
+   },
+   "mutants": [
+    "survived",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed"
+   ],
+   "real_bugs": {
+    "cf-6774abf": "caught"
+   },
+   "no_code": false,
+   "scorer_failed": false
+  }
+ ]
+}

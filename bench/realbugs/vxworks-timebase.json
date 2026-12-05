@@ -1,0 +1,26 @@
+{
+ "app": "osal",
+ "unit": "vxworks-timebase",
+ "bugs": [
+  {
+   "id": "osal-c8b9301",
+   "commit": "c8b9301c2e8d2474795c70615d6ae387b5a4a4f3",
+   "date": "2021-06-25",
+   "subject": "Fix #1087, do not register RTOS timer for external sync",
+   "file": "src/os/vxworks/src/os-impl-timebase.c",
+   "patch": "/bench/realbugs/patches/osal-c8b9301.patch",
+   "fuzzy": false,
+   "nasa_app_level": true
+  },
+  {
+   "id": "osal-bb2f5a2",
+   "commit": "bb2f5a2bcf740ca1193e3da89e797526784dc5aa",
+   "date": "2021-03-15",
+   "subject": "Fix #889, report timer_gettime error",
+   "file": "src/os/vxworks/src/os-impl-timebase.c",
+   "patch": "/bench/realbugs/patches/osal-bb2f5a2.patch",
+   "fuzzy": false,
+   "nasa_app_level": true
+  }
+ ]
+}

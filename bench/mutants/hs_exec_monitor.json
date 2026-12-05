@@ -1,0 +1,149 @@
+[
+ {
+  "line": 154,
+  "kind": "operator",
+  "old": "    if (ResourceType >= (sizeof(HS_EXECMON_HANDLER_TABLE) / sizeof(HS_ExecMon_TypeLookup_t)))",
+  "new": "    if (ResourceType > (sizeof(HS_EXECMON_HANDLER_TABLE) / sizeof(HS_ExecMon_TypeLookup_t)))",
+  "nasa": "survived"
+ },
+ {
+  "line": 170,
+  "kind": "operator",
+  "old": "    if (CurrentUtil >= HS_UTIL_PER_INTERVAL_HOGGING && HS_AppData.CurrentCPUHogState == HS_State_ENABLED)",
+  "new": "    if (CurrentUtil > HS_UTIL_PER_INTERVAL_HOGGING && HS_AppData.CurrentCPUHogState == HS_State_ENABLED)",
+  "nasa": "survived"
+ },
+ {
+  "line": 213,
+  "kind": "operator",
+  "old": "        if (HeadIdx == 0)",
+  "new": "        if (HeadIdx != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 220,
+  "kind": "operator",
+  "old": "        if (CombinedCount < AverageIntervalCount)",
+  "new": "        if (CombinedCount <= AverageIntervalCount)",
+  "nasa": "killed"
+ },
+ {
+  "line": 234,
+  "kind": "drop_assignment",
+  "old": "    HS_AppData.UtilCpuAvg  = CombinedUtil / CombinedCount;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 250,
+  "kind": "operator",
+  "old": "    if (ThisUtilIndex >= HS_UTIL_PEAK_NUM_INTERVAL)",
+  "new": "    if (ThisUtilIndex > HS_UTIL_PEAK_NUM_INTERVAL)",
+  "nasa": "survived"
+ },
+ {
+  "line": 265,
+  "kind": "operator",
+  "old": "        if (CurrentUtil > HS_CPU_UTILIZATION_MAX)",
+  "new": "        if (CurrentUtil >= HS_CPU_UTILIZATION_MAX)",
+  "nasa": "survived"
+ },
+ {
+  "line": 310,
+  "kind": "operator",
+  "old": "    for (TableIndex = 0; TableIndex < HS_MAX_EXEC_CNT_SLOTS; ++TableIndex)",
+  "new": "    for (TableIndex = 0; TableIndex < HS_MAX_EXEC_CNT_SLOTS; --TableIndex)",
+  "nasa": "killed"
+ },
+ {
+  "line": 314,
+  "kind": "drop_assignment",
+  "old": "        EntryResult  = HS_XCTVal_NO_ERR;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 329,
+  "kind": "operator",
+  "old": "            BadCount++;",
+  "new": "            BadCount--;",
+  "nasa": "survived"
+ },
+ {
+  "line": 332,
+  "kind": "operator",
+  "old": "                 && (ResourceType != HS_XCTResType_DEVICE) && (ResourceType != HS_XCTResType_ISR))",
+  "new": "                 && (ResourceType == HS_XCTResType_DEVICE) && (ResourceType != HS_XCTResType_ISR))",
+  "nasa": "survived"
+ },
+ {
+  "line": 351,
+  "kind": "operator",
+  "old": "        if ((EntryResult != HS_XCTVal_NO_ERR) && (TableResult == CFE_SUCCESS))",
+  "new": "        if ((EntryResult != HS_XCTVal_NO_ERR) || (TableResult == CFE_SUCCESS))",
+  "nasa": "killed"
+ },
+ {
+  "line": 354,
+  "kind": "drop_assignment",
+  "old": "            BadName[OS_MAX_API_NAME - 1] = '\\0';",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 394,
+  "kind": "operator",
+  "old": "    for (TableIndex = 0; TableIndex < HS_MAX_EXEC_CNT_SLOTS; ++TableIndex)",
+  "new": "    for (TableIndex = 0; TableIndex <= HS_MAX_EXEC_CNT_SLOTS; ++TableIndex)",
+  "nasa": "survived"
+ },
+ {
+  "line": 400,
+  "kind": "operator",
+  "old": "        XCStatePtr->Enable     = (XCEntryPtr != NULL && XCEntryPtr->ResourceType != HS_XCTResType_NOTYPE);",
+  "new": "        XCStatePtr->Enable     = (XCEntryPtr == NULL && XCEntryPtr->ResourceType != HS_XCTResType_NOTYPE);",
+  "nasa": "killed"
+ },
+ {
+  "line": 419,
+  "kind": "operator",
+  "old": "    for (TableIndex = 0; TableIndex < HS_MAX_EXEC_CNT_SLOTS; ++TableIndex)",
+  "new": "    for (TableIndex = 0; TableIndex < HS_MAX_EXEC_CNT_SLOTS; --TableIndex)",
+  "nasa": "killed"
+ },
+ {
+  "line": 459,
+  "kind": "drop_call",
+  "old": "    CFE_TBL_Manage(HS_AppData.XCTableHandle);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 498,
+  "kind": "operator",
+  "old": "    if (HS_AppData.ExecMonLoaded != WasLoaded || Status == CFE_TBL_INFO_UPDATED)",
+  "new": "    if (HS_AppData.ExecMonLoaded != WasLoaded || Status != CFE_TBL_INFO_UPDATED)",
+  "nasa": "killed"
+ },
+ {
+  "line": 500,
+  "kind": "drop_call",
+  "old": "        HS_ExecMon_StatusRefresh();",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 503,
+  "kind": "drop_call",
+  "old": "    HS_ExecMon_CheckEntries();",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 562,
+  "kind": "drop_assignment",
+  "old": "    HS_AppData.InactiveExecMonitorCount = InactiveCount;",
+  "new": "    ;",
+  "nasa": "killed"
+ }
+]

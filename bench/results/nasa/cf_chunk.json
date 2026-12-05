@@ -1,0 +1,54 @@
+{
+ "app": "cf",
+ "unit": "cf_chunk",
+ "candidate": "nasa",
+ "started": "2026-12-05 13:37:56",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 143,
+  "passed": 143,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": ""
+ },
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 100.0,
+  "branches_executed": 100.0
+ },
+ "mutants": [
+  "survived",
+  "killed",
+  "survived",
+  "killed",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "survived",
+  "killed",
+  "survived",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "survived",
+  "killed"
+ ],
+ "real_bugs": {
+  "cf-16b9bdd": "caught"
+ },
+ "seconds": 6.5
+}

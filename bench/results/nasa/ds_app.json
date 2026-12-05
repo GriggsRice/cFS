@@ -1,0 +1,58 @@
+{
+ "app": "ds",
+ "unit": "ds_app",
+ "candidate": "nasa",
+ "started": "2026-12-05 13:39:43",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 71,
+  "passed": 71,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": ""
+ },
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 100.0,
+  "branches_executed": 100.0
+ },
+ "mutants": [
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "survived",
+  "killed",
+  "survived",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "survived",
+  "killed",
+  "survived",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed"
+ ],
+ "real_bugs": {
+  "ds-7e51471": "caught",
+  "ds-2dddd70": "caught",
+  "ds-8dbe4a6": "missed",
+  "ds-7d91157": "caught"
+ },
+ "seconds": 6.9
+}

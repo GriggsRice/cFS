@@ -1,0 +1,170 @@
+[
+ {
+  "line": 92,
+  "kind": "drop_assignment",
+  "old": "    FM_AppData.HkTlm.Payload.ChildCommandWarningCounter = 0;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 125,
+  "kind": "operator",
+  "old": "    if (CommandResult == true)",
+  "new": "    if (CommandResult != true)",
+  "nasa": "killed"
+ },
+ {
+  "line": 142,
+  "kind": "drop_assignment",
+  "old": "        CommandResult = FM_VerifyChildTask(FM_COPY_CHILD_BASE_EID, CmdText);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 152,
+  "kind": "operator",
+  "old": "        strncpy(CmdArgs->Source1, CmdPtr->SourcePath, CFE_MISSION_MAX_PATH_LEN - 1);",
+  "new": "        strncpy(CmdArgs->Source1, CmdPtr->SourcePath, CFE_MISSION_MAX_PATH_LEN + 1);",
+  "nasa": "survived"
+ },
+ {
+  "line": 211,
+  "kind": "operator",
+  "old": "    if (CommandResult == true)",
+  "new": "    if (CommandResult != true)",
+  "nasa": "killed"
+ },
+ {
+  "line": 225,
+  "kind": "operator",
+  "old": "        CmdArgs->Source1[CFE_MISSION_MAX_PATH_LEN - 1] = '\\0';",
+  "new": "        CmdArgs->Source1[CFE_MISSION_MAX_PATH_LEN + 1] = '\\0';",
+  "nasa": "survived"
+ },
+ {
+  "line": 271,
+  "kind": "drop_assignment",
+  "old": "        CommandResult = FM_VerifyChildTask(FM_RENAME_CHILD_BASE_EID, CmdText);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 282,
+  "kind": "operator",
+  "old": "        strncpy(CmdArgs->Source1, CmdPtr->SourcePath, CFE_MISSION_MAX_PATH_LEN - 1);",
+  "new": "        strncpy(CmdArgs->Source1, CmdPtr->SourcePath, CFE_MISSION_MAX_PATH_LEN + 1);",
+  "nasa": "survived"
+ },
+ {
+  "line": 325,
+  "kind": "operator",
+  "old": "    if (CommandResult == true)",
+  "new": "    if (CommandResult != true)",
+  "nasa": "killed"
+ },
+ {
+  "line": 331,
+  "kind": "drop_call",
+  "old": "        strncpy(CmdArgs->Source1, CmdPtr->Path, CFE_MISSION_MAX_PATH_LEN - 1);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 390,
+  "kind": "drop_call",
+  "old": "        FM_InvokeChildTask();",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 494,
+  "kind": "operator",
+  "old": "    if (CommandResult == true)",
+  "new": "    if (CommandResult != true)",
+  "nasa": "killed"
+ },
+ {
+  "line": 504,
+  "kind": "operator",
+  "old": "        strncpy(CmdArgs->Target, CmdPtr->TargetPath, CFE_MISSION_MAX_PATH_LEN - 1);",
+  "new": "        strncpy(CmdArgs->Target, CmdPtr->TargetPath, CFE_MISSION_MAX_PATH_LEN + 1);",
+  "nasa": "survived"
+ },
+ {
+  "line": 508,
+  "kind": "drop_call",
+  "old": "        FM_InvokeChildTask();",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 563,
+  "kind": "drop_assignment",
+  "old": "        CmdArgs->FileInfoSize = FM_AppData.FileStatSize;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 737,
+  "kind": "drop_call",
+  "old": "            strncpy(Filename, CmdPtr->OutputFilePath, sizeof(Filename) - 1);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 768,
+  "kind": "drop_assignment",
+  "old": "        CmdArgs->Source2[CFE_MISSION_MAX_PATH_LEN - 1] = '\\0';",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 776,
+  "kind": "operator",
+  "old": "        FM_AppData.HkTlm.Payload.CommandCounter++;",
+  "new": "        FM_AppData.HkTlm.Payload.CommandCounter--;",
+  "nasa": "survived"
+ },
+ {
+  "line": 811,
+  "kind": "operator",
+  "old": "    if (CommandResult == true)",
+  "new": "    if (CommandResult == false)",
+  "nasa": "killed"
+ },
+ {
+  "line": 852,
+  "kind": "operator",
+  "old": "    bool         CommandResult = true;",
+  "new": "    bool         CommandResult = false;",
+  "nasa": "survived"
+ },
+ {
+  "line": 886,
+  "kind": "drop_assignment",
+  "old": "        ReportPtr  = FM_AppData.MonitorReportPkt.Payload.FileSys;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 968,
+  "kind": "operator",
+  "old": "    bool                    CommandResult = true;",
+  "new": "    bool                    CommandResult = false;",
+  "nasa": "survived"
+ },
+ {
+  "line": 1091,
+  "kind": "operator",
+  "old": "    if (CommandResult == true)",
+  "new": "    if (CommandResult == false)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1096,
+  "kind": "operator",
+  "old": "        strncpy(CmdArgs->Source1, CmdPtr->Path, CFE_MISSION_MAX_PATH_LEN - 1);",
+  "new": "        strncpy(CmdArgs->Source1, CmdPtr->Path, CFE_MISSION_MAX_PATH_LEN + 1);",
+  "nasa": "survived"
+ }
+]

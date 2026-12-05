@@ -1,0 +1,16 @@
+{
+ "app": "sc",
+ "unit": "sc_app",
+ "bugs": [
+  {
+   "id": "sc-bf83a74",
+   "commit": "bf83a74591a6c21dee5e6886791cc4e599b606a6",
+   "date": "2026-04-14",
+   "subject": "Fix #155, Add check for CFE_SB_NO_MESSAGE",
+   "file": "fsw/src/sc_app.c",
+   "patch": "/bench/realbugs/patches/sc-bf83a74.patch",
+   "fuzzy": false,
+   "nasa_app_level": "miss"
+  }
+ ]
+}

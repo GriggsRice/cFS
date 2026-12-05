@@ -1,0 +1,67 @@
+{
+ "model": "claude-sonnet-5-5",
+ "app": "hk",
+ "unit": "hk_app",
+ "prompt_chars": 84270,
+ "attempts": [
+  {
+   "seconds": 84.2,
+   "first_s": 1.5,
+   "input_tokens": 39284,
+   "output_tokens": 16825,
+   "finish": "end_turn",
+   "cost_usd": 0.2468,
+   "test_lines": 563,
+   "built": false,
+   "passes": false,
+   "checks": null,
+   "failed": null,
+   "coverage": null,
+   "mutants": null,
+   "no_code": false,
+   "scorer_failed": false
+  },
+  {
+   "seconds": 61.0,
+   "first_s": 1.7,
+   "input_tokens": 60087,
+   "output_tokens": 12893,
+   "finish": "end_turn",
+   "cost_usd": 0.2491,
+   "test_lines": 564,
+   "built": true,
+   "passes": false,
+   "checks": 172,
+   "failed": 5,
+   "coverage": {
+    "lines": 97.92,
+    "branches_taken": 97.62,
+    "branches_executed": 100.0
+   },
+   "mutants": null,
+   "no_code": false,
+   "scorer_failed": false
+  },
+  {
+   "seconds": 68.6,
+   "first_s": 1.6,
+   "input_tokens": 73358,
+   "output_tokens": 13732,
+   "finish": "end_turn",
+   "cost_usd": 0.284,
+   "test_lines": 576,
+   "built": true,
+   "passes": false,
+   "checks": 172,
+   "failed": 2,
+   "coverage": {
+    "lines": 97.92,
+    "branches_taken": 97.62,
+    "branches_executed": 100.0
+   },
+   "mutants": null,
+   "no_code": false,
+   "scorer_failed": false
+  }
+ ]
+}

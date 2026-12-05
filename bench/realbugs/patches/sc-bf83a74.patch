@@ -1,0 +1,13 @@
+diff --git a/fsw/src/sc_app.c b/fsw/src/sc_app.c
+index 7b8c2f8..3242aff 100644
+--- a/fsw/src/sc_app.c
++++ b/fsw/src/sc_app.c
+@@ -105,7 +105,7 @@ void SC_AppMain(void)
+             /* Invoke command handlers */
+             SC_ProcessRequest(BufPtr);
+         }
+-        else if (Result == CFE_SB_TIME_OUT)
++        else if (Result == CFE_SB_TIME_OUT || Result == CFE_SB_NO_MESSAGE)
+         {
+             /* no action, but also no error */
+         }

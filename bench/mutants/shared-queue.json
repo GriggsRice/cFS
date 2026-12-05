@@ -1,0 +1,170 @@
+[
+ {
+  "line": 73,
+  "kind": "drop_call",
+  "old": "    memset(OS_queue_table, 0, sizeof(OS_queue_table));",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 94,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(queue_id);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 95,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_APINAME(queue_name);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 97,
+  "kind": "drop_call",
+  "old": "    ARGCHECK(queue_depth <= OS_QUEUE_MAX_DEPTH, OS_QUEUE_INVALID_SIZE);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 106,
+  "kind": "drop_call",
+  "old": "        OS_OBJECT_INIT(token, queue, queue_name, queue_name);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 108,
+  "kind": "drop_assignment",
+  "old": "        queue->max_depth = queue_depth;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 109,
+  "kind": "drop_assignment",
+  "old": "        queue->max_size  = data_size;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 112,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_QueueCreate_Impl(&token, flags);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 115,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ObjectIdFinalizeNew(return_code, &token, queue_id);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 138,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ObjectIdFinalizeDelete(return_code, &token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 159,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_SIZE(size);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 162,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 166,
+  "kind": "operator",
+  "old": "        if (size < queue->max_size)",
+  "new": "        if (size <= queue->max_size)",
+  "nasa": "killed"
+ },
+ {
+  "line": 172,
+  "kind": "drop_assignment",
+  "old": "            return_code  = OS_QUEUE_INVALID_SIZE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 197,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_SIZE(size);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 200,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 204,
+  "kind": "operator",
+  "old": "        if (size > queue->max_size)",
+  "new": "        if (size >= queue->max_size)",
+  "nasa": "killed"
+ },
+ {
+  "line": 209,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_QUEUE_INVALID_SIZE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 213,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_QueuePut_Impl(&token, data, size, flags);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 231,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(queue_id);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 232,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(queue_name);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 253,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(queue_prop);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 263,
+  "kind": "operator",
+  "old": "        strncpy(queue_prop->name, record->name_entry, sizeof(queue_prop->name) - 1);",
+  "new": "        strncpy(queue_prop->name, record->name_entry, sizeof(queue_prop->name) + 1);",
+  "nasa": "survived"
+ },
+ {
+  "line": 265,
+  "kind": "drop_assignment",
+  "old": "        queue_prop->data_size   = queue->max_size;",
+  "new": "        ;",
+  "nasa": "survived"
+ }
+]

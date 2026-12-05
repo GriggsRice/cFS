@@ -1,0 +1,79 @@
+{
+ "model": "lmstudio-community/qwen4-35b-a3b",
+ "app": "hs",
+ "unit": "hs_event_monitor",
+ "prompt_chars": 163198,
+ "attempts": [
+  {
+   "seconds": 616.9,
+   "first_s": 38.4,
+   "input_tokens": 42588,
+   "output_tokens": 43201,
+   "finish": "stop",
+   "reasoning_chars": 121855,
+   "test_lines": 965,
+   "built": true,
+   "passes": false,
+   "checks": 195,
+   "failed": 22,
+   "coverage": {
+    "lines": 99.29,
+    "branches_taken": 94.44,
+    "branches_executed": 100.0
+   },
+   "mutants": null,
+   "real_bugs": null,
+   "no_code": false,
+   "scorer_failed": false
+  },
+  {
+   "seconds": 248.3,
+   "first_s": 11.9,
+   "input_tokens": 55148,
+   "output_tokens": 17698,
+   "finish": "stop",
+   "reasoning_chars": 25603,
+   "test_lines": 911,
+   "built": true,
+   "passes": true,
+   "checks": 203,
+   "failed": 0,
+   "coverage": {
+    "lines": 100.0,
+    "branches_taken": 95.83,
+    "branches_executed": 100.0
+   },
+   "mutants": [
+    "killed",
+    "survived",
+    "survived",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "survived",
+    "survived",
+    "killed",
+    "killed",
+    "killed",
+    "survived",
+    "survived",
+    "killed",
+    "killed"
+   ],
+   "real_bugs": {
+    "hs-98d1c1d-hs_event_monitor": "missed"
+   },
+   "no_code": false,
+   "scorer_failed": false
+  }
+ ]
+}

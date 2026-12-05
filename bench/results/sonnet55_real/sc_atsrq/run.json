@@ -1,0 +1,74 @@
+{
+ "model": "claude-sonnet-5-5",
+ "app": "sc",
+ "unit": "sc_atsrq",
+ "prompt_chars": 245147,
+ "attempts": [
+  {
+   "seconds": 305.1,
+   "first_s": 2.8,
+   "input_tokens": 113193,
+   "cached_tokens": 0,
+   "output_tokens": 55518,
+   "finish": "end_turn",
+   "cost_usd": 0.8382,
+   "test_lines": 1306,
+   "built": false,
+   "passes": false,
+   "checks": null,
+   "failed": null,
+   "coverage": null,
+   "mutants": null,
+   "real_bugs": null,
+   "no_code": false,
+   "scorer_failed": false
+  },
+  {
+   "seconds": 151.3,
+   "first_s": 2.3,
+   "input_tokens": 172546,
+   "cached_tokens": 113189,
+   "output_tokens": 34133,
+   "finish": "end_turn",
+   "cost_usd": 0.501,
+   "test_lines": 1308,
+   "built": true,
+   "passes": true,
+   "checks": 426,
+   "failed": 0,
+   "coverage": {
+    "lines": 100.0,
+    "branches_taken": 100.0,
+    "branches_executed": 100.0
+   },
+   "mutants": [
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed"
+   ],
+   "real_bugs": {
+    "sc-ee21c30": "caught"
+   },
+   "no_code": false,
+   "scorer_failed": false
+  }
+ ]
+}

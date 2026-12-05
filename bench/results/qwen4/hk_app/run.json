@@ -1,0 +1,66 @@
+{
+ "model": "lmstudio-community/qwen4-35b-a3b",
+ "app": "hk",
+ "unit": "hk_app",
+ "prompt_chars": 84270,
+ "attempts": [
+  {
+   "seconds": 419.6,
+   "first_s": 19.7,
+   "input_tokens": 22205,
+   "output_tokens": 30746,
+   "finish": "stop",
+   "reasoning_chars": 87163,
+   "test_lines": 637,
+   "built": false,
+   "passes": false,
+   "checks": null,
+   "failed": null,
+   "coverage": null,
+   "mutants": null,
+   "real_bugs": null,
+   "no_code": false,
+   "scorer_failed": false
+  },
+  {
+   "seconds": 321.1,
+   "first_s": 8.9,
+   "input_tokens": 31624,
+   "output_tokens": 23537,
+   "finish": "stop",
+   "reasoning_chars": 62164,
+   "test_lines": 647,
+   "built": false,
+   "passes": false,
+   "checks": null,
+   "failed": null,
+   "coverage": null,
+   "mutants": null,
+   "real_bugs": null,
+   "no_code": false,
+   "scorer_failed": false
+  },
+  {
+   "seconds": 113.4,
+   "first_s": 8.9,
+   "input_tokens": 41119,
+   "output_tokens": 8119,
+   "finish": "stop",
+   "reasoning_chars": 3184,
+   "test_lines": 646,
+   "built": true,
+   "passes": false,
+   "checks": 214,
+   "failed": 7,
+   "coverage": {
+    "lines": 100.0,
+    "branches_taken": 100.0,
+    "branches_executed": 100.0
+   },
+   "mutants": null,
+   "real_bugs": null,
+   "no_code": false,
+   "scorer_failed": false
+  }
+ ]
+}

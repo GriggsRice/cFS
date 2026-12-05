@@ -1,0 +1,135 @@
+[
+ {
+  "line": 184,
+  "kind": "drop_assignment",
+  "old": "    pdst->octets[0]   = val & 0xFF;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 353,
+  "kind": "operator",
+  "old": "        while (encode_size > 0)",
+  "new": "        while (encode_size >= 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 380,
+  "kind": "drop_call",
+  "old": "        FSV(peh->flags, CF_CFDP_PduHeader_FLAGS_MODE, plh->txm_mode);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 385,
+  "kind": "operator",
+  "old": "        FSV(peh->eid_tsn_lengths, CF_CFDP_PduHeader_LENGTHS_ENTITY, plh->eid_length - 1);",
+  "new": "        FSV(peh->eid_tsn_lengths, CF_CFDP_PduHeader_LENGTHS_ENTITY, plh->eid_length + 1);",
+  "nasa": "killed"
+ },
+ {
+  "line": 386,
+  "kind": "drop_call",
+  "old": "        FSV(peh->eid_tsn_lengths, CF_CFDP_PduHeader_SEGMENT_METADATA, plh->segment_meta_flag);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 493,
+  "kind": "drop_call",
+  "old": "        CF_Codec_Store_uint8(&(tlv->type), pltlv->type);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 528,
+  "kind": "operator",
+  "old": "    if (sr != NULL)",
+  "new": "    if (sr == NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 545,
+  "kind": "operator",
+  "old": "    for (i = 0; CF_CODEC_IS_OK(state) && i < pltlv->num_tlv; ++i)",
+  "new": "    for (i = 0; CF_CODEC_IS_OK(state) && i <= pltlv->num_tlv; ++i)",
+  "nasa": "killed"
+ },
+ {
+  "line": 641,
+  "kind": "drop_call",
+  "old": "        CF_Codec_Store_uint8(&(eof->cc), 0);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 665,
+  "kind": "drop_call",
+  "old": "        FSV(fin->flags, CF_CFDP_PduFin_FLAGS_DELIVERY_CODE, plfin->delivery_code);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 708,
+  "kind": "drop_call",
+  "old": "        CF_Codec_Store_uint32(&(nak->scope_start), plnak->scope_start);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 743,
+  "kind": "drop_assignment",
+  "old": "    temp_val = 0;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 797,
+  "kind": "drop_assignment",
+  "old": "            plh->source_eid      = CF_DecodeIntegerInSize(state, plh->eid_length);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 839,
+  "kind": "operator",
+  "old": "    if (lv != NULL)",
+  "new": "    if (lv == NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 867,
+  "kind": "drop_assignment",
+  "old": "            pltlv->data.eid = CF_DecodeIntegerInSize(state, pltlv->length);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 908,
+  "kind": "drop_assignment",
+  "old": "        plmd->close_req     = FGV(md->segmentation_control, CF_CFDP_PduMd_CLOSURE_REQUESTED);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 971,
+  "kind": "operator",
+  "old": "    if (fd != NULL)",
+  "new": "    if (fd == NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1029,
+  "kind": "operator",
+  "old": "    if (fin != NULL)",
+  "new": "    if (fin == NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1035,
+  "kind": "drop_call",
+  "old": "        CF_CFDP_DecodeAllTlv(state, &plfin->tlv_list, CF_PDU_MAX_TLV);",
+  "new": "        ;",
+  "nasa": "survived"
+ }
+]

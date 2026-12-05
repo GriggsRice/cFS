@@ -1,0 +1,26 @@
+{
+ "app": "osal",
+ "unit": "shared-idmap",
+ "bugs": [
+  {
+   "id": "osal-8d4bf62",
+   "commit": "8d4bf620214b227b3a006cd6a3538db635fc5099",
+   "date": "2021-05-27",
+   "subject": "Fix #1015, resolve discrepancies between idmap API and unit tests",
+   "file": "src/os/shared/src/osapi-idmap.c",
+   "patch": "/bench/realbugs/patches/osal-8d4bf62.patch",
+   "fuzzy": false,
+   "nasa_app_level": true
+  },
+  {
+   "id": "osal-d81c5ab-idmap",
+   "commit": "d81c5ab9d1333ad532e93665f8dbe4900834178f",
+   "date": "2020-12-29",
+   "subject": "Fix #445, add pointer parameter checks",
+   "file": "src/os/shared/src/osapi-idmap.c",
+   "patch": "/bench/realbugs/patches/osal-d81c5ab-idmap.patch",
+   "fuzzy": false,
+   "nasa_app_level": true
+  }
+ ]
+}

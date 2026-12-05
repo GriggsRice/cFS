@@ -1,0 +1,142 @@
+[
+ {
+  "line": 74,
+  "kind": "drop_call",
+  "old": "    memset(OS_dir_table, 0, sizeof(OS_dir_table));",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 90,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 92,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_DirCreate_Impl(local_path, access);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 112,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(dir_id);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 115,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 118,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ObjectIdAllocateNew(LOCAL_OBJID_TYPE, NULL, &token);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 119,
+  "kind": "operator",
+  "old": "        if (return_code == OS_SUCCESS)",
+  "new": "        if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 127,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_DirOpen_Impl(&token, local_path);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 130,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ObjectIdFinalizeNew(return_code, &token, dir_id);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 150,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 152,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_DirClose_Impl(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 155,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ObjectIdFinalizeDelete(return_code, &token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 173,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(dirent);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 177,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 189,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_DirRead_Impl(&token, dirent);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 191,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 210,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 212,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_DirRewind_Impl(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 230,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 232,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_DirRemove_Impl(local_path);",
+  "new": "        ;",
+  "nasa": "survived"
+ }
+]

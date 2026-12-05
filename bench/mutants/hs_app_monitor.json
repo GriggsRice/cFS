@@ -1,0 +1,170 @@
+[
+ {
+  "line": 41,
+  "kind": "operator",
+  "old": "    bool IsValid = true;",
+  "new": "    bool IsValid = false;",
+  "nasa": "killed"
+ },
+ {
+  "line": 43,
+  "kind": "operator",
+  "old": "    if (ActionType < HS_AMTActType_NOACT)",
+  "new": "    if (ActionType <= HS_AMTActType_NOACT)",
+  "nasa": "survived"
+ },
+ {
+  "line": 45,
+  "kind": "operator",
+  "old": "        IsValid = false;",
+  "new": "        IsValid = true;",
+  "nasa": "survived"
+ },
+ {
+  "line": 52,
+  "kind": "drop_assignment",
+  "old": "        IsValid = false;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 78,
+  "kind": "drop_call",
+  "old": "            HS_SET_TLM_ENABLE_BITMASK(AppMonEnableBits, TableIndex);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 128,
+  "kind": "drop_assignment",
+  "old": "                HS_AppData.ServiceWatchdogFlag = HS_State_DISABLED;",
+  "new": "                ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 175,
+  "kind": "operator",
+  "old": "            HS_MsgAct_TriggerAction(AMEntryPtr->ActionType - HS_AMTActType_LAST_NONMSG,",
+  "new": "            HS_MsgAct_TriggerAction(AMEntryPtr->ActionType + HS_AMTActType_LAST_NONMSG,",
+  "nasa": "survived"
+ },
+ {
+  "line": 240,
+  "kind": "operator",
+  "old": "    if ((Status == CFE_SUCCESS) && (AMStatePtr->LastExeCount != AppInfo.ExecutionCounter))",
+  "new": "    if ((Status == CFE_SUCCESS) || (AMStatePtr->LastExeCount != AppInfo.ExecutionCounter))",
+  "nasa": "killed"
+ },
+ {
+  "line": 255,
+  "kind": "operator",
+  "old": "        if (AMStatePtr->CheckInCountdown == 0)",
+  "new": "        if (AMStatePtr->CheckInCountdown != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 285,
+  "kind": "operator",
+  "old": "        if (AMEntryPtr == NULL)",
+  "new": "        if (AMEntryPtr != NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 323,
+  "kind": "operator",
+  "old": "    if (TableData == NULL)",
+  "new": "    if (TableData != NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 337,
+  "kind": "drop_assignment",
+  "old": "        EntryResult = HS_AMTVal_NO_ERR;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 351,
+  "kind": "drop_assignment",
+  "old": "            EntryResult = HS_AMTVal_ERR_NUL;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 375,
+  "kind": "drop_assignment",
+  "old": "            BadName[OS_MAX_API_NAME - 1] = '\\0';",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 426,
+  "kind": "drop_assignment",
+  "old": "            AMStatePtr->Enable           = false;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 454,
+  "kind": "drop_call",
+  "old": "    CFE_TBL_ReleaseAddress(HS_AppData.AMTableHandle);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 469,
+  "kind": "operator",
+  "old": "    if (Status < CFE_SUCCESS)",
+  "new": "    if (Status <= CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 474,
+  "kind": "operator",
+  "old": "        if ((HS_AppData.AppMonLoaded == HS_State_ENABLED) || (HS_AppData.CurrentAppMonState == HS_State_ENABLED))",
+  "new": "        if ((HS_AppData.AppMonLoaded != HS_State_ENABLED) || (HS_AppData.CurrentAppMonState == HS_State_ENABLED))",
+  "nasa": "killed"
+ },
+ {
+  "line": 480,
+  "kind": "drop_assignment",
+  "old": "            HS_AppData.CurrentAppMonState = HS_State_DISABLED;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 481,
+  "kind": "drop_assignment",
+  "old": "            HS_AppData.AppMonLoaded       = HS_State_DISABLED;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 484,
+  "kind": "drop_assignment",
+  "old": "        TableTempPtr = NULL;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 494,
+  "kind": "drop_assignment",
+  "old": "    HS_AppData.AMTablePtr = TableTempPtr;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 499,
+  "kind": "operator",
+  "old": "    if (HS_AppData.AppMonLoaded != WasLoaded || Status == CFE_TBL_INFO_UPDATED)",
+  "new": "    if (HS_AppData.AppMonLoaded != WasLoaded && Status == CFE_TBL_INFO_UPDATED)",
+  "nasa": "killed"
+ },
+ {
+  "line": 501,
+  "kind": "drop_call",
+  "old": "        HS_AppMon_StatusRefresh();",
+  "new": "        ;",
+  "nasa": "killed"
+ }
+]

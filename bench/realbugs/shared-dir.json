@@ -1,0 +1,16 @@
+{
+ "app": "osal",
+ "unit": "shared-dir",
+ "bugs": [
+  {
+   "id": "osal-9e85ba9",
+   "commit": "9e85ba9a6f7193c153c8c404b5420a1304e342bc",
+   "date": "2021-05-11",
+   "subject": "Fix #999, propagate status code in OS_rmdir",
+   "file": "src/os/shared/src/osapi-dir.c",
+   "patch": "/bench/realbugs/patches/osal-9e85ba9.patch",
+   "fuzzy": false,
+   "nasa_app_level": false
+  }
+ ]
+}

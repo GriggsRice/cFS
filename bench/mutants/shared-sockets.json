@@ -1,0 +1,170 @@
+[
+ {
+  "line": 98,
+  "kind": "operator",
+  "old": "    if (OS_SocketAddrGetPort_Impl(&port, Addr) == OS_SUCCESS)",
+  "new": "    if (OS_SocketAddrGetPort_Impl(&port, Addr) != OS_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 139,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_SocketOpen_Impl(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 171,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_SUCCESS;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 191,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 206,
+  "kind": "operator",
+  "old": "        else if ((stream->stream_state & (OS_STREAM_STATE_LISTENING | OS_STREAM_STATE_CONNECTED)) != 0)",
+  "new": "        else if ((stream->stream_state & (OS_STREAM_STATE_LISTENING | OS_STREAM_STATE_CONNECTED)) == 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 215,
+  "kind": "operator",
+  "old": "            if (return_code == OS_SUCCESS)",
+  "new": "            if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 294,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(Addr);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 298,
+  "kind": "drop_call",
+  "old": "    memset(&conn_token, 0, sizeof(conn_token));",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 328,
+  "kind": "drop_assignment",
+  "old": "                conn->socket_domain = sock->socket_domain;",
+  "new": "                ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 335,
+  "kind": "operator",
+  "old": "                if (return_code == OS_SUCCESS)",
+  "new": "                if (return_code != OS_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 347,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&sock_token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 377,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(Addr);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 386,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_TYPE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 388,
+  "kind": "operator",
+  "old": "        else if (stream->socket_type == OS_SocketType_STREAM && (stream->stream_state & OS_STREAM_STATE_CONNECTED) != 0)",
+  "new": "        else if (stream->socket_type != OS_SocketType_STREAM && (stream->stream_state & OS_STREAM_STATE_CONNECTED) != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 427,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 438,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_STATE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 558,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_TYPE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 614,
+  "kind": "drop_assignment",
+  "old": "        sock_prop->creator = record->creator;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 617,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 692,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(Addr);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 711,
+  "kind": "operator",
+  "old": "    if (opt_id < OS_socket_option_UNDEFINED || opt_id >= OS_socket_option_MAX)",
+  "new": "    if (opt_id <= OS_socket_option_UNDEFINED || opt_id >= OS_socket_option_MAX)",
+  "nasa": "killed"
+ },
+ {
+  "line": 717,
+  "kind": "drop_call",
+  "old": "        memset(optval, 0, sizeof(*optval));",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 743,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(optval);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 756,
+  "kind": "drop_call",
+  "old": "            OS_ObjectIdRelease(&token);",
+  "new": "            ;",
+  "nasa": "survived"
+ }
+]

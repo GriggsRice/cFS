@@ -1,0 +1,54 @@
+{
+ "app": "cs",
+ "unit": "cs_table_processing",
+ "candidate": "nasa",
+ "started": "2026-12-05 13:39:36",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 174,
+  "passed": 174,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": ""
+ },
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 100.0,
+  "branches_executed": 100.0
+ },
+ "mutants": [
+  "killed",
+  "survived",
+  "killed",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "survived",
+  "survived",
+  "survived",
+  "survived",
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "killed"
+ ],
+ "real_bugs": {
+  "cs-390e87a": "missed"
+ },
+ "seconds": 6.8
+}

@@ -1,0 +1,86 @@
+[
+ {
+  "line": 64,
+  "kind": "drop_assignment",
+  "old": "    PayloadPtr->CommandCounter      = HK_AppData.CommandCounter;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 65,
+  "kind": "drop_assignment",
+  "old": "    PayloadPtr->CommandErrorCounter = HK_AppData.CommandErrorCounter;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 66,
+  "kind": "drop_assignment",
+  "old": "    PayloadPtr->MissingDataCtr      = HK_AppData.MissingDataCtr;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 67,
+  "kind": "drop_assignment",
+  "old": "    PayloadPtr->CombinedPacketsSent = HK_AppData.CombinedPacketsSent;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 68,
+  "kind": "drop_assignment",
+  "old": "    PayloadPtr->MemPoolHandle       = HK_AppData.MemPoolHandle;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 71,
+  "kind": "drop_call",
+  "old": "    CFE_SB_TimeStampMsg(CFE_MSG_PTR(HK_AppData.HkPacket.TelemetryHeader));",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 72,
+  "kind": "drop_call",
+  "old": "    CFE_SB_TransmitMsg(CFE_MSG_PTR(HK_AppData.HkPacket.TelemetryHeader), true);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 75,
+  "kind": "operator",
+  "old": "    if (HK_CheckStatusOfTables() != HK_SUCCESS)",
+  "new": "    if (HK_CheckStatusOfTables() == HK_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 77,
+  "kind": "drop_assignment",
+  "old": "        HK_AppData.RunStatus = CFE_ES_RunStatus_APP_ERROR;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 98,
+  "kind": "operator",
+  "old": "    HK_AppData.CommandCounter++;",
+  "new": "    HK_AppData.CommandCounter--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 110,
+  "kind": "drop_call",
+  "old": "    HK_ResetHkData();",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 111,
+  "kind": "drop_call",
+  "old": "    CFE_EVS_SendEvent(HK_RESET_INF_EID, CFE_EVS_EventType_INFORMATION, \"HK Reset Counters command received\");",
+  "new": "    ;",
+  "nasa": "killed"
+ }
+]

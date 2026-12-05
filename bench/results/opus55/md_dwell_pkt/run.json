@@ -1,0 +1,77 @@
+{
+ "model": "claude-opus-5-5",
+ "app": "md",
+ "unit": "md_dwell_pkt",
+ "prompt_chars": 116507,
+ "attempts": [
+  {
+   "seconds": 311.4,
+   "first_s": 1.1,
+   "input_tokens": 54654,
+   "output_tokens": 42333,
+   "finish": "end_turn",
+   "cost_usd": 1.0653,
+   "test_lines": 1028,
+   "built": true,
+   "passes": false,
+   "checks": 319,
+   "failed": 9,
+   "coverage": {
+    "lines": 100.0,
+    "branches_taken": 100.0,
+    "branches_executed": 100.0
+   },
+   "mutants": null,
+   "no_code": false,
+   "scorer_failed": false
+  },
+  {
+   "seconds": 166.9,
+   "first_s": 1.1,
+   "input_tokens": 97523,
+   "output_tokens": 25241,
+   "finish": "end_turn",
+   "cost_usd": 0.8949,
+   "test_lines": 1026,
+   "built": true,
+   "passes": true,
+   "checks": 319,
+   "failed": 0,
+   "coverage": {
+    "lines": 100.0,
+    "branches_taken": 100.0,
+    "branches_executed": 100.0
+   },
+   "mutants": [
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed"
+   ],
+   "no_code": false,
+   "scorer_failed": false
+  }
+ ]
+}

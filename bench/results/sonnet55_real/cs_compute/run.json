@@ -1,0 +1,80 @@
+{
+ "model": "claude-sonnet-5-5",
+ "app": "cs",
+ "unit": "cs_compute",
+ "prompt_chars": 286545,
+ "attempts": [
+  {
+   "seconds": 618.2,
+   "first_s": 3.1,
+   "input_tokens": 132675,
+   "cached_tokens": 0,
+   "output_tokens": 107632,
+   "finish": "end_turn",
+   "cost_usd": 1.408,
+   "test_lines": 2096,
+   "built": true,
+   "passes": false,
+   "checks": 802,
+   "failed": 1,
+   "coverage": {
+    "lines": 100.0,
+    "branches_taken": 100.0,
+    "branches_executed": 100.0
+   },
+   "mutants": null,
+   "real_bugs": null,
+   "no_code": false,
+   "scorer_failed": false
+  },
+  {
+   "seconds": 208.2,
+   "first_s": 4.9,
+   "input_tokens": 240426,
+   "cached_tokens": 0,
+   "output_tokens": 47031,
+   "finish": "end_turn",
+   "cost_usd": 1.0714,
+   "test_lines": 2112,
+   "built": true,
+   "passes": true,
+   "checks": 802,
+   "failed": 0,
+   "coverage": {
+    "lines": 100.0,
+    "branches_taken": 100.0,
+    "branches_executed": 100.0
+   },
+   "mutants": [
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed"
+   ],
+   "real_bugs": {
+    "cs-8e58df7": "caught"
+   },
+   "no_code": false,
+   "scorer_failed": false
+  }
+ ]
+}

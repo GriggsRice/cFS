@@ -1,0 +1,170 @@
+[
+ {
+  "line": 60,
+  "kind": "operator",
+  "old": "    for (Loop = 0; Loop < HK_COPY_TABLE_ENTRIES; Loop++)",
+  "new": "    for (Loop = 0; Loop < HK_COPY_TABLE_ENTRIES; Loop--)",
+  "nasa": "killed"
+ },
+ {
+  "line": 70,
+  "kind": "operator",
+  "old": "            LastByteAccessed = CpyTblEntry->InputOffset + CpyTblEntry->NumBytes;",
+  "new": "            LastByteAccessed = CpyTblEntry->InputOffset - CpyTblEntry->NumBytes;",
+  "nasa": "killed"
+ },
+ {
+  "line": 125,
+  "kind": "operator",
+  "old": "        if (CFE_SB_IsValidMsgId(EntryPtr->OutputMid) || CFE_SB_IsValidMsgId(EntryPtr->InputMid))",
+  "new": "        if (CFE_SB_IsValidMsgId(EntryPtr->OutputMid) && CFE_SB_IsValidMsgId(EntryPtr->InputMid))",
+  "nasa": "killed"
+ },
+ {
+  "line": 150,
+  "kind": "drop_assignment",
+  "old": "            EntryTail  = EntryPtr->InputOffset;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 154,
+  "kind": "operator",
+  "old": "            if (EntryTail > HK_MAX_COMBINED_PACKET_SIZE)",
+  "new": "            if (EntryTail >= HK_MAX_COMBINED_PACKET_SIZE)",
+  "nasa": "survived"
+ },
+ {
+  "line": 162,
+  "kind": "drop_assignment",
+  "old": "                HKStatus = HK_ERROR;",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 167,
+  "kind": "drop_assignment",
+  "old": "            EntryTail  = EntryPtr->OutputOffset;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 184,
+  "kind": "operator",
+  "old": "        ++EntryPtr;",
+  "new": "        --EntryPtr;",
+  "nasa": "killed"
+ },
+ {
+  "line": 188,
+  "kind": "operator",
+  "old": "    if (HKStatus != HK_SUCCESS)",
+  "new": "    if (HKStatus == HK_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 222,
+  "kind": "operator",
+  "old": "    if (((void *)CpyTblPtr == NULL) || ((void *)RtTblPtr == NULL))",
+  "new": "    if (((void *)CpyTblPtr != NULL) || ((void *)RtTblPtr == NULL))",
+  "nasa": "killed"
+ },
+ {
+  "line": 236,
+  "kind": "operator",
+  "old": "    for (Loop1 = 0; Loop1 < HK_COPY_TABLE_ENTRIES; Loop1++)",
+  "new": "    for (Loop1 = 0; Loop1 < HK_COPY_TABLE_ENTRIES; Loop1--)",
+  "nasa": "killed"
+ },
+ {
+  "line": 249,
+  "kind": "drop_assignment",
+  "old": "        OuterRtEntry  = &StartOfRtTable[Loop1];",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 254,
+  "kind": "operator",
+  "old": "            && (CFE_ES_MEMADDRESS_TO_PTR(OuterRtEntry->OutputPktAddr) == NULL))",
+  "new": "            && (CFE_ES_MEMADDRESS_TO_PTR(OuterRtEntry->OutputPktAddr) != NULL))",
+  "nasa": "killed"
+ },
+ {
+  "line": 257,
+  "kind": "drop_assignment",
+  "old": "            MidOfThisPacket  = OuterCpyEntry->OutputMid;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 282,
+  "kind": "operator",
+  "old": "            if (SizeOfThisPacket > 0)",
+  "new": "            if (SizeOfThisPacket >= 0)",
+  "nasa": "survived"
+ },
+ {
+  "line": 299,
+  "kind": "drop_assignment",
+  "old": "                            InnerRtEntry->OutputPktAddr = CFE_ES_MEMADDRESS_C(NewPacketAddr);",
+  "new": "                            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 329,
+  "kind": "drop_assignment",
+  "old": "                    InnerDefEntry = &StartOfCopyTable[Loop2];",
+  "new": "                    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 396,
+  "kind": "operator",
+  "old": "        if (OutputPktAddr != NULL)",
+  "new": "        if (OutputPktAddr == NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 405,
+  "kind": "operator",
+  "old": "                for (Loop2 = 0; Loop2 < HK_COPY_TABLE_ENTRIES; Loop2++)",
+  "new": "                for (Loop2 = 0; Loop2 <= HK_COPY_TABLE_ENTRIES; Loop2++)",
+  "nasa": "survived"
+ },
+ {
+  "line": 407,
+  "kind": "drop_assignment",
+  "old": "                    InnerDefEntry = &StartOfCopyTable[Loop2];",
+  "new": "                    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 408,
+  "kind": "drop_assignment",
+  "old": "                    InnerRtEntry  = &StartOfRtTable[Loop2];",
+  "new": "                    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 470,
+  "kind": "operator",
+  "old": "    for (Loop = 0; ((Loop < HK_COPY_TABLE_ENTRIES) && (PacketFound == false)); Loop++)",
+  "new": "    for (Loop = 0; ((Loop < HK_COPY_TABLE_ENTRIES) && (PacketFound == true)); Loop++)",
+  "nasa": "killed"
+ },
+ {
+  "line": 597,
+  "kind": "drop_assignment",
+  "old": "                        HKStatus = HK_SUCCESS;",
+  "new": "                        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 745,
+  "kind": "operator",
+  "old": "    for (Loop = 0; Loop < HK_COPY_TABLE_ENTRIES; Loop++)",
+  "new": "    for (Loop = 0; Loop < HK_COPY_TABLE_ENTRIES; Loop--)",
+  "nasa": "killed"
+ }
+]

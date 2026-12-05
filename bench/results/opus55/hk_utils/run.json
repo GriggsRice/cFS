@@ -1,0 +1,71 @@
+{
+ "model": "claude-opus-5-5",
+ "app": "hk",
+ "unit": "hk_utils",
+ "prompt_chars": 103656,
+ "attempts": [
+  {
+   "seconds": 523.2,
+   "first_s": 1.0,
+   "input_tokens": 47222,
+   "output_tokens": 64000,
+   "finish": "max_tokens",
+   "cost_usd": 1.4689,
+   "test_lines": 0,
+   "built": false,
+   "passes": false,
+   "checks": null,
+   "failed": null,
+   "coverage": null,
+   "mutants": null,
+   "no_code": false,
+   "scorer_failed": false
+  },
+  {
+   "seconds": 266.4,
+   "first_s": 1.2,
+   "input_tokens": 111336,
+   "output_tokens": 42064,
+   "finish": "end_turn",
+   "cost_usd": 1.2866,
+   "test_lines": 1551,
+   "built": true,
+   "passes": true,
+   "checks": 427,
+   "failed": 0,
+   "coverage": {
+    "lines": 100.0,
+    "branches_taken": 100.0,
+    "branches_executed": 100.0
+   },
+   "mutants": [
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "survived",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed"
+   ],
+   "no_code": false,
+   "scorer_failed": false
+  }
+ ]
+}

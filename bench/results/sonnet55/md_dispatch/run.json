@@ -1,0 +1,97 @@
+{
+ "model": "claude-sonnet-5-5",
+ "app": "md",
+ "unit": "md_dispatch",
+ "prompt_chars": 113220,
+ "attempts": [
+  {
+   "seconds": 59.8,
+   "first_s": 1.8,
+   "input_tokens": 53856,
+   "output_tokens": 11481,
+   "finish": "end_turn",
+   "cost_usd": 0.2225,
+   "test_lines": 373,
+   "built": true,
+   "passes": false,
+   "checks": 239,
+   "failed": 0,
+   "coverage": {
+    "lines": 100.0,
+    "branches_taken": 100.0,
+    "branches_executed": 100.0
+   },
+   "mutants": null,
+   "no_code": false,
+   "scorer_failed": false
+  },
+  {
+   "seconds": 46.6,
+   "first_s": 2.2,
+   "input_tokens": 66434,
+   "output_tokens": 9770,
+   "finish": "end_turn",
+   "cost_usd": 0.2306,
+   "test_lines": 378,
+   "built": true,
+   "passes": false,
+   "checks": 237,
+   "failed": 4,
+   "coverage": {
+    "lines": 98.44,
+    "branches_taken": 96.55,
+    "branches_executed": 100.0
+   },
+   "mutants": null,
+   "no_code": false,
+   "scorer_failed": false
+  },
+  {
+   "seconds": 41.9,
+   "first_s": 1.2,
+   "input_tokens": 76508,
+   "output_tokens": 9196,
+   "finish": "end_turn",
+   "cost_usd": 0.245,
+   "test_lines": 377,
+   "built": true,
+   "passes": true,
+   "checks": 239,
+   "failed": 0,
+   "coverage": {
+    "lines": 100.0,
+    "branches_taken": 100.0,
+    "branches_executed": 100.0
+   },
+   "mutants": [
+    "killed",
+    "survived",
+    "survived",
+    "survived",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed",
+    "killed"
+   ],
+   "no_code": false,
+   "scorer_failed": false
+  }
+ ]
+}

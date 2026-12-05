@@ -1,0 +1,52 @@
+{
+ "app": "md",
+ "unit": "md_dwell_pkt",
+ "candidate": "nasa",
+ "started": "2026-12-05 07:59:32",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 83,
+  "passed": 83,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": ""
+ },
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 100.0,
+  "branches_executed": 100.0
+ },
+ "mutants": [
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "survived",
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "survived",
+  "survived",
+  "survived",
+  "survived",
+  "survived",
+  "killed",
+  "survived"
+ ],
+ "seconds": 24.8
+}

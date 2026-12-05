@@ -1,0 +1,16 @@
+{
+ "app": "osal",
+ "unit": "shared-file",
+ "bugs": [
+  {
+   "id": "osal-21cc7f5",
+   "commit": "21cc7f59be4abf9b6448b70ead6f62afdf5b69d8",
+   "date": "2022-02-23",
+   "subject": "Fix #1222, protect if OS_FDGetInfo called on socket",
+   "file": "src/os/shared/src/osapi-file.c",
+   "patch": "/bench/realbugs/patches/osal-21cc7f5.patch",
+   "fuzzy": false,
+   "nasa_app_level": true
+  }
+ ]
+}
