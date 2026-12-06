@@ -2,7 +2,7 @@
  "app": "md",
  "unit": "md_dispatch",
  "candidate": "nasa",
- "started": "2026-12-05 07:59:27",
+ "started": "2026-12-06 02:59:55",
  "built": true,
  "build_errors": "",
  "run": {
@@ -12,8 +12,11 @@
   "passed": 129,
   "failed": 0,
   "summary": true,
-  "fail_lines": ""
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
  },
+ "flaky": false,
  "passes": true,
  "coverage": {
   "lines": 100.0,
@@ -47,5 +50,32 @@
   "killed",
   "killed"
  ],
- "seconds": 4.5
+ "mutant_reasons": [
+  "check",
+  null,
+  null,
+  null,
+  "check",
+  "check",
+  null,
+  null,
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check"
+ ],
+ "seconds": 4.2
 }

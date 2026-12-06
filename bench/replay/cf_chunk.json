@@ -1,0 +1,74 @@
+{
+ "app": "cf",
+ "unit": "cf_chunk",
+ "module": "apps/cf",
+ "source": "fsw/src/cf_chunk.c",
+ "test": "unit-test/cf_chunk_tests.c",
+ "nasa_tests": "nasa_tests_fa06c372.c",
+ "versions": [
+  {
+   "id": "v00",
+   "sha": "fa06c37225b82da2935e73e9c4ff0def4e338441",
+   "date": "2022-08-10",
+   "subject": "Fix #306, Resolve chunk add and gap bugs",
+   "test_changed": true,
+   "file": "fa06c372.c"
+  },
+  {
+   "id": "v01",
+   "sha": "09a899f413a9d456cb698969bb251cb3907bfac5",
+   "date": "2022-10-11",
+   "subject": "Fix #330, Clean up redundant comments and empty lines",
+   "test_changed": true,
+   "file": "09a899f4.c"
+  },
+  {
+   "id": "v02",
+   "sha": "4ce1aa9a275fdb3812506be6d54b264faf4ea3d6",
+   "date": "2023-03-09",
+   "subject": "Fix #109, Move variables declared mid-function to the top",
+   "test_changed": false,
+   "file": "4ce1aa9a.c"
+  },
+  {
+   "id": "v03",
+   "sha": "3c2889f8b5507e4830084ae6516673c2f993f76c",
+   "date": "2023-03-13",
+   "subject": "Fix #145, Clean up CF return codes",
+   "test_changed": false,
+   "file": "3c2889f8.c"
+  },
+  {
+   "id": "v04",
+   "sha": "d41d8ae9c4b953ba80f01131f5f094ce27945ad9",
+   "date": "2023-09-29",
+   "subject": "Fix #265, change variable names to be more informative",
+   "test_changed": false,
+   "file": "d41d8ae9.c"
+  },
+  {
+   "id": "v05",
+   "sha": "c6fe5f47783187577759d101b6901779d95b79da",
+   "date": "2025-12-17",
+   "subject": "Fix #481, simplify and consolidate state machines",
+   "test_changed": true,
+   "file": "c6fe5f47.c"
+  },
+  {
+   "id": "v06",
+   "sha": "20576fdf0e308343d58cbe7c0693efee87b5e0f0",
+   "date": "2026-04-07",
+   "subject": "Whitespace and formatting changes (applied via clang-format)",
+   "test_changed": true,
+   "file": "20576fdf.c"
+  },
+  {
+   "id": "v07",
+   "sha": "91cd2ec8ae9b2976cdf4a931e7140adfe7ace465",
+   "date": "2026-09-08",
+   "subject": "Fix #517, Ignore empty ranges in CF_ChunkListAdd",
+   "test_changed": true,
+   "file": "91cd2ec8.c"
+  }
+ ]
+}

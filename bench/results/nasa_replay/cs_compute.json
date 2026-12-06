@@ -1,0 +1,56 @@
+{
+ "app": "cs",
+ "unit": "cs_compute",
+ "candidate": "/bench/replay/cs_compute/nasa_tests_d6b1eff2.c",
+ "started": "2026-12-06 02:57:53",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 356,
+  "passed": 356,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
+ },
+ "flaky": false,
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 100.0,
+  "branches_executed": 100.0
+ },
+ "versions": [
+  {
+   "id": "v01",
+   "built": true,
+   "status": "ok",
+   "total": 356,
+   "failed": 0,
+   "fail_ids": [],
+   "evidence": ""
+  },
+  {
+   "id": "v02",
+   "built": true,
+   "status": "ok",
+   "total": 356,
+   "failed": 0,
+   "fail_ids": [],
+   "evidence": ""
+  },
+  {
+   "id": "v03",
+   "built": true,
+   "status": "ok",
+   "total": 356,
+   "failed": 0,
+   "fail_ids": [],
+   "evidence": ""
+  }
+ ],
+ "seconds": 1.0
+}

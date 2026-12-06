@@ -1,0 +1,191 @@
+[
+ {
+  "line": 48,
+  "kind": "operator",
+  "old": "    IsValidLength = true;",
+  "new": "    IsValidLength = false;",
+  "nasa": "killed"
+ },
+ {
+  "line": 48,
+  "kind": "drop_assignment",
+  "old": "    IsValidLength = true;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 49,
+  "kind": "drop_assignment",
+  "old": "    ActualLength  = 0;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 50,
+  "kind": "drop_assignment",
+  "old": "    MsgId         = CFE_SB_INVALID_MSG_ID;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 51,
+  "kind": "drop_assignment",
+  "old": "    FcnCode       = 0;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 53,
+  "kind": "drop_call",
+  "old": "    CFE_MSG_GetSize(MsgPtr, &ActualLength);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 56,
+  "kind": "operator",
+  "old": "    if (ExpectedLength != ActualLength)",
+  "new": "    if (ExpectedLength == ActualLength)",
+  "nasa": "killed"
+ },
+ {
+  "line": 58,
+  "kind": "drop_call",
+  "old": "        CFE_MSG_GetMsgId(MsgPtr, &MsgId);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 59,
+  "kind": "drop_call",
+  "old": "        CFE_MSG_GetFcnCode(MsgPtr, &FcnCode);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 69,
+  "kind": "operator",
+  "old": "        IsValidLength = false;",
+  "new": "        IsValidLength = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 69,
+  "kind": "drop_assignment",
+  "old": "        IsValidLength = false;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 70,
+  "kind": "operator",
+  "old": "        MD_AppData.CommandErrorCounter++;",
+  "new": "        MD_AppData.CommandErrorCounter--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 80,
+  "kind": "drop_call",
+  "old": "    CFE_MSG_GetFcnCode(&BufPtr->Msg, &CommandCode);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 86,
+  "kind": "drop_call",
+  "old": "                MD_NoopCmd((MD_NoopCmd_t *)BufPtr);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 92,
+  "kind": "drop_call",
+  "old": "                MD_ResetCountersCmd((MD_ResetCountersCmd_t *)BufPtr);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 98,
+  "kind": "drop_call",
+  "old": "                MD_StartDwellCmd((MD_StartDwellCmd_t *)BufPtr);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 104,
+  "kind": "drop_call",
+  "old": "                MD_StopDwellCmd((MD_StopDwellCmd_t *)BufPtr);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 110,
+  "kind": "drop_call",
+  "old": "                MD_JamDwellCmd((MD_JamDwellCmd_t *)BufPtr);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 118,
+  "kind": "drop_call",
+  "old": "                MD_SetSignatureCmd((MD_SetSignatureCmd_t *)BufPtr);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 124,
+  "kind": "operator",
+  "old": "            MD_AppData.CommandErrorCounter++;",
+  "new": "            MD_AppData.CommandErrorCounter--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 125,
+  "kind": "drop_call",
+  "old": "            CFE_EVS_SendEvent(MD_CC_ERR_EID, CFE_EVS_EventType_ERROR, \"Invalid ground command code %d\", CommandCode);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 141,
+  "kind": "drop_assignment",
+  "old": "        CMD_MID     = CFE_SB_ValueToMsgId(MD_CMD_MID);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 142,
+  "kind": "drop_assignment",
+  "old": "        SEND_HK_MID = CFE_SB_ValueToMsgId(MD_SEND_HK_MID);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 143,
+  "kind": "drop_assignment",
+  "old": "        WAKE_UP_MID = CFE_SB_ValueToMsgId(MD_WAKEUP_MID);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 146,
+  "kind": "drop_call",
+  "old": "    CFE_MSG_GetMsgId(&BufPtr->Msg, &MsgId);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 162,
+  "kind": "drop_call",
+  "old": "        MD_ProcessGroundCommand(BufPtr);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 166,
+  "kind": "operator",
+  "old": "        MD_AppData.CommandErrorCounter++;",
+  "new": "        MD_AppData.CommandErrorCounter--;",
+  "nasa": "killed"
+ }
+]

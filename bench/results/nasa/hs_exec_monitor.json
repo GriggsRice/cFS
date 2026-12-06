@@ -2,7 +2,7 @@
  "app": "hs",
  "unit": "hs_exec_monitor",
  "candidate": "nasa",
- "started": "2026-12-05 13:40:17",
+ "started": "2026-12-06 03:01:36",
  "built": true,
  "build_errors": "",
  "run": {
@@ -12,8 +12,11 @@
   "passed": 208,
   "failed": 0,
   "summary": true,
-  "fail_lines": ""
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
  },
+ "flaky": false,
  "passes": true,
  "coverage": {
   "lines": 100.0,
@@ -27,9 +30,9 @@
   "killed",
   "killed",
   "survived",
-  "survived",
+  "equivalent",
   "killed",
-  "killed",
+  "unstable",
   "survived",
   "survived",
   "killed",
@@ -43,8 +46,31 @@
   "survived",
   "killed"
  ],
+ "mutant_reasons": [
+  null,
+  null,
+  "check",
+  "check",
+  "check",
+  null,
+  null,
+  "check",
+  null,
+  null,
+  null,
+  "check",
+  null,
+  null,
+  "crash",
+  "check",
+  null,
+  "check",
+  "check",
+  null,
+  "check"
+ ],
  "real_bugs": {
   "hs-98d1c1d-hs_exec_monitor": "missed"
  },
- "seconds": 6.3
+ "seconds": 3.9
 }

@@ -1,0 +1,42 @@
+{
+ "app": "cs",
+ "unit": "cs_compute",
+ "module": "apps/cs",
+ "source": "fsw/src/cs_compute.c",
+ "test": "unit-test/cs_compute_tests.c",
+ "nasa_tests": "nasa_tests_d6b1eff2.c",
+ "versions": [
+  {
+   "id": "v00",
+   "sha": "d6b1eff2f05e9f8d525c67b8565a833f2ca38b2c",
+   "date": "2026-01-22",
+   "subject": "NASA Docket No. GSC-19,200-1, and identified as \"cFS Draco\"",
+   "test_changed": true,
+   "file": "d6b1eff2.c"
+  },
+  {
+   "id": "v01",
+   "sha": "c5a5094ce2a2985eb6739bb609d99cc93eca42df",
+   "date": "2026-04-07",
+   "subject": "Whitespace and formatting changes (applied via clang-format)",
+   "test_changed": true,
+   "file": "c5a5094c.c"
+  },
+  {
+   "id": "v02",
+   "sha": "4702bf614c3822e038b56573745b127bfd0fc7b3",
+   "date": "2026-10-27",
+   "subject": "Fix nasa#144, removed assignments that are never used as detected by static code analysis",
+   "test_changed": false,
+   "file": "4702bf61.c"
+  },
+  {
+   "id": "v03",
+   "sha": "8e58df7f39e3f63c62d46df74d57e4fae4b3935d",
+   "date": "2026-11-18",
+   "subject": "Issue nasa/CS#20, app checksum handling after restart (#157)",
+   "test_changed": true,
+   "file": "8e58df7f.c"
+  }
+ ]
+}

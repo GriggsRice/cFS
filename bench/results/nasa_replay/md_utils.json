@@ -1,0 +1,38 @@
+{
+ "app": "md",
+ "unit": "md_utils",
+ "candidate": "/bench/replay/md_utils/nasa_tests_1057af2f.c",
+ "started": "2026-12-06 02:57:46",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 51,
+  "passed": 51,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
+ },
+ "flaky": false,
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 100.0,
+  "branches_executed": 100.0
+ },
+ "versions": [
+  {
+   "id": "v01",
+   "built": true,
+   "status": "ok",
+   "total": 51,
+   "failed": 0,
+   "fail_ids": [],
+   "evidence": ""
+  }
+ ],
+ "seconds": 0.5
+}

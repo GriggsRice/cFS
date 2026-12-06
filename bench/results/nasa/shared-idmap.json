@@ -2,7 +2,7 @@
  "app": "osal",
  "unit": "shared-idmap",
  "candidate": "nasa",
- "started": "2026-12-05 15:45:17",
+ "started": "2026-12-06 03:02:10",
  "built": true,
  "build_errors": "",
  "run": {
@@ -12,8 +12,11 @@
   "passed": 816,
   "failed": 0,
   "summary": true,
-  "fail_lines": ""
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.04
  },
+ "flaky": false,
  "passes": true,
  "coverage": {
   "lines": 100.0,
@@ -32,7 +35,7 @@
   "survived",
   "killed",
   "killed",
-  "killed",
+  "unstable",
   "survived",
   "killed",
   "killed",
@@ -43,9 +46,36 @@
   "killed",
   "killed"
  ],
+ "mutant_reasons": [
+  null,
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  null,
+  "check",
+  "check",
+  null,
+  null,
+  "check",
+  "crash",
+  "crash",
+  "check",
+  "check",
+  "check",
+  "check",
+  "crash"
+ ],
+ "real_bug_evidence": {
+  "osal-8d4bf62": "[ FAIL] 05.010 coveragetest-idmap.c:594 - OS_ObjectIdGetById() (-36) == OS_ERR_INVALID_ID\n[ FAIL] 06.018 coveragetest-idmap.c:898 - OS_ObjectIdTransactionInit(OS_LOCK_MODE_GLOBAL, OS_OBJECT_TYPE_UNDEFINED, &token) (-36) == OS_ERR_INVALID_ID (-16)\n[ FAIL] 07.009 coveragetest-idmap.c:802 - OS_ObjectIdAllocate() (-36) == OS_ERR_INVALID_ID\n[ FAIL] 15.005 coveragetest-idmap.c:1143 - OS_GetResourceName(token.obj_id, NameBuffer, sizeof(NameBuffer)) (-36) == OS_ERR_INVALID_ID (-16)\n[ FAIL] 15.007 coveragetest-idmap.c:1146 - OS_GetResourceName(token.obj_id, NameBuffer, OSAL_SIZE_C(0)) (-2) == OS_ERR_INVALID_SIZE (-40)\n[ FAIL] 15.008 coveragetest-idmap.c:1147 - OS_GetResourceName(token.obj_id, NameBuffer, OSAL_SIZE_C(UINT32_MAX)) (-36) == OS_ERR_INVALID_SIZE (-40)\n[ FAIL] 16.001 coveragetest-idmap.c:1161 - OS_ObjectIdIteratorInit(NULL, NULL, OS_OBJECT_TYPE_UNDEFINED, &iter) (-36) == OS_ERR_INVALID_ID (-16)",
+  "osal-d81c5ab-idmap": "aved_id (65538)\n[ PASS] 02.013 coveragetest-idmap.c:728 - OS_ObjectIdFindNextFree() wrap around occurred\n[ PASS] 02.014 coveragetest-idmap.c:742 - OS_ObjectIdFindNextFree(&token2) (-14) == OS_ERR_NO_FREE_IDS (-14)\n[ PASS] 02.015 coveragetest-idmap.c:750 - OS_ObjectIdFindNextFree(&token2) (-28) == OS_ERR_NOT_IMPLEMENTED (-28)\n[ INFO]                        ABORT::0     WARN::0     FLOW::0     DEBUG::0     N/A::0   \n[  END] 02 OS_ObjectIdFindNextFree TOTAL::15    PASS::15    FAIL::0     MIR::0     TSF::0     TTF::0   \n\n[BEGIN] 03 OS_ObjectIdToArrayIndex\n[ PASS] 03.001 coveragetest-idmap.c:462 - OS_ObjectIdToArrayIndex() (0) == OS_SUCCESS\n[ PASS] 03.002 coveragetest-idmap.c:463 - local_idx (1) == 1\n[ PASS] 03.003 coveragetest-idmap.c:468 - OS_ObjectIdToArrayIndex() (-16) == OS_ERR_INVALID_ID\n"
+ },
  "real_bugs": {
   "osal-8d4bf62": "caught",
   "osal-d81c5ab-idmap": "caught"
  },
- "seconds": 8.5
+ "seconds": 5.5
 }

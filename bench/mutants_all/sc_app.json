@@ -1,0 +1,852 @@
+[
+ {
+  "line": 72,
+  "kind": "drop_call",
+  "old": "    CFE_ES_PerfLogEntry(SC_APPMAIN_PERF_ID);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 78,
+  "kind": "operator",
+  "old": "    if (Result != CFE_SUCCESS)",
+  "new": "    if (Result == CFE_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 81,
+  "kind": "drop_assignment",
+  "old": "        RunStatus = CFE_ES_RunStatus_APP_ERROR;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 88,
+  "kind": "drop_call",
+  "old": "        CFE_ES_PerfLogExit(SC_APPMAIN_PERF_ID);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 91,
+  "kind": "drop_assignment",
+  "old": "        Result = CFE_SB_ReceiveBuffer(&BufPtr, SC_OperData.CmdPipe, SC_SB_TIMEOUT);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 94,
+  "kind": "drop_call",
+  "old": "        CFE_ES_PerfLogEntry(SC_APPMAIN_PERF_ID);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 97,
+  "kind": "operator",
+  "old": "        if (Result == CFE_SUCCESS)",
+  "new": "        if (Result != CFE_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 102,
+  "kind": "drop_call",
+  "old": "            SC_GetCurrentTime();",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 105,
+  "kind": "drop_call",
+  "old": "            SC_ProcessRequest(BufPtr);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 107,
+  "kind": "operator",
+  "old": "        else if (Result == CFE_SB_TIME_OUT || Result == CFE_SB_NO_MESSAGE)",
+  "new": "        else if (Result != CFE_SB_TIME_OUT || Result == CFE_SB_NO_MESSAGE)",
+  "nasa": "survived"
+ },
+ {
+  "line": 107,
+  "kind": "operator",
+  "old": "        else if (Result == CFE_SB_TIME_OUT || Result == CFE_SB_NO_MESSAGE)",
+  "new": "        else if (Result == CFE_SB_TIME_OUT && Result == CFE_SB_NO_MESSAGE)",
+  "nasa": "survived"
+ },
+ {
+  "line": 114,
+  "kind": "drop_assignment",
+  "old": "            RunStatus = CFE_ES_RunStatus_APP_ERROR;",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 119,
+  "kind": "operator",
+  "old": "    if (Result != CFE_SUCCESS)",
+  "new": "    if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 128,
+  "kind": "drop_call",
+  "old": "        CFE_ES_WriteToSysLog(\"SC App terminating, Result = 0x%08X\\n\", (unsigned int)Result);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 132,
+  "kind": "drop_call",
+  "old": "    CFE_ES_PerfLogExit(SC_APPMAIN_PERF_ID);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 135,
+  "kind": "drop_call",
+  "old": "    CFE_ES_ExitApp(RunStatus);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 149,
+  "kind": "drop_call",
+  "old": "    memset(&SC_OperData, 0, sizeof(SC_OperData));",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 150,
+  "kind": "drop_call",
+  "old": "    memset(&SC_AppData, 0, sizeof(SC_AppData));",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 153,
+  "kind": "drop_assignment",
+  "old": "    SC_OperData.NumCmdsWakeup = 0;",
+  "new": "    ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 156,
+  "kind": "drop_assignment",
+  "old": "    SC_OperData.HkPacket.Payload.ContinueAtsOnFailureFlag = SC_CONT_ON_FAILURE_START;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 158,
+  "kind": "drop_assignment",
+  "old": "    SC_AppData.EnableHeaderUpdate = SC_PLATFORM_ENABLE_HEADER_UPDATE;",
+  "new": "    ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 161,
+  "kind": "drop_assignment",
+  "old": "    SC_AppData.TimeRef = SC_LookupTimeAccessor(SC_TIME_TO_USE);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 164,
+  "kind": "drop_assignment",
+  "old": "    SC_AppData.NextCmdTime[SC_Process_ATP] = SC_MAX_TIME;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 166,
+  "kind": "drop_assignment",
+  "old": "    SC_AppData.NextCmdTime[SC_Process_RTP] = SC_MAX_WAKEUP_CNT;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 174,
+  "kind": "operator",
+  "old": "    if (CFE_ES_GetResetType(NULL) == CFE_PSP_RST_TYPE_POWERON)",
+  "new": "    if (CFE_ES_GetResetType(NULL) != CFE_PSP_RST_TYPE_POWERON)",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 176,
+  "kind": "drop_assignment",
+  "old": "        SC_AppData.AutoStartRTS = SC_RTS_NUM_C(SC_RTS_ID_AUTO_POWER_ON);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 180,
+  "kind": "drop_assignment",
+  "old": "        SC_AppData.AutoStartRTS = SC_RTS_NUM_C(SC_RTS_ID_AUTO_PROCESSOR);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 185,
+  "kind": "operator",
+  "old": "    if (Result != CFE_SUCCESS)",
+  "new": "    if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 187,
+  "kind": "drop_call",
+  "old": "        CFE_ES_WriteToSysLog(\"Event Services Register returned: 0x%08X\\n\", (unsigned int)Result);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 192,
+  "kind": "drop_assignment",
+  "old": "    Result = CFE_SB_CreatePipe(&SC_OperData.CmdPipe, SC_PIPE_DEPTH, SC_CMD_PIPE_NAME);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 193,
+  "kind": "operator",
+  "old": "    if (Result != CFE_SUCCESS)",
+  "new": "    if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 203,
+  "kind": "drop_assignment",
+  "old": "    Result = CFE_SB_Subscribe(CFE_SB_ValueToMsgId(SC_SEND_HK_MID), SC_OperData.CmdPipe);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 204,
+  "kind": "operator",
+  "old": "    if (Result != CFE_SUCCESS)",
+  "new": "    if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 214,
+  "kind": "drop_assignment",
+  "old": "    Result = CFE_SB_Subscribe(CFE_SB_ValueToMsgId(SC_WAKEUP_MID), SC_OperData.CmdPipe);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 215,
+  "kind": "operator",
+  "old": "    if (Result != CFE_SUCCESS)",
+  "new": "    if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 225,
+  "kind": "drop_assignment",
+  "old": "    Result = CFE_SB_Subscribe(CFE_SB_ValueToMsgId(SC_CMD_MID), SC_OperData.CmdPipe);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 226,
+  "kind": "operator",
+  "old": "    if (Result != CFE_SUCCESS)",
+  "new": "    if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 236,
+  "kind": "drop_assignment",
+  "old": "    Result = SC_InitTables();",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 237,
+  "kind": "operator",
+  "old": "    if (Result != CFE_SUCCESS)",
+  "new": "    if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 270,
+  "kind": "operator",
+  "old": "    if (Result != CFE_SUCCESS)",
+  "new": "    if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 276,
+  "kind": "drop_assignment",
+  "old": "    Result = SC_GetDumpTablePointers();",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 277,
+  "kind": "operator",
+  "old": "    if (Result != CFE_SUCCESS)",
+  "new": "    if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 283,
+  "kind": "drop_assignment",
+  "old": "    SC_OperData.AtsCtrlBlckAddr->AtpState   = SC_Status_IDLE;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 284,
+  "kind": "drop_assignment",
+  "old": "    SC_OperData.AtsCtrlBlckAddr->CurrAtsNum = SC_ATS_NUM_NULL;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 285,
+  "kind": "drop_assignment",
+  "old": "    SC_OperData.AtsCtrlBlckAddr->CmdNumber  = SC_INVALID_CMD_NUMBER;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 288,
+  "kind": "drop_assignment",
+  "old": "    SC_OperData.RtsCtrlBlckAddr->NumRtsActive = 0;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 289,
+  "kind": "drop_assignment",
+  "old": "    SC_OperData.RtsCtrlBlckAddr->CurrRtsNum   = SC_RTS_NUM_NULL;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 292,
+  "kind": "operator",
+  "old": "    for (i = 0; i < SC_NUMBER_OF_ATS; i++)",
+  "new": "    for (i = 0; i <= SC_NUMBER_OF_ATS; i++)",
+  "nasa": "killed"
+ },
+ {
+  "line": 292,
+  "kind": "operator",
+  "old": "    for (i = 0; i < SC_NUMBER_OF_ATS; i++)",
+  "new": "    for (i = 0; i < SC_NUMBER_OF_ATS; i--)",
+  "nasa": "killed"
+ },
+ {
+  "line": 294,
+  "kind": "operator",
+  "old": "        for (j = 0; j < SC_MAX_ATS_CMDS; j++)",
+  "new": "        for (j = 0; j <= SC_MAX_ATS_CMDS; j++)",
+  "nasa": "survived"
+ },
+ {
+  "line": 294,
+  "kind": "operator",
+  "old": "        for (j = 0; j < SC_MAX_ATS_CMDS; j++)",
+  "new": "        for (j = 0; j < SC_MAX_ATS_CMDS; j--)",
+  "nasa": "killed"
+ },
+ {
+  "line": 303,
+  "kind": "operator",
+  "old": "    for (i = 0; i < SC_NUMBER_OF_RTS; i++)",
+  "new": "    for (i = 0; i <= SC_NUMBER_OF_RTS; i++)",
+  "nasa": "survived"
+ },
+ {
+  "line": 303,
+  "kind": "operator",
+  "old": "    for (i = 0; i < SC_NUMBER_OF_RTS; i++)",
+  "new": "    for (i = 0; i < SC_NUMBER_OF_RTS; i--)",
+  "nasa": "killed"
+ },
+ {
+  "line": 307,
+  "kind": "drop_assignment",
+  "old": "        RtsInfoPtr->NextCommandTgtWakeup = SC_MAX_WAKEUP_CNT;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 308,
+  "kind": "drop_assignment",
+  "old": "        RtsInfoPtr->NextCommandPtr       = SC_ENTRY_OFFSET_FIRST;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 309,
+  "kind": "drop_assignment",
+  "old": "        RtsInfoPtr->RtsStatus            = SC_Status_EMPTY;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 310,
+  "kind": "operator",
+  "old": "        RtsInfoPtr->DisabledFlag         = true;",
+  "new": "        RtsInfoPtr->DisabledFlag         = false;",
+  "nasa": "survived"
+ },
+ {
+  "line": 310,
+  "kind": "drop_assignment",
+  "old": "        RtsInfoPtr->DisabledFlag         = true;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 314,
+  "kind": "drop_call",
+  "old": "    SC_LoadDefaultTables();",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 317,
+  "kind": "drop_assignment",
+  "old": "    Result = SC_GetLoadTablePointers();",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 318,
+  "kind": "operator",
+  "old": "    if (Result != CFE_SUCCESS)",
+  "new": "    if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 324,
+  "kind": "drop_call",
+  "old": "    SC_RegisterManageCmds();",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 340,
+  "kind": "operator",
+  "old": "    if (Result != CFE_SUCCESS)",
+  "new": "    if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 345,
+  "kind": "drop_assignment",
+  "old": "    Result = SC_RegisterLoadableTables();",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 346,
+  "kind": "operator",
+  "old": "    if (Result != CFE_SUCCESS)",
+  "new": "    if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 379,
+  "kind": "operator",
+  "old": "    for (i = 0; i < 4; i++)",
+  "new": "    for (i = 0; i <= 4; i++)",
+  "nasa": "killed"
+ },
+ {
+  "line": 379,
+  "kind": "operator",
+  "old": "    for (i = 0; i < 4; i++)",
+  "new": "    for (i = 0; i < 4; i--)",
+  "nasa": "killed"
+ },
+ {
+  "line": 383,
+  "kind": "operator",
+  "old": "        if (Result != CFE_SUCCESS)",
+  "new": "        if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 395,
+  "kind": "operator",
+  "old": "    for (i = 0; i < SC_NUMBER_OF_ATS; i++)",
+  "new": "    for (i = 0; i <= SC_NUMBER_OF_ATS; i++)",
+  "nasa": "killed"
+ },
+ {
+  "line": 395,
+  "kind": "operator",
+  "old": "    for (i = 0; i < SC_NUMBER_OF_ATS; i++)",
+  "new": "    for (i = 0; i < SC_NUMBER_OF_ATS; i--)",
+  "nasa": "killed"
+ },
+ {
+  "line": 399,
+  "kind": "operator",
+  "old": "        snprintf(TableName, CFE_MISSION_TBL_MAX_NAME_LENGTH, \"%s%d\", SC_ATS_CMD_STAT_TABLE_NAME, i + 1);",
+  "new": "        snprintf(TableName, CFE_MISSION_TBL_MAX_NAME_LENGTH, \"%s%d\", SC_ATS_CMD_STAT_TABLE_NAME, i - 1);",
+  "nasa": "survived"
+ },
+ {
+  "line": 399,
+  "kind": "drop_call",
+  "old": "        snprintf(TableName, CFE_MISSION_TBL_MAX_NAME_LENGTH, \"%s%d\", SC_ATS_CMD_STAT_TABLE_NAME, i + 1);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 406,
+  "kind": "operator",
+  "old": "        if (Result != CFE_SUCCESS)",
+  "new": "        if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 411,
+  "kind": "operator",
+  "old": "                              i + 1,",
+  "new": "                              i - 1,",
+  "nasa": "survived"
+ },
+ {
+  "line": 437,
+  "kind": "operator",
+  "old": "    for (i = 0; i < 2; i++)",
+  "new": "    for (i = 0; i <= 2; i++)",
+  "nasa": "killed"
+ },
+ {
+  "line": 437,
+  "kind": "operator",
+  "old": "    for (i = 0; i < 2; i++)",
+  "new": "    for (i = 0; i < 2; i--)",
+  "nasa": "killed"
+ },
+ {
+  "line": 439,
+  "kind": "operator",
+  "old": "        for (j = 0; j < NumTables[i]; j++)",
+  "new": "        for (j = 0; j <= NumTables[i]; j++)",
+  "nasa": "killed"
+ },
+ {
+  "line": 439,
+  "kind": "operator",
+  "old": "        for (j = 0; j < NumTables[i]; j++)",
+  "new": "        for (j = 0; j < NumTables[i]; j--)",
+  "nasa": "killed"
+ },
+ {
+  "line": 443,
+  "kind": "operator",
+  "old": "            snprintf(TableName, CFE_MISSION_TBL_MAX_NAME_LENGTH, StrFormat[i], Name[i], j + 1);",
+  "new": "            snprintf(TableName, CFE_MISSION_TBL_MAX_NAME_LENGTH, StrFormat[i], Name[i], j - 1);",
+  "nasa": "survived"
+ },
+ {
+  "line": 450,
+  "kind": "operator",
+  "old": "            if (Result != CFE_SUCCESS)",
+  "new": "            if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 456,
+  "kind": "operator",
+  "old": "                                  j + 1,",
+  "new": "                                  j - 1,",
+  "nasa": "survived"
+ },
+ {
+  "line": 469,
+  "kind": "operator",
+  "old": "    if (Result != CFE_SUCCESS)",
+  "new": "    if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 505,
+  "kind": "operator",
+  "old": "    for (i = 0; i < 4; i++)",
+  "new": "    for (i = 0; i <= 4; i++)",
+  "nasa": "killed"
+ },
+ {
+  "line": 505,
+  "kind": "operator",
+  "old": "    for (i = 0; i < 4; i++)",
+  "new": "    for (i = 0; i < 4; i--)",
+  "nasa": "killed"
+ },
+ {
+  "line": 508,
+  "kind": "operator",
+  "old": "        if (Result != CFE_SUCCESS)",
+  "new": "        if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 519,
+  "kind": "operator",
+  "old": "    for (i = 0; i < SC_NUMBER_OF_ATS; i++)",
+  "new": "    for (i = 0; i <= SC_NUMBER_OF_ATS; i++)",
+  "nasa": "killed"
+ },
+ {
+  "line": 519,
+  "kind": "operator",
+  "old": "    for (i = 0; i < SC_NUMBER_OF_ATS; i++)",
+  "new": "    for (i = 0; i < SC_NUMBER_OF_ATS; i--)",
+  "nasa": "killed"
+ },
+ {
+  "line": 521,
+  "kind": "drop_assignment",
+  "old": "        Result = CFE_TBL_GetAddress((void **)&SC_OperData.AtsCmdStatusTblAddr[i], SC_OperData.AtsCmdStatusHandle[i]);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 522,
+  "kind": "operator",
+  "old": "        if (Result != CFE_SUCCESS)",
+  "new": "        if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 527,
+  "kind": "operator",
+  "old": "                              i + 1,",
+  "new": "                              i - 1,",
+  "nasa": "survived"
+ },
+ {
+  "line": 548,
+  "kind": "operator",
+  "old": "    for (i = 0; i < SC_NUMBER_OF_ATS; i++)",
+  "new": "    for (i = 0; i <= SC_NUMBER_OF_ATS; i++)",
+  "nasa": "killed"
+ },
+ {
+  "line": 548,
+  "kind": "operator",
+  "old": "    for (i = 0; i < SC_NUMBER_OF_ATS; i++)",
+  "new": "    for (i = 0; i < SC_NUMBER_OF_ATS; i--)",
+  "nasa": "killed"
+ },
+ {
+  "line": 552,
+  "kind": "operator",
+  "old": "        if ((Result != CFE_TBL_ERR_NEVER_LOADED) && (Result != CFE_TBL_INFO_UPDATED))",
+  "new": "        if ((Result == CFE_TBL_ERR_NEVER_LOADED) && (Result != CFE_TBL_INFO_UPDATED))",
+  "nasa": "killed"
+ },
+ {
+  "line": 552,
+  "kind": "operator",
+  "old": "        if ((Result != CFE_TBL_ERR_NEVER_LOADED) && (Result != CFE_TBL_INFO_UPDATED))",
+  "new": "        if ((Result != CFE_TBL_ERR_NEVER_LOADED) || (Result != CFE_TBL_INFO_UPDATED))",
+  "nasa": "killed"
+ },
+ {
+  "line": 557,
+  "kind": "operator",
+  "old": "                              i + 1,",
+  "new": "                              i - 1,",
+  "nasa": "survived"
+ },
+ {
+  "line": 564,
+  "kind": "drop_assignment",
+  "old": "    Result = CFE_TBL_GetAddress((void **)&SC_OperData.AppendTblAddr, SC_OperData.AppendTblHandle);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 566,
+  "kind": "operator",
+  "old": "    if ((Result != CFE_TBL_ERR_NEVER_LOADED) && (Result != CFE_TBL_INFO_UPDATED))",
+  "new": "    if ((Result == CFE_TBL_ERR_NEVER_LOADED) && (Result != CFE_TBL_INFO_UPDATED))",
+  "nasa": "killed"
+ },
+ {
+  "line": 566,
+  "kind": "operator",
+  "old": "    if ((Result != CFE_TBL_ERR_NEVER_LOADED) && (Result != CFE_TBL_INFO_UPDATED))",
+  "new": "    if ((Result != CFE_TBL_ERR_NEVER_LOADED) || (Result != CFE_TBL_INFO_UPDATED))",
+  "nasa": "killed"
+ },
+ {
+  "line": 576,
+  "kind": "operator",
+  "old": "    for (i = 0; i < SC_NUMBER_OF_RTS; i++)",
+  "new": "    for (i = 0; i <= SC_NUMBER_OF_RTS; i++)",
+  "nasa": "survived"
+ },
+ {
+  "line": 576,
+  "kind": "operator",
+  "old": "    for (i = 0; i < SC_NUMBER_OF_RTS; i++)",
+  "new": "    for (i = 0; i < SC_NUMBER_OF_RTS; i--)",
+  "nasa": "killed"
+ },
+ {
+  "line": 578,
+  "kind": "drop_assignment",
+  "old": "        Result = CFE_TBL_GetAddress((void **)&SC_OperData.RtsTblAddr[i], SC_OperData.RtsTblHandle[i]);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 580,
+  "kind": "operator",
+  "old": "        if ((Result != CFE_TBL_ERR_NEVER_LOADED) && (Result != CFE_TBL_INFO_UPDATED))",
+  "new": "        if ((Result == CFE_TBL_ERR_NEVER_LOADED) && (Result != CFE_TBL_INFO_UPDATED))",
+  "nasa": "killed"
+ },
+ {
+  "line": 580,
+  "kind": "operator",
+  "old": "        if ((Result != CFE_TBL_ERR_NEVER_LOADED) && (Result != CFE_TBL_INFO_UPDATED))",
+  "new": "        if ((Result != CFE_TBL_ERR_NEVER_LOADED) || (Result != CFE_TBL_INFO_UPDATED))",
+  "nasa": "killed"
+ },
+ {
+  "line": 585,
+  "kind": "operator",
+  "old": "                              i + 1,",
+  "new": "                              i - 1,",
+  "nasa": "survived"
+ },
+ {
+  "line": 591,
+  "kind": "operator",
+  "old": "        if (Result == CFE_TBL_INFO_UPDATED)",
+  "new": "        if (Result != CFE_TBL_INFO_UPDATED)",
+  "nasa": "survived"
+ },
+ {
+  "line": 593,
+  "kind": "drop_call",
+  "old": "            SC_LoadRts(SC_RTS_IDX_C(i));",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 618,
+  "kind": "operator",
+  "old": "    for (RtsIndex = 0; RtsIndex < SC_NUMBER_OF_RTS; RtsIndex++)",
+  "new": "    for (RtsIndex = 0; RtsIndex <= SC_NUMBER_OF_RTS; RtsIndex++)",
+  "nasa": "survived"
+ },
+ {
+  "line": 618,
+  "kind": "operator",
+  "old": "    for (RtsIndex = 0; RtsIndex < SC_NUMBER_OF_RTS; RtsIndex++)",
+  "new": "    for (RtsIndex = 0; RtsIndex < SC_NUMBER_OF_RTS; RtsIndex--)",
+  "nasa": "killed"
+ },
+ {
+  "line": 621,
+  "kind": "operator",
+  "old": "        snprintf(TableName, sizeof(TableName), \"%s%03d.tbl\", SC_RTS_FILE_NAME, (int)(RtsIndex + 1));",
+  "new": "        snprintf(TableName, sizeof(TableName), \"%s%03d.tbl\", SC_RTS_FILE_NAME, (int)(RtsIndex - 1));",
+  "nasa": "survived"
+ },
+ {
+  "line": 621,
+  "kind": "drop_call",
+  "old": "        snprintf(TableName, sizeof(TableName), \"%s%03d.tbl\", SC_RTS_FILE_NAME, (int)(RtsIndex + 1));",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 624,
+  "kind": "operator",
+  "old": "        if (Status != CFE_SUCCESS)",
+  "new": "        if (Status == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 626,
+  "kind": "operator",
+  "old": "            NotLoadedCount++;",
+  "new": "            NotLoadedCount--;",
+  "nasa": "survived"
+ },
+ {
+  "line": 666,
+  "kind": "operator",
+  "old": "    for (i = 0; i < 5; i++)",
+  "new": "    for (i = 0; i <= 5; i++)",
+  "nasa": "survived"
+ },
+ {
+  "line": 666,
+  "kind": "operator",
+  "old": "    for (i = 0; i < 5; i++)",
+  "new": "    for (i = 0; i < 5; i--)",
+  "nasa": "killed"
+ },
+ {
+  "line": 671,
+  "kind": "operator",
+  "old": "    for (i = 0; i < SC_NUMBER_OF_ATS; i++)",
+  "new": "    for (i = 0; i <= SC_NUMBER_OF_ATS; i++)",
+  "nasa": "survived"
+ },
+ {
+  "line": 671,
+  "kind": "operator",
+  "old": "    for (i = 0; i < SC_NUMBER_OF_ATS; i++)",
+  "new": "    for (i = 0; i < SC_NUMBER_OF_ATS; i--)",
+  "nasa": "killed"
+ },
+ {
+  "line": 677,
+  "kind": "operator",
+  "old": "                                SC_TBL_ID_ATS_CMD_0 + i);",
+  "new": "                                SC_TBL_ID_ATS_CMD_0 - i);",
+  "nasa": "survived"
+ },
+ {
+  "line": 683,
+  "kind": "operator",
+  "old": "                                SC_TBL_ID_ATS_0 + i);",
+  "new": "                                SC_TBL_ID_ATS_0 - i);",
+  "nasa": "survived"
+ },
+ {
+  "line": 686,
+  "kind": "operator",
+  "old": "    for (i = 0; i < SC_NUMBER_OF_RTS; i++)",
+  "new": "    for (i = 0; i <= SC_NUMBER_OF_RTS; i++)",
+  "nasa": "survived"
+ },
+ {
+  "line": 686,
+  "kind": "operator",
+  "old": "    for (i = 0; i < SC_NUMBER_OF_RTS; i++)",
+  "new": "    for (i = 0; i < SC_NUMBER_OF_RTS; i--)",
+  "nasa": "killed"
+ },
+ {
+  "line": 692,
+  "kind": "operator",
+  "old": "                                SC_TBL_ID_RTS_0 + i);",
+  "new": "                                SC_TBL_ID_RTS_0 - i);",
+  "nasa": "survived"
+ }
+]

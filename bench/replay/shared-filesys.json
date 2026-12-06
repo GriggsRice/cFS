@@ -1,0 +1,26 @@
+{
+ "app": "osal",
+ "unit": "shared-filesys",
+ "module": "osal",
+ "source": "src/os/shared/src/osapi-filesys.c",
+ "test": "src/unit-test-coverage/shared/src/coveragetest-filesys.c",
+ "nasa_tests": "nasa_tests_00a14566.c",
+ "versions": [
+  {
+   "id": "v00",
+   "sha": "00a14566248179fff0d828087deadc9f88eef696",
+   "date": "2026-08-25",
+   "subject": "Fix #1566, correct const pointer returns",
+   "test_changed": false,
+   "file": "00a14566.c"
+  },
+  {
+   "id": "v01",
+   "sha": "ffc9d265abd5e21e257c3304fad54fe32c41407c",
+   "date": "2026-11-19",
+   "subject": "For #1608, Added OS_TranslatePathWithSize() as a capatibility wrapper and deprecated OS_TranslatePath()",
+   "test_changed": true,
+   "file": "ffc9d265.c"
+  }
+ ]
+}

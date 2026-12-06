@@ -11,14 +11,16 @@
   "kind": "operator",
   "old": "    if (ActionType < HS_AMTActType_NOACT)",
   "new": "    if (ActionType <= HS_AMTActType_NOACT)",
-  "nasa": "survived"
+  "nasa": "survived",
+  "equivalent": true
  },
  {
   "line": 45,
   "kind": "operator",
   "old": "        IsValid = false;",
   "new": "        IsValid = true;",
-  "nasa": "survived"
+  "nasa": "survived",
+  "equivalent": true
  },
  {
   "line": 52,

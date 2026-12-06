@@ -1,0 +1,130 @@
+{
+ "app": "osal",
+ "unit": "shared-idmap",
+ "module": "osal",
+ "source": "src/os/shared/src/osapi-idmap.c",
+ "test": "src/unit-test-coverage/shared/src/coveragetest-idmap.c",
+ "nasa_tests": "nasa_tests_1d183e9a.c",
+ "versions": [
+  {
+   "id": "v00",
+   "sha": "1d183e9a079036ff0c91f36eab9c1f29a69547f2",
+   "date": "2021-05-19",
+   "subject": "Fix #982, Add test for object id inline functions",
+   "test_changed": true,
+   "file": "1d183e9a.c"
+  },
+  {
+   "id": "v01",
+   "sha": "c540688551bdaffd4f150b0edf51a1bc3c175d25",
+   "date": "2021-06-08",
+   "subject": "Fix #984, Document OS_ObjectIdToArrayIndex as public",
+   "test_changed": false,
+   "file": "c5406885.c"
+  },
+  {
+   "id": "v02",
+   "sha": "a3b7012ee09a6c2fdbd3506a861b1fa9908d9f49",
+   "date": "2021-06-16",
+   "subject": "Fix #1015, resolve discrepancies between idmap API and unit tests",
+   "test_changed": true,
+   "file": "a3b7012e.c"
+  },
+  {
+   "id": "v03",
+   "sha": "2a2defbb6b5ecc9a0f6d5af96ff73f88edc27327",
+   "date": "2021-09-10",
+   "subject": "Fix #1147, Correct code comment typos",
+   "test_changed": true,
+   "file": "2a2defbb.c"
+  },
+  {
+   "id": "v04",
+   "sha": "92fbf08afdcf44803d4c27f6df8cdf5154a64b44",
+   "date": "2022-02-25",
+   "subject": "Fix #1216, Remove explicit filename doxygen comments",
+   "test_changed": true,
+   "file": "92fbf08a.c"
+  },
+  {
+   "id": "v05",
+   "sha": "88f72d788d33a12e7bf9d9f01c77346438730ffa",
+   "date": "2022-03-25",
+   "subject": "Fix #1235, Remove old copyright headers; Fix #1235, Add new copyright header",
+   "test_changed": true,
+   "file": "88f72d78.c"
+  },
+  {
+   "id": "v06",
+   "sha": "38559d447fdeb1a85f8bb09938df30d7a50918a4",
+   "date": "2022-09-08",
+   "subject": "Fix #1252, add implementation of condition variable API",
+   "test_changed": true,
+   "file": "38559d44.c"
+  },
+  {
+   "id": "v07",
+   "sha": "fa9671fa608ff5113f24990a78e6e7f8d47eb392",
+   "date": "2022-10-17",
+   "subject": "Fix #1308, Comments and empty lines cleanup",
+   "test_changed": false,
+   "file": "fa9671fa.c"
+  },
+  {
+   "id": "v08",
+   "sha": "a9939e6e581e36911132b546709220f31db4caae",
+   "date": "2023-02-27",
+   "subject": "Fix #1110, Modify unreachable branch in OS_ObjectIdAllocateNew",
+   "test_changed": false,
+   "file": "a9939e6e.c"
+  },
+  {
+   "id": "v09",
+   "sha": "53550cafb718f5f608da4240a8525f75ff5bb612",
+   "date": "2024-02-23",
+   "subject": "Fix #1353, Align mismatched function prototype/implementation parameter names",
+   "test_changed": true,
+   "file": "53550caf.c"
+  },
+  {
+   "id": "v10",
+   "sha": "d6412dfc8da07f7a61ee21db0d5eac6f4d6b30a1",
+   "date": "2024-07-15",
+   "subject": "Fix #1469, f-sanitizer issue in coverage-shared-idma",
+   "test_changed": false,
+   "file": "d6412dfc.c"
+  },
+  {
+   "id": "v11",
+   "sha": "24c864161a7ab2d6ffbd1e0bc2f75df5f1c43057",
+   "date": "2026-01-22",
+   "subject": "NASA Docket No. GSC-19,200-1, and identified as \"cFS Draco\"",
+   "test_changed": true,
+   "file": "24c86416.c"
+  },
+  {
+   "id": "v12",
+   "sha": "7e91f95ebd9d323c41f8498a0894a343be27d093",
+   "date": "2026-04-07",
+   "subject": "Whitespace and formatting changes (applied via clang-format)",
+   "test_changed": true,
+   "file": "7e91f95e.c"
+  },
+  {
+   "id": "v13",
+   "sha": "63339c52474850790669888e02540a9a4ffea575",
+   "date": "2026-09-14",
+   "subject": "Fix nasa#1570, Separated out the increment operator in OS_ObjectIdFindNextFree() in osapi-idmap.c",
+   "test_changed": false,
+   "file": "63339c52.c"
+  },
+  {
+   "id": "v14",
+   "sha": "2a96a4fff5b3a3252cb33e95862a02667e509e24",
+   "date": "2026-10-29",
+   "subject": "Fix nasa#1601, Remove assignments that are never used",
+   "test_changed": false,
+   "file": "2a96a4ff.c"
+  }
+ ]
+}

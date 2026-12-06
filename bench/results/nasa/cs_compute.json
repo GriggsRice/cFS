@@ -2,7 +2,7 @@
  "app": "cs",
  "unit": "cs_compute",
  "candidate": "nasa",
- "started": "2026-12-05 13:38:09",
+ "started": "2026-12-06 03:00:44",
  "built": true,
  "build_errors": "",
  "run": {
@@ -12,8 +12,11 @@
   "passed": 521,
   "failed": 0,
   "summary": true,
-  "fail_lines": ""
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
  },
+ "flaky": false,
  "passes": true,
  "coverage": {
   "lines": 100.0,
@@ -45,8 +48,36 @@
   "survived",
   "survived"
  ],
+ "mutant_reasons": [
+  "check",
+  "check",
+  "timeout",
+  "check",
+  null,
+  null,
+  "check",
+  "timeout",
+  "check",
+  "check",
+  "check",
+  null,
+  "check",
+  "check",
+  "check",
+  "timeout",
+  "timeout",
+  "crash",
+  "check",
+  "check",
+  "check",
+  null,
+  null
+ ],
+ "real_bug_evidence": {
+  "cs-8e58df7": "[ FAIL] 31.005 cs_compute_tests.c:1355 - CFE_ResourceId_Equal(ResultsEntry.ResourceID, Module.ResourceID) (0) == true (1)\n[ FAIL] 31.007 cs_compute_tests.c:1362 - CS_ComputeApp(&ResultsEntry, &ComputedCSValue, &DoneWithEntry) (-1) == CFE_SUCCESS (0)\n[ FAIL] 31.010 cs_compute_tests.c:1365 - ResultsEntry.ComparisonValue (3) == ReloadedCRC (7)\n[ FAIL] 31.012 cs_compute_tests.c:1367 - CFE_ResourceId_Equal(ResultsEntry.ResourceID, Module.ResourceID) (0) == true (1)\n[ FAIL] 31.015 cs_compute_tests.c:1370 - context_CFE_EVS_SendEvent[0].EventID (0) == CS_APP_RELOADED_INF_EID (156)\n[ FAIL] 31.016 cs_compute_tests.c:1371 - context_CFE_EVS_SendEvent[0].EventType (0) == CFE_EVS_EventType_INFORMATION (2)\n[ FAIL] 31.017 cs_compute_tests.c:1372 - CallCount: CFE_EVS_SendEvent() (0) == 1 (1)\n[ FAIL] 31.018 cs_compute_tests.c:1376 - CS_ComputeApp(&ResultsEntry, &ComputedCSValue, &DoneWithEntry) (-1) == CFE_SUCCESS (0)\n[ FAIL] 31.019 cs_compute_tests.c:1377 - ResultsEntry.ComparisonValue (3) == ReloadedCRC (7)\n[ FAIL] 31.021 cs_compute_tests.c:1379 - CallCount: CFE_EVS_SendEvent() (0) == 1 (1)\n[ FAIL] 32.008 cs_compute_tests.c:1412 - CS_COMPUTE_TEST_CrcSamples[1].DataPtr (0x3) == Module.CodeAddress (0x1000)\n[ FAIL] 32.009 cs_compute_tests.c:1413 - CS_COMPUTE_TEST_CrcSamples[1].InputCRC (3) == 0 (0)\n[ FAIL] 32.010 cs_compute_tests.c:1414 - ResultsEntry.ByteOffset (4) == BytesPerCycle (2)\n[ FAIL] 32.013 cs_compute_tests.c:1417 - CallCount: CFE_ES_GetModuleInfo() (1) == 2 (2)\n[ FAIL] 32.015 cs_com"
+ },
  "real_bugs": {
   "cs-8e58df7": "caught"
  },
- "seconds": 86.6
+ "seconds": 24.6
 }

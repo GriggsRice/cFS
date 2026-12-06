@@ -1,0 +1,34 @@
+{
+ "app": "md",
+ "unit": "md_app",
+ "module": "apps/md",
+ "source": "fsw/src/md_app.c",
+ "test": "unit-test/md_app_tests.c",
+ "nasa_tests": "nasa_tests_bffa9c71.c",
+ "versions": [
+  {
+   "id": "v00",
+   "sha": "bffa9c719121e20f6b1ba35cc8f0ec5a82ba5dba",
+   "date": "2026-04-07",
+   "subject": "Whitespace and formatting changes (applied via clang-format); Fix #18, update dispatch to allow runtime MIDs; Fix #24, Adjust MD Files to Work with an EDS Build and Default COSMOS Packet Definition Files",
+   "test_changed": true,
+   "file": "bffa9c71.c"
+  },
+  {
+   "id": "v01",
+   "sha": "cc596b6ad80dacba532cc7660692fab279e4b260",
+   "date": "2026-08-28",
+   "subject": "Fix nasa#97, Replaced zero with NULL for MD_LoadTablePtr initialization in MD_ManageDwellTable() in md_app.c",
+   "test_changed": false,
+   "file": "cc596b6a.c"
+  },
+  {
+   "id": "v02",
+   "sha": "314f9433e5d413607e6db2759e71c045d4bab80d",
+   "date": "2026-10-27",
+   "subject": "Fix nasa#107, Remove assignments that are never used",
+   "test_changed": false,
+   "file": "314f9433.c"
+  }
+ ]
+}

@@ -8,7 +8,7 @@ for tag in sys.argv[1:]:
         r = json.load(open(f)); u = r["unit"]; at = r["attempts"]; a = at[-1]
         nasa = json.load(open(f"{B}/results/nasa/{u}.json"))
         ms = json.load(open(f"{B}/mutants/{u}.json"))
-        keep = [i for i, m in enumerate(ms) if not m.get("unstable")]  # planted faults with a repeatable verdict
+        keep = [i for i, m in enumerate(ms) if not m.get("unstable") and not m.get("equivalent")]  # faults with a repeatable verdict that a test could detect
         nm = nasa.get("mutants") or [m["nasa"] for m in ms]
         nk, n = sum(nm[i] == "killed" for i in keep), len(keep)
         am = a.get("mutants") or []

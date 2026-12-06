@@ -2,7 +2,7 @@
  "app": "sc",
  "unit": "sc_app",
  "candidate": "nasa",
- "started": "2026-12-05 13:40:23",
+ "started": "2026-12-06 03:01:40",
  "built": true,
  "build_errors": "",
  "run": {
@@ -12,8 +12,11 @@
   "passed": 129,
   "failed": 0,
   "summary": true,
-  "fail_lines": ""
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
  },
+ "flaky": false,
  "passes": true,
  "coverage": {
   "lines": 100.0,
@@ -44,8 +47,32 @@
   "survived",
   "survived"
  ],
+ "mutant_reasons": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  "check",
+  null,
+  null,
+  "crash",
+  "check",
+  "crash",
+  "check",
+  "crash",
+  "crash",
+  null,
+  "crash",
+  "crash",
+  "check",
+  "check",
+  null,
+  null
+ ],
  "real_bugs": {
   "sc-bf83a74": "missed"
  },
- "seconds": 6.8
+ "seconds": 4.9
 }

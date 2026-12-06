@@ -2,7 +2,7 @@
  "app": "fm",
  "unit": "fm_app",
  "candidate": "nasa",
- "started": "2026-12-05 13:39:50",
+ "started": "2026-12-06 03:01:18",
  "built": true,
  "build_errors": "",
  "run": {
@@ -12,8 +12,11 @@
   "passed": 81,
   "failed": 0,
   "summary": true,
-  "fail_lines": ""
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
  },
+ "flaky": false,
  "passes": true,
  "coverage": {
   "lines": 100.0,
@@ -47,8 +50,38 @@
   "killed",
   "survived"
  ],
+ "mutant_reasons": [
+  null,
+  null,
+  null,
+  null,
+  "check",
+  null,
+  "check",
+  "check",
+  null,
+  null,
+  "check",
+  null,
+  "check",
+  null,
+  null,
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  null
+ ],
+ "real_bug_evidence": {
+  "fm-9d5d771": "[ FAIL] 07.003 fm_app_tests.c:73 - CallCount: CFE_EVS_SendEvent() (2) == 1 (1)\n[ FAIL] 07.004 fm_app_tests.c:74 - CallCount: CFE_ES_WriteToSysLog() (1) == 2 (2)\n[ FAIL] 07.006 fm_app_tests.c:76 - context_CFE_EVS_SendEvent[0].EventID (2) == FM_EXIT_ERR_EID (8)"
+ },
  "real_bugs": {
   "fm-9d5d771": "caught"
  },
- "seconds": 6.2
+ "seconds": 4.6
 }

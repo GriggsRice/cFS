@@ -2,7 +2,7 @@
  "app": "osal",
  "unit": "shared-queue",
  "candidate": "nasa",
- "started": "2026-12-05 15:45:26",
+ "started": "2026-12-06 03:02:15",
  "built": true,
  "build_errors": "",
  "run": {
@@ -12,8 +12,11 @@
   "passed": 33,
   "failed": 0,
   "summary": true,
-  "fail_lines": ""
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
  },
+ "flaky": false,
  "passes": true,
  "coverage": {
   "lines": 100.0,
@@ -46,8 +49,37 @@
   "survived",
   "survived"
  ],
+ "mutant_reasons": [
+  null,
+  "check",
+  "crash",
+  "check",
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  "check",
+  "crash",
+  "check",
+  "check",
+  "check",
+  "crash",
+  "check",
+  "check",
+  null,
+  "check",
+  "check",
+  "crash",
+  null,
+  null
+ ],
+ "real_bug_evidence": {
+  "osal-60836bb": "[ FAIL] 04.005 coveragetest-queue.c:106 - OS_QueueGet(UT_OBJID_1, Buf, OSAL_SIZE_C(0), &actual_size, 0) (-11) == OS_ERR_INVALID_SIZE (-40)\n[ FAIL] 04.006 coveragetest-queue.c:107 - OS_QueueGet(UT_OBJID_1, Buf, OSAL_SIZE_C(UINT32_MAX), &actual_size, 0) (0) == OS_ERR_INVALID_SIZE (-40)\n[ FAIL] 05.004 coveragetest-queue.c:130 - OS_QueuePut(UT_OBJID_1, Data, OSAL_SIZE_C(0), 0) (0) == OS_ERR_INVALID_SIZE (-40)\n[ FAIL] 05.005 coveragetest-queue.c:131 - OS_QueuePut(UT_OBJID_1, Data, OSAL_SIZE_C(UINT32_MAX), 0) (-11) == OS_ERR_INVALID_SIZE (-40)"
+ },
  "real_bugs": {
   "osal-60836bb": "caught"
  },
- "seconds": 7.6
+ "seconds": 4.7
 }

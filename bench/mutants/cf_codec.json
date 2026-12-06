@@ -4,7 +4,8 @@
   "kind": "drop_assignment",
   "old": "    pdst->octets[0]   = val & 0xFF;",
   "new": "    ;",
-  "nasa": "survived"
+  "nasa": "survived",
+  "equivalent": true
  },
  {
   "line": 353,

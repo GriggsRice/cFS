@@ -2,7 +2,7 @@
  "app": "ds",
  "unit": "ds_app",
  "candidate": "nasa",
- "started": "2026-12-05 13:39:43",
+ "started": "2026-12-06 03:01:12",
  "built": true,
  "build_errors": "",
  "run": {
@@ -12,8 +12,11 @@
   "passed": 71,
   "failed": 0,
   "summary": true,
-  "fail_lines": ""
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
  },
+ "flaky": false,
  "passes": true,
  "coverage": {
   "lines": 100.0,
@@ -48,11 +51,44 @@
   "killed",
   "killed"
  ],
+ "mutant_reasons": [
+  "check",
+  "check",
+  null,
+  "check",
+  null,
+  "check",
+  null,
+  null,
+  "check",
+  "check",
+  "check",
+  null,
+  "check",
+  null,
+  "check",
+  null,
+  null,
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check"
+ ],
+ "real_bug_evidence": {
+  "ds-7e51471": "[ FAIL] 04.002 ds_app_tests.c:140 - CallCount: CFE_EVS_SendEvent() (2) == 1 (1)\n[ FAIL] 05.002 ds_app_tests.c:156 - CallCount: CFE_EVS_SendEvent() (2) == 1 (1)",
+  "ds-2dddd70": "[ FAIL] 05.002 ds_app_tests.c:156 - CallCount: CFE_EVS_SendEvent() (2) == 1 (1)",
+  "ds-7d91157": "[ FAIL] 02.002 ds_app_tests.c:100 - CallCount: CFE_EVS_SendEvent() (2) == 1 (1)\n[ FAIL] 02.003 ds_app_tests.c:101 - context_CFE_EVS_SendEvent[0].EventID (2) == DS_EXIT_ERR_EID (3)\n[ FAIL] 02.004 ds_app_tests.c:102 - context_CFE_EVS_SendEvent[0].EventType (3) == CFE_EVS_EventType_CRITICAL (4)\n[ FAIL] 02.006 ds_app_tests.c:104 - CallCount: CFE_ES_WriteToSysLog() (1) == 2 (2)\n[ FAIL] 07.006 ds_app_tests.c:196 - CallCount: CFE_ES_WriteToSysLog() (0) == 1 (1)"
+ },
  "real_bugs": {
   "ds-7e51471": "caught",
   "ds-2dddd70": "caught",
   "ds-8dbe4a6": "missed",
   "ds-7d91157": "caught"
  },
- "seconds": 6.9
+ "seconds": 5.2
 }

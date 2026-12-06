@@ -1,0 +1,117 @@
+{
+ "app": "osal",
+ "unit": "shared-time",
+ "candidate": "/bench/replay/shared-time/nasa_tests_ff4f5231.c",
+ "started": "2026-12-06 02:58:12",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 43,
+  "passed": 43,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
+ },
+ "flaky": false,
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 78.75,
+  "branches_executed": 100.0
+ },
+ "versions": [
+  {
+   "id": "v01",
+   "built": true,
+   "status": "check",
+   "total": 43,
+   "failed": 1,
+   "fail_ids": [
+    "coveragetest-time.c:175"
+   ],
+   "evidence": "[ FAIL] 04.001 coveragetest-time.c:175 - OS_TimerSet() (-29) == OS_ERROR"
+  },
+  {
+   "id": "v02",
+   "built": true,
+   "status": "check",
+   "total": 43,
+   "failed": 1,
+   "fail_ids": [
+    "coveragetest-time.c:175"
+   ],
+   "evidence": "[ FAIL] 04.001 coveragetest-time.c:175 - OS_TimerSet() (-29) == OS_ERROR"
+  },
+  {
+   "id": "v03",
+   "built": true,
+   "status": "check",
+   "total": 43,
+   "failed": 1,
+   "fail_ids": [
+    "coveragetest-time.c:175"
+   ],
+   "evidence": "[ FAIL] 04.001 coveragetest-time.c:175 - OS_TimerSet() (-29) == OS_ERROR"
+  },
+  {
+   "id": "v04",
+   "built": true,
+   "status": "check",
+   "total": 43,
+   "failed": 1,
+   "fail_ids": [
+    "coveragetest-time.c:175"
+   ],
+   "evidence": "[ FAIL] 04.001 coveragetest-time.c:175 - OS_TimerSet() (-29) == OS_ERROR"
+  },
+  {
+   "id": "v05",
+   "built": true,
+   "status": "check",
+   "total": 43,
+   "failed": 1,
+   "fail_ids": [
+    "coveragetest-time.c:175"
+   ],
+   "evidence": "[ FAIL] 04.001 coveragetest-time.c:175 - OS_TimerSet() (-29) == OS_ERROR"
+  },
+  {
+   "id": "v06",
+   "built": true,
+   "status": "check",
+   "total": 43,
+   "failed": 1,
+   "fail_ids": [
+    "coveragetest-time.c:175"
+   ],
+   "evidence": "[ FAIL] 04.001 coveragetest-time.c:175 - OS_TimerSet() (-29) == OS_ERROR"
+  },
+  {
+   "id": "v07",
+   "built": true,
+   "status": "check",
+   "total": 43,
+   "failed": 1,
+   "fail_ids": [
+    "coveragetest-time.c:175"
+   ],
+   "evidence": "[ FAIL] 04.001 coveragetest-time.c:175 - OS_TimerSet() (-29) == OS_ERROR"
+  },
+  {
+   "id": "v08",
+   "built": true,
+   "status": "check",
+   "total": 43,
+   "failed": 1,
+   "fail_ids": [
+    "coveragetest-time.c:175"
+   ],
+   "evidence": "[ FAIL] 04.001 coveragetest-time.c:175 - OS_TimerSet() (-29) == OS_ERROR"
+  }
+ ],
+ "seconds": 1.9
+}

@@ -1,0 +1,26 @@
+{
+ "app": "ds",
+ "unit": "ds_app",
+ "module": "apps/ds",
+ "source": "fsw/src/ds_app.c",
+ "test": "unit-test/ds_app_tests.c",
+ "nasa_tests": "nasa_tests_6e980776.c",
+ "versions": [
+  {
+   "id": "v00",
+   "sha": "6e9807766d49b0fcdedcd41959b1177de2690e30",
+   "date": "2026-11-12",
+   "subject": "Issue #179, Add a housekeeping packet to global app data; Issue #179, Use standard app enable state in hk packet; Issue #179, Use standard pkt counts in hk packet",
+   "test_changed": true,
+   "file": "6e980776.c"
+  },
+  {
+   "id": "v01",
+   "sha": "87fed1be43e40a809b4d470aab9f4fcedac631b6",
+   "date": "2026-11-19",
+   "subject": "Issue nasa/DS#155, Prevent DS app exit on CFE_SB_NO_MESSAGE; Issue nasa/DS#155, use RunStatus to guard fatal exit diagnostics",
+   "test_changed": true,
+   "file": "87fed1be.c"
+  }
+ ]
+}

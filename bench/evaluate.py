@@ -2,6 +2,9 @@
 
 usage: evaluate.py <tag> <dir> [unit ...]     score the test files found in <dir>, save them under results/<tag>/
        evaluate.py --nasa [unit ...]          re-create NASA's baseline (results/nasa/) on this machine
+       evaluate.py --rescore <tag> [--faults mutants_all] [unit ...]
+                                              run the saved test files of an earlier run against another set of planted
+                                              faults (see faults.py); read the outcome with analyze.py --faults
 
 <dir> is normally the tree from make_blank.py after the tool has written its tests. A flat directory of test files also
 works: hk_app_tests.c for an app file; shared-queue.c or shared/coveragetest-queue.c for an OSAL file.
@@ -31,10 +34,9 @@ def find(d, app, unit):
     return None
 
 
-def planted(unit, verdicts):
-    """Detected and total planted faults, leaving out the ones marked unstable."""
-    ms = json.load(open(os.path.join(rm.BENCH, "mutants", f"{unit}.json")))
-    keep = [i for i, m in enumerate(ms) if not m.get("unstable")]
+def planted(unit, verdicts, faults="mutants"):
+    """Detected and total planted faults, leaving out the ones marked unstable or equivalent."""
+    keep = rm.scored(json.load(open(os.path.join(rm.BENCH, faults, f"{unit}.json"))))
     return f"{sum(verdicts[i] == 'killed' for i in keep if i < len(verdicts))}/{len(keep)}"
 
 
@@ -42,21 +44,35 @@ def nasa(units):
     for app, unit in TARGETS:
         if units and unit not in units:
             continue
-        out = os.path.join(rm.BENCH, "results", "nasa", f"{unit}.json")
-        cmd = ["docker", "run", "--rm", "-v", f"{rm.CFS}:/src:ro", "-v", f"{rm.BENCH}:/bench", "-v", os.environ.get("CFS_WORK_VOLUME", "cfs-work") + ":/work", rm.IMAGE,
-               "python3", "/bench/scorer.py", app, unit, "nasa", f"/bench/results/nasa/{unit}.json", "--mutants", f"/bench/mutants/{unit}.json"]
-        if os.path.exists(os.path.join(rm.BENCH, "realbugs", f"{unit}.json")):
-            cmd += ["--real-bugs", f"/bench/realbugs/{unit}.json"]
-        p = subprocess.run(cmd, capture_output=True, text=True)
-        s = json.load(open(out)) if p.returncode == 0 and os.path.exists(out) else {}
+        s = rm.run_scorer(app, unit, "nasa", os.path.join(rm.BENCH, "results", "nasa", f"{unit}.json"), rm.fault_options(unit))
         m = s.get("mutants") or []
-        print(f"nasa {unit:22s} passes {s.get('passes')}  planted {planted(unit, m)}  real {s.get('real_bugs')}" if s else f"nasa {unit}: scorer failed: {(p.stdout + p.stderr)[-400:]}", flush=True)
+        print(f"nasa {unit}: {s['build_errors'][-400:]}" if s.get("scorer_failed") else
+              f"nasa {unit:22s} passes {s.get('passes')}  planted {planted(unit, m)}  real {s.get('real_bugs')}", flush=True)
+
+
+def rescore(tag, faults, units):
+    for app, unit in TARGETS:
+        d = os.path.join(rm.BENCH, "results", tag, unit)
+        if (units and unit not in units) or not os.path.exists(os.path.join(d, "run.json")):
+            continue
+        r = json.load(open(os.path.join(d, "run.json")))
+        test = os.path.join(d, f"attempt{r.get('scored_version') or len(r['attempts'])}.c")  # the version the run was scored on
+        if not r["attempts"][-1].get("passes") or not os.path.exists(test):
+            print(f"{unit:22s} skipped: {'its tests do not pass' if os.path.exists(test) else 'the test file was not kept with the results'}", flush=True)
+            continue
+        s = rm.run_scorer(app, unit, test, os.path.join(d, f"{faults}.json"), ["--mutants", f"/bench/{faults}/{unit}.json"], timeout=7200)
+        print(f"{unit:22s} passes {s.get('passes')}  planted {planted(unit, s.get('mutants') or [], faults)}", flush=True)
 
 
 def main():
     args = sys.argv[1:]
     if args[:1] == ["--nasa"]:
         return nasa(args[1:])
+    if args[:1] == ["--rescore"] and len(args) > 1:
+        faults = "mutants_all"
+        if "--faults" in args:
+            i = args.index("--faults"); faults = args[i + 1]; del args[i:i + 2]
+        return rescore(args[1], faults, args[2:])
     if len(args) < 2:
         raise SystemExit(__doc__)
     tag, d, units = args[0], os.path.abspath(args[1]), args[2:]
@@ -73,7 +89,8 @@ def main():
         s = rm.score(app, unit, os.path.join(out, "attempt1.c"), os.path.join(out, "attempt1.json"))
         r = s.get("run") or {}
         a = {"seconds": None, "test_lines": open(found, errors="replace").read().count("\n"), "built": bool(s.get("built")), "passes": bool(s.get("passes")),
-             "checks": r.get("total"), "failed": r.get("failed"), "coverage": s.get("coverage"), "mutants": s.get("mutants"), "real_bugs": s.get("real_bugs"),
+             "flaky": bool(s.get("flaky")), "checks": r.get("total"), "failed": r.get("failed"), "coverage": s.get("coverage"), "mutants": s.get("mutants"),
+             "mutant_reasons": s.get("mutant_reasons"), "real_bugs": s.get("real_bugs"),
              "no_code": False, "scorer_failed": bool(s.get("scorer_failed"))}
         json.dump({"model": tag, "app": app, "unit": unit, "source": os.path.relpath(found, d), "attempts": [a]}, open(os.path.join(out, "run.json"), "w"), indent=1)
         m = a["mutants"] or []

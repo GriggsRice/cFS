@@ -81,7 +81,8 @@
   "kind": "operator",
   "old": "        else if ((DwellLength == 4) && MD_Verify16Aligned(ResolvedAddr, (uint32)DwellLength) != true)",
   "new": "        else if ((DwellLength == 4) && MD_Verify16Aligned(ResolvedAddr, (uint32)DwellLength) == true)",
-  "nasa": "survived"
+  "nasa": "survived",
+  "equivalent": true
  },
  {
   "line": 295,

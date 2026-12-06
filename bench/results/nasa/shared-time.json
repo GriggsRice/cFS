@@ -2,7 +2,7 @@
  "app": "osal",
  "unit": "shared-time",
  "candidate": "nasa",
- "started": "2026-12-05 15:45:41",
+ "started": "2026-12-06 03:02:26",
  "built": true,
  "build_errors": "",
  "run": {
@@ -12,8 +12,11 @@
   "passed": 57,
   "failed": 0,
   "summary": true,
-  "fail_lines": ""
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
  },
+ "flaky": false,
  "passes": true,
  "coverage": {
   "lines": 100.0,
@@ -35,20 +38,50 @@
   "killed",
   "survived",
   "survived",
-  "killed",
+  "unstable",
   "killed",
   "killed",
   "survived",
   "survived",
   "killed",
-  "survived",
+  "unstable",
   "killed",
   "survived",
   "killed",
   "killed"
  ],
+ "mutant_reasons": [
+  "check",
+  "crash",
+  "crash",
+  "check",
+  "check",
+  "check",
+  null,
+  null,
+  "check",
+  "check",
+  null,
+  "check",
+  null,
+  null,
+  null,
+  "check",
+  "check",
+  null,
+  null,
+  "crash",
+  null,
+  "check",
+  null,
+  "crash",
+  "check"
+ ],
+ "real_bug_evidence": {
+  "osal-1e0025b": "[ FAIL] 04.001 coveragetest-time.c:144 - OS_TimerSet(UT_OBJID_1, 0, 0) (-1) == OS_TIMER_ERR_INVALID_ARGS (-29)"
+ },
  "real_bugs": {
   "osal-1e0025b": "caught"
  },
- "seconds": 7.6
+ "seconds": 4.8
 }

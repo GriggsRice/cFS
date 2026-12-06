@@ -2,7 +2,7 @@
  "app": "sc",
  "unit": "sc_atsrq",
  "candidate": "nasa",
- "started": "2026-12-05 13:40:30",
+ "started": "2026-12-06 03:01:45",
  "built": true,
  "build_errors": "",
  "run": {
@@ -12,8 +12,11 @@
   "passed": 196,
   "failed": 0,
   "summary": true,
-  "fail_lines": ""
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
  },
+ "flaky": false,
  "passes": true,
  "coverage": {
   "lines": 100.0,
@@ -35,16 +38,42 @@
   "killed",
   "killed",
   "killed",
-  "killed",
-  "killed",
+  "unstable",
+  "unstable",
   "survived",
   "survived",
   "killed",
   "killed",
   "killed"
  ],
+ "mutant_reasons": [
+  null,
+  null,
+  "check",
+  null,
+  null,
+  "check",
+  "check",
+  "check",
+  null,
+  "check",
+  null,
+  "check",
+  "check",
+  "crash",
+  null,
+  null,
+  null,
+  null,
+  "check",
+  "check",
+  "check"
+ ],
+ "real_bug_evidence": {
+  "sc-ee21c30": "::5     PASS::5     FAIL::0     MIR::0     TSF::0     TTF::0   \n\n[BEGIN] 02 SC_StartAtsCmd_Test_NominalB\n[ PASS] 02.001 sc_atsrq_tests.c:114 - SC_StartAtsCmd(&UT_CmdBuf.StartAtsCmd)\n[ PASS] 02.002 sc_atsrq_tests.c:117 - SC_OperData.AtsCtrlBlckAddr->AtpState == SC_Status_EXECUTING\n[ PASS] 02.003 sc_atsrq_tests.c:119 - SC_OperData.HkPacket.Payload.CmdCtr == 1\n[ PASS] 02.004 sc_atsrq_tests.c:121 - context_CFE_EVS_SendEvent[1].EventID (23) == SC_STARTATS_CMD_INF_EID (23)\n[ PASS] 02.005 sc_atsrq_tests.c:122 - CallCount: CFE_EVS_SendEvent() (2) == 2 (2)\n[ INFO]                        ABORT::0     WARN::0     FLOW::0     DEBUG::0     N/A::0   \n[  END] 02 SC_StartAtsCmd_Test_NominalB TOTAL::5     PASS::5     FAIL::0     MIR::0     TSF::0     TTF::0   \n\n[BEGIN] 03 SC_StartAtsCmd_Test_CouldNotStart\n"
+ },
  "real_bugs": {
   "sc-ee21c30": "caught"
  },
- "seconds": 6.2
+ "seconds": 3.9
 }

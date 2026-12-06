@@ -1,0 +1,950 @@
+[
+ {
+  "line": 94,
+  "kind": "operator",
+  "old": "    if (OS_SocketAddrToString_Impl(sock->stream_name, sizeof(sock->stream_name), Addr) != OS_SUCCESS)",
+  "new": "    if (OS_SocketAddrToString_Impl(sock->stream_name, sizeof(sock->stream_name), Addr) == OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 96,
+  "kind": "drop_assignment",
+  "old": "        sock->stream_name[0] = 0;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 98,
+  "kind": "operator",
+  "old": "    if (OS_SocketAddrGetPort_Impl(&port, Addr) == OS_SUCCESS)",
+  "new": "    if (OS_SocketAddrGetPort_Impl(&port, Addr) != OS_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 101,
+  "kind": "operator",
+  "old": "        snprintf(&sock->stream_name[len], sizeof(sock->stream_name) - len, \":%u\", (unsigned int)port);",
+  "new": "        snprintf(&sock->stream_name[len], sizeof(sock->stream_name) + len, \":%u\", (unsigned int)port);",
+  "nasa": "survived"
+ },
+ {
+  "line": 101,
+  "kind": "drop_call",
+  "old": "        snprintf(&sock->stream_name[len], sizeof(sock->stream_name) - len, \":%u\", (unsigned int)port);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 107,
+  "kind": "drop_assignment",
+  "old": "        len = OS_strnlen(sock->stream_name, sizeof(sock->stream_name));",
+  "new": "        ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 108,
+  "kind": "operator",
+  "old": "        snprintf(&sock->stream_name[len], sizeof(sock->stream_name) - len, \"-%s\", parent_name);",
+  "new": "        snprintf(&sock->stream_name[len], sizeof(sock->stream_name) + len, \"-%s\", parent_name);",
+  "nasa": "survived"
+ },
+ {
+  "line": 108,
+  "kind": "drop_call",
+  "old": "        snprintf(&sock->stream_name[len], sizeof(sock->stream_name) - len, \"-%s\", parent_name);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 125,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(sock_id);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 129,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 134,
+  "kind": "drop_call",
+  "old": "        memset(stream, 0, sizeof(OS_stream_internal_record_t));",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 135,
+  "kind": "drop_assignment",
+  "old": "        stream->socket_domain = Domain;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 136,
+  "kind": "drop_assignment",
+  "old": "        stream->socket_type   = Type;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 139,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_SocketOpen_Impl(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 142,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ObjectIdFinalizeNew(return_code, &token, sock_id);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 162,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 164,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_SocketListen(sock_id);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 165,
+  "kind": "operator",
+  "old": "        if (return_code == OS_ERR_INCORRECT_OBJ_TYPE)",
+  "new": "        if (return_code != OS_ERR_INCORRECT_OBJ_TYPE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 171,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_SUCCESS;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 191,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 196,
+  "kind": "operator",
+  "old": "        if (stream->socket_domain == OS_SocketDomain_INVALID || stream->socket_type != OS_SocketType_STREAM)",
+  "new": "        if (stream->socket_domain != OS_SocketDomain_INVALID || stream->socket_type != OS_SocketType_STREAM)",
+  "nasa": "killed"
+ },
+ {
+  "line": 196,
+  "kind": "operator",
+  "old": "        if (stream->socket_domain == OS_SocketDomain_INVALID || stream->socket_type != OS_SocketType_STREAM)",
+  "new": "        if (stream->socket_domain == OS_SocketDomain_INVALID || stream->socket_type == OS_SocketType_STREAM)",
+  "nasa": "killed"
+ },
+ {
+  "line": 196,
+  "kind": "operator",
+  "old": "        if (stream->socket_domain == OS_SocketDomain_INVALID || stream->socket_type != OS_SocketType_STREAM)",
+  "new": "        if (stream->socket_domain == OS_SocketDomain_INVALID && stream->socket_type != OS_SocketType_STREAM)",
+  "nasa": "killed"
+ },
+ {
+  "line": 199,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_TYPE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 201,
+  "kind": "operator",
+  "old": "        else if ((stream->stream_state & OS_STREAM_STATE_BOUND) == 0)",
+  "new": "        else if ((stream->stream_state & OS_STREAM_STATE_BOUND) != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 204,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_STATE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 206,
+  "kind": "operator",
+  "old": "        else if ((stream->stream_state & (OS_STREAM_STATE_LISTENING | OS_STREAM_STATE_CONNECTED)) != 0)",
+  "new": "        else if ((stream->stream_state & (OS_STREAM_STATE_LISTENING | OS_STREAM_STATE_CONNECTED)) == 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 209,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_STATE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 213,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_SocketListen_Impl(&token);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 215,
+  "kind": "operator",
+  "old": "            if (return_code == OS_SUCCESS)",
+  "new": "            if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 221,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 241,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(Addr);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 244,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 249,
+  "kind": "operator",
+  "old": "        if (stream->socket_domain == OS_SocketDomain_INVALID)",
+  "new": "        if (stream->socket_domain != OS_SocketDomain_INVALID)",
+  "nasa": "killed"
+ },
+ {
+  "line": 252,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_TYPE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 254,
+  "kind": "operator",
+  "old": "        else if ((stream->stream_state & (OS_STREAM_STATE_BOUND | OS_STREAM_STATE_CONNECTED)) != 0)",
+  "new": "        else if ((stream->stream_state & (OS_STREAM_STATE_BOUND | OS_STREAM_STATE_CONNECTED)) == 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 257,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_STATE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 261,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_SocketBindAddress_Impl(&token, Addr);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 263,
+  "kind": "operator",
+  "old": "            if (return_code == OS_SUCCESS)",
+  "new": "            if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 265,
+  "kind": "drop_call",
+  "old": "                OS_CreateSocketName(&token, Addr, NULL);",
+  "new": "                ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 271,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 294,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(Addr);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 295,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(connsock_id);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 297,
+  "kind": "drop_call",
+  "old": "    memset(&sock_token, 0, sizeof(sock_token));",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 298,
+  "kind": "drop_call",
+  "old": "    memset(&conn_token, 0, sizeof(conn_token));",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 301,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 306,
+  "kind": "operator",
+  "old": "        if (sock->socket_type != OS_SocketType_STREAM)",
+  "new": "        if (sock->socket_type == OS_SocketType_STREAM)",
+  "nasa": "killed"
+ },
+ {
+  "line": 309,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_TYPE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 311,
+  "kind": "operator",
+  "old": "        else if ((sock->stream_state & (OS_STREAM_STATE_BOUND | OS_STREAM_STATE_CONNECTED)) != OS_STREAM_STATE_BOUND)",
+  "new": "        else if ((sock->stream_state & (OS_STREAM_STATE_BOUND | OS_STREAM_STATE_CONNECTED)) == OS_STREAM_STATE_BOUND)",
+  "nasa": "killed"
+ },
+ {
+  "line": 314,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_STATE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 319,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ObjectIdAllocateNew(LOCAL_OBJID_TYPE, NULL, &conn_token);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 320,
+  "kind": "operator",
+  "old": "            if (return_code == OS_SUCCESS)",
+  "new": "            if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 326,
+  "kind": "drop_call",
+  "old": "                memset(conn, 0, sizeof(OS_stream_internal_record_t));",
+  "new": "                ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 328,
+  "kind": "drop_assignment",
+  "old": "                conn->socket_domain = sock->socket_domain;",
+  "new": "                ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 329,
+  "kind": "drop_assignment",
+  "old": "                conn->socket_type   = sock->socket_type;",
+  "new": "                ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 331,
+  "kind": "drop_call",
+  "old": "                OS_SocketAddrInit_Impl(Addr, sock->socket_domain);",
+  "new": "                ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 333,
+  "kind": "drop_assignment",
+  "old": "                return_code = OS_SocketAccept_Impl(&sock_token, &conn_token, Addr, abs_timeout);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 335,
+  "kind": "operator",
+  "old": "                if (return_code == OS_SUCCESS)",
+  "new": "                if (return_code != OS_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 343,
+  "kind": "drop_assignment",
+  "old": "                return_code = OS_ObjectIdFinalizeNew(return_code, &conn_token, connsock_id);",
+  "new": "                ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 347,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&sock_token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 377,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(Addr);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 380,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 384,
+  "kind": "operator",
+  "old": "        if (stream->socket_domain == OS_SocketDomain_INVALID)",
+  "new": "        if (stream->socket_domain != OS_SocketDomain_INVALID)",
+  "nasa": "killed"
+ },
+ {
+  "line": 386,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_TYPE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 388,
+  "kind": "operator",
+  "old": "        else if (stream->socket_type == OS_SocketType_STREAM && (stream->stream_state & OS_STREAM_STATE_CONNECTED) != 0)",
+  "new": "        else if (stream->socket_type != OS_SocketType_STREAM && (stream->stream_state & OS_STREAM_STATE_CONNECTED) != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 388,
+  "kind": "operator",
+  "old": "        else if (stream->socket_type == OS_SocketType_STREAM && (stream->stream_state & OS_STREAM_STATE_CONNECTED) != 0)",
+  "new": "        else if (stream->socket_type == OS_SocketType_STREAM && (stream->stream_state & OS_STREAM_STATE_CONNECTED) == 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 388,
+  "kind": "operator",
+  "old": "        else if (stream->socket_type == OS_SocketType_STREAM && (stream->stream_state & OS_STREAM_STATE_CONNECTED) != 0)",
+  "new": "        else if (stream->socket_type == OS_SocketType_STREAM || (stream->stream_state & OS_STREAM_STATE_CONNECTED) != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 391,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_STATE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 395,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_SocketConnect_Impl(&token, Addr, abs_timeout);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 397,
+  "kind": "operator",
+  "old": "            if (return_code == OS_SUCCESS)",
+  "new": "            if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 403,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 422,
+  "kind": "operator",
+  "old": "    BUGCHECK(Mode == OS_SocketShutdownMode_SHUT_READ || Mode == OS_SocketShutdownMode_SHUT_WRITE",
+  "new": "    BUGCHECK(Mode != OS_SocketShutdownMode_SHUT_READ || Mode == OS_SocketShutdownMode_SHUT_WRITE",
+  "nasa": "killed"
+ },
+ {
+  "line": 423,
+  "kind": "operator",
+  "old": "                 || Mode == OS_SocketShutdownMode_SHUT_READWRITE,",
+  "new": "                 || Mode != OS_SocketShutdownMode_SHUT_READWRITE,",
+  "nasa": "killed"
+ },
+ {
+  "line": 427,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 431,
+  "kind": "operator",
+  "old": "        if (stream->socket_domain == OS_SocketDomain_INVALID)",
+  "new": "        if (stream->socket_domain != OS_SocketDomain_INVALID)",
+  "nasa": "killed"
+ },
+ {
+  "line": 433,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_TYPE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 435,
+  "kind": "operator",
+  "old": "        else if (stream->socket_type == OS_SocketType_STREAM && (stream->stream_state & OS_STREAM_STATE_CONNECTED) == 0)",
+  "new": "        else if (stream->socket_type != OS_SocketType_STREAM && (stream->stream_state & OS_STREAM_STATE_CONNECTED) == 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 435,
+  "kind": "operator",
+  "old": "        else if (stream->socket_type == OS_SocketType_STREAM && (stream->stream_state & OS_STREAM_STATE_CONNECTED) == 0)",
+  "new": "        else if (stream->socket_type == OS_SocketType_STREAM || (stream->stream_state & OS_STREAM_STATE_CONNECTED) == 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 438,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_STATE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 442,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_SocketShutdown_Impl(&token, Mode);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 444,
+  "kind": "operator",
+  "old": "            if (return_code == OS_SUCCESS)",
+  "new": "            if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 457,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 495,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(buffer);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 496,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_SIZE(buflen);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 499,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 503,
+  "kind": "operator",
+  "old": "        if (stream->socket_type != OS_SocketType_DATAGRAM)",
+  "new": "        if (stream->socket_type == OS_SocketType_DATAGRAM)",
+  "nasa": "killed"
+ },
+ {
+  "line": 505,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_TYPE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 507,
+  "kind": "operator",
+  "old": "        else if ((stream->stream_state & OS_STREAM_STATE_BOUND) == 0)",
+  "new": "        else if ((stream->stream_state & OS_STREAM_STATE_BOUND) != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 510,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_STATE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 514,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_SocketRecvFrom_Impl(&token, buffer, buflen, RemoteAddr, abs_timeout);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 517,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 547,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(buffer);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 548,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_SIZE(buflen);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 549,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(RemoteAddr);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 552,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 556,
+  "kind": "operator",
+  "old": "        if (stream->socket_type != OS_SocketType_DATAGRAM)",
+  "new": "        if (stream->socket_type == OS_SocketType_DATAGRAM)",
+  "nasa": "killed"
+ },
+ {
+  "line": 558,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_TYPE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 562,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_SocketSendTo_Impl(&token, buffer, buflen, RemoteAddr);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 565,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 582,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(sock_id);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 583,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(sock_name);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 603,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(sock_prop);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 605,
+  "kind": "drop_call",
+  "old": "    memset(sock_prop, 0, sizeof(OS_socket_prop_t));",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 609,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 613,
+  "kind": "operator",
+  "old": "        strncpy(sock_prop->name, record->name_entry, sizeof(sock_prop->name) - 1);",
+  "new": "        strncpy(sock_prop->name, record->name_entry, sizeof(sock_prop->name) + 1);",
+  "nasa": "survived"
+ },
+ {
+  "line": 613,
+  "kind": "drop_call",
+  "old": "        strncpy(sock_prop->name, record->name_entry, sizeof(sock_prop->name) - 1);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 614,
+  "kind": "drop_assignment",
+  "old": "        sock_prop->creator = record->creator;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 615,
+  "kind": "drop_assignment",
+  "old": "        return_code        = OS_SocketGetInfo_Impl(&token, sock_prop);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 617,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 632,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(Addr);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 646,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(Addr);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 647,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(buffer);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 648,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_SIZE(buflen);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 662,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(Addr);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 663,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(string);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 677,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(Addr);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 678,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(PortNum);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 692,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(Addr);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 709,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(optval);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 711,
+  "kind": "operator",
+  "old": "    if (opt_id < OS_socket_option_UNDEFINED || opt_id >= OS_socket_option_MAX)",
+  "new": "    if (opt_id < OS_socket_option_UNDEFINED || opt_id > OS_socket_option_MAX)",
+  "nasa": "killed"
+ },
+ {
+  "line": 711,
+  "kind": "operator",
+  "old": "    if (opt_id < OS_socket_option_UNDEFINED || opt_id >= OS_socket_option_MAX)",
+  "new": "    if (opt_id <= OS_socket_option_UNDEFINED || opt_id >= OS_socket_option_MAX)",
+  "nasa": "killed"
+ },
+ {
+  "line": 711,
+  "kind": "operator",
+  "old": "    if (opt_id < OS_socket_option_UNDEFINED || opt_id >= OS_socket_option_MAX)",
+  "new": "    if (opt_id < OS_socket_option_UNDEFINED && opt_id >= OS_socket_option_MAX)",
+  "nasa": "killed"
+ },
+ {
+  "line": 713,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ERR_INVALID_ARGUMENT;",
+  "new": "        ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 717,
+  "kind": "drop_call",
+  "old": "        memset(optval, 0, sizeof(*optval));",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 720,
+  "kind": "operator",
+  "old": "        if (return_code == OS_SUCCESS)",
+  "new": "        if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 722,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_SocketGetOption_Impl(&token, opt_id, optval);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 724,
+  "kind": "drop_call",
+  "old": "            OS_ObjectIdRelease(&token);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 743,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(optval);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 745,
+  "kind": "operator",
+  "old": "    if (opt_id < OS_socket_option_UNDEFINED || opt_id >= OS_socket_option_MAX)",
+  "new": "    if (opt_id < OS_socket_option_UNDEFINED || opt_id > OS_socket_option_MAX)",
+  "nasa": "killed"
+ },
+ {
+  "line": 745,
+  "kind": "operator",
+  "old": "    if (opt_id < OS_socket_option_UNDEFINED || opt_id >= OS_socket_option_MAX)",
+  "new": "    if (opt_id <= OS_socket_option_UNDEFINED || opt_id >= OS_socket_option_MAX)",
+  "nasa": "killed"
+ },
+ {
+  "line": 745,
+  "kind": "operator",
+  "old": "    if (opt_id < OS_socket_option_UNDEFINED || opt_id >= OS_socket_option_MAX)",
+  "new": "    if (opt_id < OS_socket_option_UNDEFINED && opt_id >= OS_socket_option_MAX)",
+  "nasa": "killed"
+ },
+ {
+  "line": 747,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ERR_INVALID_ARGUMENT;",
+  "new": "        ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 752,
+  "kind": "operator",
+  "old": "        if (return_code == OS_SUCCESS)",
+  "new": "        if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 754,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_SocketSetOption_Impl(&token, opt_id, optval);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 756,
+  "kind": "drop_call",
+  "old": "            OS_ObjectIdRelease(&token);",
+  "new": "            ;",
+  "nasa": "survived"
+ }
+]

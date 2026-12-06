@@ -1,0 +1,1407 @@
+[
+ {
+  "line": 120,
+  "kind": "drop_call",
+  "old": "    memset(OS_common_table, 0, sizeof(OS_common_table));",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 121,
+  "kind": "drop_call",
+  "old": "    memset(OS_objtype_state, 0, sizeof(OS_objtype_state));",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 229,
+  "kind": "operator",
+  "old": "            && (OS_ObjectIdEqual(filter->creator_id, OS_OBJECT_CREATOR_ANY)",
+  "new": "            || (OS_ObjectIdEqual(filter->creator_id, OS_OBJECT_CREATOR_ANY)",
+  "nasa": "killed"
+ },
+ {
+  "line": 230,
+  "kind": "operator",
+  "old": "                || OS_ObjectIdEqual(obj->creator, filter->creator_id)));",
+  "new": "                && OS_ObjectIdEqual(obj->creator, filter->creator_id)));",
+  "nasa": "killed"
+ },
+ {
+  "line": 259,
+  "kind": "operator",
+  "old": "    return &OS_common_table[base_idx + token->obj_idx];",
+  "new": "    return &OS_common_table[base_idx - token->obj_idx];",
+  "nasa": "killed"
+ },
+ {
+  "line": 276,
+  "kind": "operator",
+  "old": "    return (obj->name_entry != NULL && strcmp((const char *)ref, obj->name_entry) == 0);",
+  "new": "    return (obj->name_entry != NULL && strcmp((const char *)ref, obj->name_entry) != 0);",
+  "nasa": "killed"
+ },
+ {
+  "line": 276,
+  "kind": "operator",
+  "old": "    return (obj->name_entry != NULL && strcmp((const char *)ref, obj->name_entry) == 0);",
+  "new": "    return (obj->name_entry == NULL && strcmp((const char *)ref, obj->name_entry) == 0);",
+  "nasa": "killed"
+ },
+ {
+  "line": 276,
+  "kind": "operator",
+  "old": "    return (obj->name_entry != NULL && strcmp((const char *)ref, obj->name_entry) == 0);",
+  "new": "    return (obj->name_entry != NULL || strcmp((const char *)ref, obj->name_entry) == 0);",
+  "nasa": "killed"
+ },
+ {
+  "line": 295,
+  "kind": "drop_call",
+  "old": "    memset(token, 0, sizeof(*token));",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 300,
+  "kind": "operator",
+  "old": "    if (OS_SharedGlobalVars.GlobalState != OS_INIT_MAGIC_NUMBER",
+  "new": "    if (OS_SharedGlobalVars.GlobalState == OS_INIT_MAGIC_NUMBER",
+  "nasa": "killed"
+ },
+ {
+  "line": 301,
+  "kind": "operator",
+  "old": "        && OS_SharedGlobalVars.GlobalState != OS_SHUTDOWN_MAGIC_NUMBER)",
+  "new": "        && OS_SharedGlobalVars.GlobalState == OS_SHUTDOWN_MAGIC_NUMBER)",
+  "nasa": "killed"
+ },
+ {
+  "line": 301,
+  "kind": "operator",
+  "old": "        && OS_SharedGlobalVars.GlobalState != OS_SHUTDOWN_MAGIC_NUMBER)",
+  "new": "        || OS_SharedGlobalVars.GlobalState != OS_SHUTDOWN_MAGIC_NUMBER)",
+  "nasa": "killed"
+ },
+ {
+  "line": 310,
+  "kind": "operator",
+  "old": "    if (OS_SharedGlobalVars.GlobalState == OS_SHUTDOWN_MAGIC_NUMBER && lock_mode != OS_LOCK_MODE_EXCLUSIVE)",
+  "new": "    if (OS_SharedGlobalVars.GlobalState != OS_SHUTDOWN_MAGIC_NUMBER && lock_mode != OS_LOCK_MODE_EXCLUSIVE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 310,
+  "kind": "operator",
+  "old": "    if (OS_SharedGlobalVars.GlobalState == OS_SHUTDOWN_MAGIC_NUMBER && lock_mode != OS_LOCK_MODE_EXCLUSIVE)",
+  "new": "    if (OS_SharedGlobalVars.GlobalState == OS_SHUTDOWN_MAGIC_NUMBER && lock_mode == OS_LOCK_MODE_EXCLUSIVE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 310,
+  "kind": "operator",
+  "old": "    if (OS_SharedGlobalVars.GlobalState == OS_SHUTDOWN_MAGIC_NUMBER && lock_mode != OS_LOCK_MODE_EXCLUSIVE)",
+  "new": "    if (OS_SharedGlobalVars.GlobalState == OS_SHUTDOWN_MAGIC_NUMBER || lock_mode != OS_LOCK_MODE_EXCLUSIVE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 319,
+  "kind": "operator",
+  "old": "    if (OS_GetMaxForObjectType(idtype) == 0)",
+  "new": "    if (OS_GetMaxForObjectType(idtype) != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 324,
+  "kind": "drop_assignment",
+  "old": "    token->lock_mode = lock_mode;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 325,
+  "kind": "drop_assignment",
+  "old": "    token->obj_type  = idtype;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 326,
+  "kind": "drop_assignment",
+  "old": "    token->obj_idx   = OSAL_INDEX_C(-1);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 328,
+  "kind": "operator",
+  "old": "    if (lock_mode != OS_LOCK_MODE_NONE)",
+  "new": "    if (lock_mode == OS_LOCK_MODE_NONE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 330,
+  "kind": "drop_call",
+  "old": "        OS_Lock_Global(token);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 344,
+  "kind": "operator",
+  "old": "    if (token->lock_mode != OS_LOCK_MODE_NONE)",
+  "new": "    if (token->lock_mode == OS_LOCK_MODE_NONE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 346,
+  "kind": "drop_call",
+  "old": "        OS_Unlock_Global(token);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 347,
+  "kind": "drop_assignment",
+  "old": "        token->lock_mode = OS_LOCK_MODE_NONE;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 414,
+  "kind": "operator",
+  "old": "    if (token->lock_mode == OS_LOCK_MODE_RESERVED)",
+  "new": "    if (token->lock_mode != OS_LOCK_MODE_RESERVED)",
+  "nasa": "killed"
+ },
+ {
+  "line": 416,
+  "kind": "drop_assignment",
+  "old": "        expected_id = OS_OBJECT_ID_RESERVED;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 428,
+  "kind": "operator",
+  "old": "            if (token->lock_mode == OS_LOCK_MODE_EXCLUSIVE)",
+  "new": "            if (token->lock_mode != OS_LOCK_MODE_EXCLUSIVE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 436,
+  "kind": "drop_assignment",
+  "old": "                    expected_id    = OS_OBJECT_ID_RESERVED;",
+  "new": "                    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 437,
+  "kind": "drop_assignment",
+  "old": "                    obj->active_id = expected_id;",
+  "new": "                    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 444,
+  "kind": "operator",
+  "old": "                if (obj->refcount == 0)",
+  "new": "                if (obj->refcount != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 446,
+  "kind": "drop_assignment",
+  "old": "                    return_code = OS_SUCCESS;",
+  "new": "                    ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 455,
+  "kind": "drop_assignment",
+  "old": "                return_code = OS_SUCCESS;",
+  "new": "                ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 459,
+  "kind": "operator",
+  "old": "        else if (token->lock_mode == OS_LOCK_MODE_NONE || !OS_ObjectIdEqual(obj->active_id, OS_OBJECT_ID_RESERVED))",
+  "new": "        else if (token->lock_mode != OS_LOCK_MODE_NONE || !OS_ObjectIdEqual(obj->active_id, OS_OBJECT_ID_RESERVED))",
+  "nasa": "killed"
+ },
+ {
+  "line": 459,
+  "kind": "operator",
+  "old": "        else if (token->lock_mode == OS_LOCK_MODE_NONE || !OS_ObjectIdEqual(obj->active_id, OS_OBJECT_ID_RESERVED))",
+  "new": "        else if (token->lock_mode == OS_LOCK_MODE_NONE && !OS_ObjectIdEqual(obj->active_id, OS_OBJECT_ID_RESERVED))",
+  "nasa": "killed"
+ },
+ {
+  "line": 462,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INVALID_ID;",
+  "new": "            ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 474,
+  "kind": "operator",
+  "old": "        ++attempts;",
+  "new": "        --attempts;",
+  "nasa": "killed"
+ },
+ {
+  "line": 475,
+  "kind": "operator",
+  "old": "        if (attempts >= 5)",
+  "new": "        if (attempts > 5)",
+  "nasa": "killed"
+ },
+ {
+  "line": 477,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_OBJECT_IN_USE;",
+  "new": "            ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 484,
+  "kind": "drop_call",
+  "old": "        OS_WaitForStateChange(token, attempts);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 493,
+  "kind": "operator",
+  "old": "    if (token->lock_mode != OS_LOCK_MODE_NONE)",
+  "new": "    if (token->lock_mode == OS_LOCK_MODE_NONE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 495,
+  "kind": "operator",
+  "old": "        if (return_code == OS_SUCCESS)",
+  "new": "        if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 499,
+  "kind": "operator",
+  "old": "            ++obj->refcount;",
+  "new": "            --obj->refcount;",
+  "nasa": "killed"
+ },
+ {
+  "line": 512,
+  "kind": "operator",
+  "old": "            if (token->lock_mode == OS_LOCK_MODE_REFCOUNT || token->lock_mode == OS_LOCK_MODE_EXCLUSIVE)",
+  "new": "            if (token->lock_mode != OS_LOCK_MODE_REFCOUNT || token->lock_mode == OS_LOCK_MODE_EXCLUSIVE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 512,
+  "kind": "operator",
+  "old": "            if (token->lock_mode == OS_LOCK_MODE_REFCOUNT || token->lock_mode == OS_LOCK_MODE_EXCLUSIVE)",
+  "new": "            if (token->lock_mode == OS_LOCK_MODE_REFCOUNT && token->lock_mode == OS_LOCK_MODE_EXCLUSIVE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 514,
+  "kind": "drop_call",
+  "old": "                OS_Unlock_Global(token);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 517,
+  "kind": "operator",
+  "old": "        else if (token->lock_mode == OS_LOCK_MODE_EXCLUSIVE && OS_ObjectIdEqual(expected_id, OS_OBJECT_ID_RESERVED))",
+  "new": "        else if (token->lock_mode != OS_LOCK_MODE_EXCLUSIVE && OS_ObjectIdEqual(expected_id, OS_OBJECT_ID_RESERVED))",
+  "nasa": "killed"
+ },
+ {
+  "line": 517,
+  "kind": "operator",
+  "old": "        else if (token->lock_mode == OS_LOCK_MODE_EXCLUSIVE && OS_ObjectIdEqual(expected_id, OS_OBJECT_ID_RESERVED))",
+  "new": "        else if (token->lock_mode == OS_LOCK_MODE_EXCLUSIVE || OS_ObjectIdEqual(expected_id, OS_OBJECT_ID_RESERVED))",
+  "nasa": "killed"
+ },
+ {
+  "line": 524,
+  "kind": "drop_assignment",
+  "old": "            obj->active_id = OS_ObjectIdFromToken(token);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 550,
+  "kind": "drop_assignment",
+  "old": "    return_code   = OS_ERR_NAME_NOT_FOUND;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 553,
+  "kind": "drop_assignment",
+  "old": "    token->obj_id = OS_OBJECT_ID_UNDEFINED;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 555,
+  "kind": "operator",
+  "old": "    while (true)",
+  "new": "    while (false)",
+  "nasa": "killed"
+ },
+ {
+  "line": 557,
+  "kind": "operator",
+  "old": "        ++token->obj_idx;",
+  "new": "        --token->obj_idx;",
+  "nasa": "killed"
+ },
+ {
+  "line": 559,
+  "kind": "operator",
+  "old": "        if (token->obj_idx >= obj_count)",
+  "new": "        if (token->obj_idx > obj_count)",
+  "nasa": "killed"
+ },
+ {
+  "line": 566,
+  "kind": "operator",
+  "old": "        if (OS_ObjectIdDefined(record->active_id) && MatchFunc(arg, token, record))",
+  "new": "        if (OS_ObjectIdDefined(record->active_id) || MatchFunc(arg, token, record))",
+  "nasa": "killed"
+ },
+ {
+  "line": 568,
+  "kind": "drop_assignment",
+  "old": "            return_code   = OS_SUCCESS;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 569,
+  "kind": "drop_assignment",
+  "old": "            token->obj_id = record->active_id;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 606,
+  "kind": "operator",
+  "old": "    if (max_id == 0)",
+  "new": "    if (max_id != 0)",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 612,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ERR_NOT_IMPLEMENTED;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 613,
+  "kind": "drop_assignment",
+  "old": "        serial      = 0;",
+  "new": "        ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 617,
+  "kind": "drop_assignment",
+  "old": "        return_code   = OS_ERR_NO_FREE_IDS;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 619,
+  "kind": "drop_assignment",
+  "old": "        serial        = OS_ObjectIdToSerialNumber_Impl(objtype_state->last_id_issued);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 622,
+  "kind": "operator",
+  "old": "    for (i = 0; i < max_id; ++i)",
+  "new": "    for (i = 0; i <= max_id; ++i)",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 622,
+  "kind": "operator",
+  "old": "    for (i = 0; i < max_id; ++i)",
+  "new": "    for (i = 0; i < max_id; --i)",
+  "nasa": "killed"
+ },
+ {
+  "line": 624,
+  "kind": "operator",
+  "old": "        ++serial;",
+  "new": "        --serial;",
+  "nasa": "killed"
+ },
+ {
+  "line": 625,
+  "kind": "drop_assignment",
+  "old": "        local_id = serial % max_id;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 626,
+  "kind": "operator",
+  "old": "        if (serial >= OS_OBJECT_INDEX_MASK)",
+  "new": "        if (serial > OS_OBJECT_INDEX_MASK)",
+  "nasa": "killed"
+ },
+ {
+  "line": 629,
+  "kind": "drop_assignment",
+  "old": "            serial = local_id;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 631,
+  "kind": "operator",
+  "old": "        obj = &OS_common_table[local_id + base_id];",
+  "new": "        obj = &OS_common_table[local_id - base_id];",
+  "nasa": "killed"
+ },
+ {
+  "line": 634,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_SUCCESS;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 639,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 641,
+  "kind": "drop_assignment",
+  "old": "        token->obj_idx = OSAL_INDEX_C(local_id);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 642,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdCompose_Impl(token->obj_type, serial, &token->obj_id);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 645,
+  "kind": "drop_assignment",
+  "old": "        obj->active_id  = token->obj_id;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 646,
+  "kind": "drop_assignment",
+  "old": "        obj->name_entry = NULL;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 647,
+  "kind": "drop_assignment",
+  "old": "        obj->creator    = OS_TaskGetId();",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 648,
+  "kind": "drop_assignment",
+  "old": "        obj->refcount   = 0;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 651,
+  "kind": "drop_assignment",
+  "old": "        objtype_state->last_id_issued = token->obj_id;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 654,
+  "kind": "operator",
+  "old": "    if (return_code != OS_SUCCESS)",
+  "new": "    if (return_code == OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 656,
+  "kind": "drop_assignment",
+  "old": "        token->obj_idx = OSAL_INDEX_C(-1);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 657,
+  "kind": "drop_assignment",
+  "old": "        token->obj_id  = OS_OBJECT_ID_UNDEFINED;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 681,
+  "kind": "operator",
+  "old": "    if (token->obj_type < OS_OBJECT_TYPE_USER && token->lock_mode != OS_LOCK_MODE_NONE)",
+  "new": "    if (token->obj_type < OS_OBJECT_TYPE_USER && token->lock_mode == OS_LOCK_MODE_NONE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 681,
+  "kind": "operator",
+  "old": "    if (token->obj_type < OS_OBJECT_TYPE_USER && token->lock_mode != OS_LOCK_MODE_NONE)",
+  "new": "    if (token->obj_type <= OS_OBJECT_TYPE_USER && token->lock_mode != OS_LOCK_MODE_NONE)",
+  "nasa": "survived"
+ },
+ {
+  "line": 681,
+  "kind": "operator",
+  "old": "    if (token->obj_type < OS_OBJECT_TYPE_USER && token->lock_mode != OS_LOCK_MODE_NONE)",
+  "new": "    if (token->obj_type < OS_OBJECT_TYPE_USER || token->lock_mode != OS_LOCK_MODE_NONE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 686,
+  "kind": "drop_call",
+  "old": "        OS_Lock_Global_Impl(token->obj_type);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 703,
+  "kind": "drop_assignment",
+  "old": "            self_task_id = OS_OBJECT_ID_RESERVED; /* nonzero, but also won't alias a known task */",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 715,
+  "kind": "operator",
+  "old": "        ++objtype->transaction_count;",
+  "new": "        --objtype->transaction_count;",
+  "nasa": "survived"
+ },
+ {
+  "line": 717,
+  "kind": "operator",
+  "old": "        if (objtype->owner_key.key_value != 0)",
+  "new": "        if (objtype->owner_key.key_value == 0)",
+  "nasa": "survived"
+ },
+ {
+  "line": 727,
+  "kind": "drop_assignment",
+  "old": "            objtype->owner_key = token->lock_key;",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 746,
+  "kind": "operator",
+  "old": "    if (token->obj_type < OS_OBJECT_TYPE_USER && token->lock_mode != OS_LOCK_MODE_NONE)",
+  "new": "    if (token->obj_type < OS_OBJECT_TYPE_USER && token->lock_mode == OS_LOCK_MODE_NONE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 746,
+  "kind": "operator",
+  "old": "    if (token->obj_type < OS_OBJECT_TYPE_USER && token->lock_mode != OS_LOCK_MODE_NONE)",
+  "new": "    if (token->obj_type <= OS_OBJECT_TYPE_USER && token->lock_mode != OS_LOCK_MODE_NONE)",
+  "nasa": "survived"
+ },
+ {
+  "line": 746,
+  "kind": "operator",
+  "old": "    if (token->obj_type < OS_OBJECT_TYPE_USER && token->lock_mode != OS_LOCK_MODE_NONE)",
+  "new": "    if (token->obj_type < OS_OBJECT_TYPE_USER || token->lock_mode != OS_LOCK_MODE_NONE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 758,
+  "kind": "operator",
+  "old": "        if ((objtype->owner_key.key_value & 0xFF000000) != OS_LOCK_KEY_FIXED_VALUE",
+  "new": "        if ((objtype->owner_key.key_value & 0xFF000000) == OS_LOCK_KEY_FIXED_VALUE",
+  "nasa": "survived"
+ },
+ {
+  "line": 759,
+  "kind": "operator",
+  "old": "            || objtype->owner_key.key_value != token->lock_key.key_value)",
+  "new": "            || objtype->owner_key.key_value == token->lock_key.key_value)",
+  "nasa": "survived"
+ },
+ {
+  "line": 759,
+  "kind": "operator",
+  "old": "            || objtype->owner_key.key_value != token->lock_key.key_value)",
+  "new": "            && objtype->owner_key.key_value != token->lock_key.key_value)",
+  "nasa": "survived"
+ },
+ {
+  "line": 768,
+  "kind": "drop_assignment",
+  "old": "        objtype->owner_key = OS_LOCK_KEY_INVALID;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 769,
+  "kind": "drop_assignment",
+  "old": "        token->lock_key    = OS_LOCK_KEY_INVALID;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 771,
+  "kind": "drop_call",
+  "old": "        OS_Unlock_Global_Impl(token->obj_type);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 806,
+  "kind": "drop_assignment",
+  "old": "    objtype->owner_key = OS_LOCK_KEY_INVALID;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 813,
+  "kind": "drop_call",
+  "old": "    OS_WaitForStateChange_Impl(token->obj_type, attempts);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 849,
+  "kind": "operator",
+  "old": "    if (operation_status == OS_SUCCESS)",
+  "new": "    if (operation_status != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 851,
+  "kind": "drop_assignment",
+  "old": "        final_id = token->obj_id;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 855,
+  "kind": "drop_assignment",
+  "old": "        final_id = OS_OBJECT_ID_UNDEFINED;",
+  "new": "        ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 859,
+  "kind": "drop_call",
+  "old": "    OS_ObjectIdTransactionFinish(token, &final_id);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 862,
+  "kind": "operator",
+  "old": "    if (operation_status == OS_SUCCESS)",
+  "new": "    if (operation_status != OS_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 864,
+  "kind": "drop_call",
+  "old": "        OS_NotifyEvent(OS_EVENT_RESOURCE_CREATED, token->obj_id, NULL);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 867,
+  "kind": "operator",
+  "old": "    if (outid != NULL)",
+  "new": "    if (outid == NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 886,
+  "kind": "operator",
+  "old": "    if (operation_status == OS_SUCCESS)",
+  "new": "    if (operation_status != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 888,
+  "kind": "drop_assignment",
+  "old": "        final_id = OS_OBJECT_ID_UNDEFINED;",
+  "new": "        ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 893,
+  "kind": "drop_assignment",
+  "old": "        final_id = token->obj_id;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 900,
+  "kind": "operator",
+  "old": "    if (operation_status == OS_SUCCESS)",
+  "new": "    if (operation_status != OS_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 902,
+  "kind": "drop_call",
+  "old": "        OS_NotifyEvent(OS_EVENT_RESOURCE_DELETED, token->obj_id, NULL);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 928,
+  "kind": "drop_call",
+  "old": "    OS_ObjectIdTransactionInit(lock_mode, idtype, token);",
+  "new": "    ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 932,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 939,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ObjectIdConvertToken(token);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 943,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdTransactionCancel(token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 985,
+  "kind": "drop_call",
+  "old": "    ARGCHECK(name, OS_ERR_NAME_NOT_FOUND);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 986,
+  "kind": "drop_call",
+  "old": "    LENGTHCHECK(name, OS_MAX_API_NAME, OS_ERR_NAME_TOO_LONG);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 989,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 993,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 1018,
+  "kind": "operator",
+  "old": "    if (return_code != OS_SUCCESS)",
+  "new": "    if (return_code == OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1023,
+  "kind": "drop_assignment",
+  "old": "    return_code = OS_ObjectIdToArrayIndex(idtype, id, &token->obj_idx);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1024,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1026,
+  "kind": "drop_assignment",
+  "old": "        token->obj_id = id;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1036,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ObjectIdConvertToken(token);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1039,
+  "kind": "operator",
+  "old": "    if (return_code != OS_SUCCESS)",
+  "new": "    if (return_code == OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1041,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdTransactionCancel(token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 1063,
+  "kind": "operator",
+  "old": "    if (token->lock_mode == OS_LOCK_MODE_NONE)",
+  "new": "    if (token->lock_mode != OS_LOCK_MODE_NONE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1072,
+  "kind": "operator",
+  "old": "    if (token->lock_mode == OS_LOCK_MODE_EXCLUSIVE || token->lock_mode == OS_LOCK_MODE_REFCOUNT)",
+  "new": "    if (token->lock_mode != OS_LOCK_MODE_EXCLUSIVE || token->lock_mode == OS_LOCK_MODE_REFCOUNT)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1072,
+  "kind": "operator",
+  "old": "    if (token->lock_mode == OS_LOCK_MODE_EXCLUSIVE || token->lock_mode == OS_LOCK_MODE_REFCOUNT)",
+  "new": "    if (token->lock_mode == OS_LOCK_MODE_EXCLUSIVE && token->lock_mode == OS_LOCK_MODE_REFCOUNT)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1074,
+  "kind": "drop_call",
+  "old": "        OS_Lock_Global(token);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1077,
+  "kind": "operator",
+  "old": "    if (record->refcount > 0)",
+  "new": "    if (record->refcount >= 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1090,
+  "kind": "operator",
+  "old": "    if (final_id != NULL)",
+  "new": "    if (final_id == NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1092,
+  "kind": "drop_assignment",
+  "old": "        record->active_id = *final_id;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1094,
+  "kind": "operator",
+  "old": "    else if (token->lock_mode == OS_LOCK_MODE_EXCLUSIVE)",
+  "new": "    else if (token->lock_mode != OS_LOCK_MODE_EXCLUSIVE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1101,
+  "kind": "drop_assignment",
+  "old": "        record->active_id = token->obj_id;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1105,
+  "kind": "drop_call",
+  "old": "    OS_Unlock_Global(token);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1111,
+  "kind": "drop_assignment",
+  "old": "    token->lock_mode = OS_LOCK_MODE_NONE;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1128,
+  "kind": "drop_call",
+  "old": "    OS_ObjectIdTransactionFinish(token, NULL);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1166,
+  "kind": "operator",
+  "old": "    if (OS_SharedGlobalVars.GlobalState == OS_SHUTDOWN_MAGIC_NUMBER)",
+  "new": "    if (OS_SharedGlobalVars.GlobalState != OS_SHUTDOWN_MAGIC_NUMBER)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1172,
+  "kind": "operator",
+  "old": "    if (return_code != OS_SUCCESS)",
+  "new": "    if (return_code == OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1181,
+  "kind": "operator",
+  "old": "    if (name != NULL)",
+  "new": "    if (name == NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1183,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ObjectIdFindNextMatch(OS_ObjectNameMatch, (void *)name, token);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1187,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ERR_NAME_NOT_FOUND;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1190,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1192,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ERR_NAME_TAKEN;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1196,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ObjectIdFindNextFree(token);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1202,
+  "kind": "operator",
+  "old": "    if (return_code != OS_SUCCESS)",
+  "new": "    if (return_code == OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1204,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdTransactionCancel(token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 1209,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_NotifyEvent(OS_EVENT_RESOURCE_ALLOCATED, token->obj_id, NULL);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1212,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1214,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ObjectIdConvertToken(token);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1217,
+  "kind": "operator",
+  "old": "    if (return_code != OS_SUCCESS)",
+  "new": "    if (return_code == OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1219,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ObjectIdFinalizeNew(return_code, token, NULL);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 1239,
+  "kind": "drop_assignment",
+  "old": "    token_from->lock_mode = OS_LOCK_MODE_NONE;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1251,
+  "kind": "drop_assignment",
+  "old": "    iter->match = matchfunc;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1252,
+  "kind": "drop_assignment",
+  "old": "    iter->arg   = matcharg;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1253,
+  "kind": "drop_assignment",
+  "old": "    iter->limit = OS_GetMaxForObjectType(objtype);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1254,
+  "kind": "drop_assignment",
+  "old": "    iter->base  = &OS_common_table[OS_GetBaseForObjectType(objtype)];",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1286,
+  "kind": "operator",
+  "old": "    got_next           = false;",
+  "new": "    got_next           = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1286,
+  "kind": "drop_assignment",
+  "old": "    got_next           = false;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1287,
+  "kind": "drop_assignment",
+  "old": "    iter->token.obj_id = OS_OBJECT_ID_UNDEFINED;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 1291,
+  "kind": "operator",
+  "old": "        ++iter->token.obj_idx;",
+  "new": "        --iter->token.obj_idx;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1292,
+  "kind": "operator",
+  "old": "        if (iter->token.obj_idx >= iter->limit)",
+  "new": "        if (iter->token.obj_idx > iter->limit)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1298,
+  "kind": "operator",
+  "old": "        if (iter->match == NULL || iter->match(iter->arg, &iter->token, record))",
+  "new": "        if (iter->match != NULL || iter->match(iter->arg, &iter->token, record))",
+  "nasa": "killed"
+ },
+ {
+  "line": 1298,
+  "kind": "operator",
+  "old": "        if (iter->match == NULL || iter->match(iter->arg, &iter->token, record))",
+  "new": "        if (iter->match == NULL && iter->match(iter->arg, &iter->token, record))",
+  "nasa": "killed"
+ },
+ {
+  "line": 1300,
+  "kind": "drop_assignment",
+  "old": "            iter->token.obj_id = record->active_id;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1301,
+  "kind": "operator",
+  "old": "            got_next           = true;",
+  "new": "            got_next           = false;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1301,
+  "kind": "drop_assignment",
+  "old": "            got_next           = true;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1314,
+  "kind": "drop_call",
+  "old": "    OS_ObjectIdTransactionCancel(&iter->token);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1329,
+  "kind": "drop_call",
+  "old": "    OS_Unlock_Global(&iter->token);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1331,
+  "kind": "drop_call",
+  "old": "    OS_Lock_Global(&iter->token);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1364,
+  "kind": "operator",
+  "old": "    for (idtype = 0; idtype < OS_OBJECT_TYPE_USER; ++idtype)",
+  "new": "    for (idtype = 0; idtype <= OS_OBJECT_TYPE_USER; ++idtype)",
+  "nasa": "survived"
+ },
+ {
+  "line": 1364,
+  "kind": "operator",
+  "old": "    for (idtype = 0; idtype < OS_OBJECT_TYPE_USER; ++idtype)",
+  "new": "    for (idtype = 0; idtype < OS_OBJECT_TYPE_USER; --idtype)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1366,
+  "kind": "drop_call",
+  "old": "        OS_ForEachObjectOfType(idtype, creator_id, callback_ptr, callback_arg);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1384,
+  "kind": "drop_assignment",
+  "old": "    filter.creator_id    = creator_id;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1385,
+  "kind": "drop_assignment",
+  "old": "    filter.user_callback = callback_ptr;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1386,
+  "kind": "drop_assignment",
+  "old": "    filter.user_arg      = callback_arg;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1388,
+  "kind": "operator",
+  "old": "    if (OS_ObjectIdIteratorInit(OS_ForEachFilterCreator, &filter, objtype, &iter) == OS_SUCCESS)",
+  "new": "    if (OS_ObjectIdIteratorInit(OS_ForEachFilterCreator, &filter, objtype, &iter) != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1392,
+  "kind": "drop_call",
+  "old": "            OS_ObjectIdIteratorProcessEntry(&iter, OS_ForEachDoCallback);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1395,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdIteratorDestroy(&iter);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 1424,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(buffer);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1425,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_SIZE(buffer_size);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1432,
+  "kind": "drop_assignment",
+  "old": "    buffer[0] = 0;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 1435,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1439,
+  "kind": "operator",
+  "old": "        if (record->name_entry != NULL)",
+  "new": "        if (record->name_entry == NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1442,
+  "kind": "operator",
+  "old": "            if (buffer_size <= name_len)",
+  "new": "            if (buffer_size < name_len)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1445,
+  "kind": "drop_assignment",
+  "old": "                return_code = OS_ERR_NAME_TOO_LONG;",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1446,
+  "kind": "operator",
+  "old": "                name_len    = buffer_size - 1;",
+  "new": "                name_len    = buffer_size + 1;",
+  "nasa": "survived"
+ },
+ {
+  "line": 1446,
+  "kind": "drop_assignment",
+  "old": "                name_len    = buffer_size - 1;",
+  "new": "                ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 1448,
+  "kind": "drop_call",
+  "old": "            memcpy(buffer, record->name_entry, name_len);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1449,
+  "kind": "drop_assignment",
+  "old": "            buffer[name_len] = 0;",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 1452,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 1472,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(ArrayIndex);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 1481,
+  "kind": "operator",
+  "old": "    if (idtype != OS_OBJECT_TYPE_UNDEFINED && actual_type != idtype)",
+  "new": "    if (idtype == OS_OBJECT_TYPE_UNDEFINED && actual_type != idtype)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1481,
+  "kind": "operator",
+  "old": "    if (idtype != OS_OBJECT_TYPE_UNDEFINED && actual_type != idtype)",
+  "new": "    if (idtype != OS_OBJECT_TYPE_UNDEFINED || actual_type != idtype)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1483,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ERR_INVALID_ID;",
+  "new": "        ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 1488,
+  "kind": "operator",
+  "old": "        if (max_id == 0)",
+  "new": "        if (max_id != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 1490,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INVALID_ID;",
+  "new": "            ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 1494,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_SUCCESS;",
+  "new": "            ;",
+  "nasa": "killed"
+ }
+]

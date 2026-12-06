@@ -1,0 +1,26 @@
+{
+ "app": "fm",
+ "unit": "fm_cmds",
+ "module": "apps/fm",
+ "source": "fsw/src/fm_cmds.c",
+ "test": "unit-test/fm_cmds_tests.c",
+ "nasa_tests": "nasa_tests_f9e744b1.c",
+ "versions": [
+  {
+   "id": "v00",
+   "sha": "f9e744b13780bb054d453a805100cd55afcd1fa9",
+   "date": "2026-08-25",
+   "subject": "Fix #152, remove table pointer global and simplify",
+   "test_changed": true,
+   "file": "f9e744b1.c"
+  },
+  {
+   "id": "v01",
+   "sha": "bae2d5bd0a444d61135410c658990a0fb7d45843",
+   "date": "2026-10-27",
+   "subject": "Fix nasa#158, removed assignments that are never used as detected by static code analysis",
+   "test_changed": false,
+   "file": "bae2d5bd.c"
+  }
+ ]
+}

@@ -1,0 +1,991 @@
+[
+ {
+  "line": 94,
+  "kind": "operator",
+  "old": "    if ((filesys->flags & OS_FILESYS_FLAG_IS_MOUNTED_VIRTUAL) == 0)",
+  "new": "    if ((filesys->flags & OS_FILESYS_FLAG_IS_MOUNTED_VIRTUAL) != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 96,
+  "kind": "operator",
+  "old": "        return false;",
+  "new": "        return true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 105,
+  "kind": "operator",
+  "old": "    if (mplen == 0 || mplen >= sizeof(filesys->virtual_mountpt)",
+  "new": "    if (mplen != 0 || mplen >= sizeof(filesys->virtual_mountpt)",
+  "nasa": "killed"
+ },
+ {
+  "line": 105,
+  "kind": "operator",
+  "old": "    if (mplen == 0 || mplen >= sizeof(filesys->virtual_mountpt)",
+  "new": "    if (mplen == 0 || mplen > sizeof(filesys->virtual_mountpt)",
+  "nasa": "survived"
+ },
+ {
+  "line": 106,
+  "kind": "operator",
+  "old": "        || strncmp(target, filesys->virtual_mountpt, mplen) != 0)",
+  "new": "        || strncmp(target, filesys->virtual_mountpt, mplen) == 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 109,
+  "kind": "operator",
+  "old": "        return false;",
+  "new": "        return true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 119,
+  "kind": "operator",
+  "old": "    return (target[mplen] == '/' || target[mplen] == 0);",
+  "new": "    return (target[mplen] != '/' || target[mplen] == 0);",
+  "nasa": "killed"
+ },
+ {
+  "line": 119,
+  "kind": "operator",
+  "old": "    return (target[mplen] == '/' || target[mplen] == 0);",
+  "new": "    return (target[mplen] == '/' && target[mplen] == 0);",
+  "nasa": "killed"
+ },
+ {
+  "line": 147,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_STRING(fsdevname, sizeof(filesys->device_name), OS_FS_ERR_PATH_TOO_LONG);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 148,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_STRING(fsvolname, sizeof(filesys->volume_name), OS_FS_ERR_PATH_TOO_LONG);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 151,
+  "kind": "operator",
+  "old": "    if (fsdevname[0] == 0 || fsvolname[0] == 0)",
+  "new": "    if (fsdevname[0] != 0 || fsvolname[0] == 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 151,
+  "kind": "operator",
+  "old": "    if (fsdevname[0] == 0 || fsvolname[0] == 0)",
+  "new": "    if (fsdevname[0] == 0 && fsvolname[0] == 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 157,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 162,
+  "kind": "drop_call",
+  "old": "        OS_OBJECT_INIT(token, filesys, device_name, fsdevname);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 166,
+  "kind": "drop_assignment",
+  "old": "        filesys->blocksize = blocksize;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 167,
+  "kind": "drop_assignment",
+  "old": "        filesys->numblocks = numblocks;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 168,
+  "kind": "drop_assignment",
+  "old": "        filesys->address   = address;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 169,
+  "kind": "operator",
+  "old": "        strncpy(filesys->volume_name, fsvolname, sizeof(filesys->volume_name) - 1);",
+  "new": "        strncpy(filesys->volume_name, fsvolname, sizeof(filesys->volume_name) + 1);",
+  "nasa": "survived"
+ },
+ {
+  "line": 169,
+  "kind": "drop_call",
+  "old": "        strncpy(filesys->volume_name, fsvolname, sizeof(filesys->volume_name) - 1);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 178,
+  "kind": "operator",
+  "old": "        if (filesys->address != NULL",
+  "new": "        if (filesys->address == NULL",
+  "nasa": "survived"
+ },
+ {
+  "line": 179,
+  "kind": "operator",
+  "old": "            || strncmp(filesys->volume_name,",
+  "new": "            && strncmp(filesys->volume_name,",
+  "nasa": "survived"
+ },
+ {
+  "line": 181,
+  "kind": "operator",
+  "old": "                       sizeof(OS_FILESYS_RAMDISK_VOLNAME_PREFIX) - 1)",
+  "new": "                       sizeof(OS_FILESYS_RAMDISK_VOLNAME_PREFIX) + 1)",
+  "nasa": "survived"
+ },
+ {
+  "line": 182,
+  "kind": "operator",
+  "old": "                   == 0)",
+  "new": "                   != 0)",
+  "nasa": "survived"
+ },
+ {
+  "line": 184,
+  "kind": "drop_assignment",
+  "old": "            filesys->fstype = OS_FILESYS_TYPE_VOLATILE_DISK;",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 187,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_FileSysStartVolume_Impl(&token);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 189,
+  "kind": "operator",
+  "old": "        if (return_code == OS_SUCCESS)",
+  "new": "        if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 197,
+  "kind": "drop_assignment",
+  "old": "                return_code = OS_FileSysFormatVolume_Impl(&token);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 200,
+  "kind": "operator",
+  "old": "            if (return_code == OS_SUCCESS)",
+  "new": "            if (return_code != OS_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 217,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ObjectIdFinalizeNew(return_code, &token, NULL);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 236,
+  "kind": "drop_call",
+  "old": "    memset(OS_filesys_table, 0, sizeof(OS_filesys_table));",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 256,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(filesys_id);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 257,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_STRING(phys_path, sizeof(filesys->system_mountpt), OS_FS_ERR_PATH_TOO_LONG);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 258,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_PATHNAME(virt_path);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 261,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 266,
+  "kind": "drop_call",
+  "old": "        OS_OBJECT_INIT(token, filesys, virtual_mountpt, virt_path);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 268,
+  "kind": "operator",
+  "old": "        strncpy(filesys->system_mountpt, phys_path, sizeof(filesys->system_mountpt) - 1);",
+  "new": "        strncpy(filesys->system_mountpt, phys_path, sizeof(filesys->system_mountpt) + 1);",
+  "nasa": "survived"
+ },
+ {
+  "line": 268,
+  "kind": "drop_call",
+  "old": "        strncpy(filesys->system_mountpt, phys_path, sizeof(filesys->system_mountpt) - 1);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 269,
+  "kind": "operator",
+  "old": "        strncpy(filesys->virtual_mountpt, virt_path, sizeof(filesys->virtual_mountpt) - 1);",
+  "new": "        strncpy(filesys->virtual_mountpt, virt_path, sizeof(filesys->virtual_mountpt) + 1);",
+  "nasa": "survived"
+ },
+ {
+  "line": 269,
+  "kind": "drop_call",
+  "old": "        strncpy(filesys->virtual_mountpt, virt_path, sizeof(filesys->virtual_mountpt) - 1);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 274,
+  "kind": "drop_assignment",
+  "old": "        filesys->fstype = OS_FILESYS_TYPE_FS_BASED;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 275,
+  "kind": "drop_assignment",
+  "old": "        filesys->flags  = OS_FILESYS_FLAG_IS_FIXED;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 281,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_FileSysStartVolume_Impl(&token);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 283,
+  "kind": "operator",
+  "old": "        if (return_code == OS_SUCCESS)",
+  "new": "        if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 286,
+  "kind": "drop_assignment",
+  "old": "            return_code     = OS_FileSysMountVolume_Impl(&token);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 289,
+  "kind": "operator",
+  "old": "        if (return_code == OS_SUCCESS)",
+  "new": "        if (return_code != OS_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 298,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ObjectIdFinalizeNew(return_code, &token, filesys_id);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 314,
+  "kind": "operator",
+  "old": "    return_code = OS_FileSys_Initialize(address, devname, volname, blocksize, numblocks, true);",
+  "new": "    return_code = OS_FileSys_Initialize(address, devname, volname, blocksize, numblocks, false);",
+  "nasa": "killed"
+ },
+ {
+  "line": 316,
+  "kind": "operator",
+  "old": "    if (return_code == OS_ERR_INCORRECT_OBJ_STATE || return_code == OS_ERR_NO_FREE_IDS)",
+  "new": "    if (return_code != OS_ERR_INCORRECT_OBJ_STATE || return_code == OS_ERR_NO_FREE_IDS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 316,
+  "kind": "operator",
+  "old": "    if (return_code == OS_ERR_INCORRECT_OBJ_STATE || return_code == OS_ERR_NO_FREE_IDS)",
+  "new": "    if (return_code == OS_ERR_INCORRECT_OBJ_STATE && return_code == OS_ERR_NO_FREE_IDS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 325,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_FS_ERR_DEVICE_NOT_FREE;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 343,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_PATHNAME(devname);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 346,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 356,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_FileSysStopVolume_Impl(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 359,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ObjectIdFinalizeDelete(return_code, &token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 363,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ERR_NAME_NOT_FOUND;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 379,
+  "kind": "operator",
+  "old": "    return_code = OS_FileSys_Initialize(address, devname, volname, blocksize, numblocks, false);",
+  "new": "    return_code = OS_FileSys_Initialize(address, devname, volname, blocksize, numblocks, true);",
+  "nasa": "survived"
+ },
+ {
+  "line": 381,
+  "kind": "operator",
+  "old": "    if (return_code == OS_ERR_INCORRECT_OBJ_STATE || return_code == OS_ERR_NO_FREE_IDS)",
+  "new": "    if (return_code != OS_ERR_INCORRECT_OBJ_STATE || return_code == OS_ERR_NO_FREE_IDS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 381,
+  "kind": "operator",
+  "old": "    if (return_code == OS_ERR_INCORRECT_OBJ_STATE || return_code == OS_ERR_NO_FREE_IDS)",
+  "new": "    if (return_code == OS_ERR_INCORRECT_OBJ_STATE && return_code == OS_ERR_NO_FREE_IDS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 390,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_FS_ERR_DEVICE_NOT_FREE;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 409,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_STRING(devname, sizeof(filesys->device_name), OS_FS_ERR_PATH_TOO_LONG);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 410,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_STRING(mountpoint, sizeof(filesys->virtual_mountpt), OS_FS_ERR_PATH_TOO_LONG);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 413,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 424,
+  "kind": "operator",
+  "old": "        if ((filesys->flags & ~OS_FILESYS_FLAG_IS_FIXED) != OS_FILESYS_FLAG_IS_READY)",
+  "new": "        if ((filesys->flags & ~OS_FILESYS_FLAG_IS_FIXED) == OS_FILESYS_FLAG_IS_READY)",
+  "nasa": "killed"
+ },
+ {
+  "line": 427,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_STATE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 429,
+  "kind": "operator",
+  "old": "        else if (filesys->system_mountpt[0] == 0)",
+  "new": "        else if (filesys->system_mountpt[0] != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 434,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_FS_ERR_PATH_INVALID;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 438,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_FileSysMountVolume_Impl(&token);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 441,
+  "kind": "operator",
+  "old": "        if (return_code == OS_SUCCESS)",
+  "new": "        if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 446,
+  "kind": "operator",
+  "old": "            strncpy(filesys->virtual_mountpt, mountpoint, sizeof(filesys->virtual_mountpt) - 1);",
+  "new": "            strncpy(filesys->virtual_mountpt, mountpoint, sizeof(filesys->virtual_mountpt) + 1);",
+  "nasa": "survived"
+ },
+ {
+  "line": 446,
+  "kind": "drop_call",
+  "old": "            strncpy(filesys->virtual_mountpt, mountpoint, sizeof(filesys->virtual_mountpt) - 1);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 447,
+  "kind": "operator",
+  "old": "            filesys->virtual_mountpt[sizeof(filesys->virtual_mountpt) - 1] = 0;",
+  "new": "            filesys->virtual_mountpt[sizeof(filesys->virtual_mountpt) + 1] = 0;",
+  "nasa": "survived"
+ },
+ {
+  "line": 450,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 453,
+  "kind": "operator",
+  "old": "    if (return_code != OS_SUCCESS)",
+  "new": "    if (return_code == OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 455,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ERR_NAME_NOT_FOUND;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 474,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_STRING(mountpoint, sizeof(filesys->virtual_mountpt), OS_FS_ERR_PATH_TOO_LONG);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 482,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 494,
+  "kind": "operator",
+  "old": "            != (OS_FILESYS_FLAG_IS_READY | OS_FILESYS_FLAG_IS_MOUNTED_SYSTEM | OS_FILESYS_FLAG_IS_MOUNTED_VIRTUAL))",
+  "new": "            == (OS_FILESYS_FLAG_IS_READY | OS_FILESYS_FLAG_IS_MOUNTED_SYSTEM | OS_FILESYS_FLAG_IS_MOUNTED_VIRTUAL))",
+  "nasa": "killed"
+ },
+ {
+  "line": 497,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_STATE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 501,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_FileSysUnmountVolume_Impl(&token);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 504,
+  "kind": "operator",
+  "old": "        if (return_code == OS_SUCCESS)",
+  "new": "        if (return_code != OS_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 511,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 514,
+  "kind": "operator",
+  "old": "    if (return_code != OS_SUCCESS)",
+  "new": "    if (return_code == OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 516,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ERR_NAME_NOT_FOUND;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 534,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_PATHNAME(name);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 535,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(statbuf);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 543,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 545,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_FileSysStatVolume_Impl(&token, statbuf);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 547,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 565,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_PATHNAME(name);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 574,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 576,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_FileSysCheckVolume_Impl(&token, repair);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 578,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 597,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_PATHNAME(MountPoint);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 598,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(PhysDriveName);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 607,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 611,
+  "kind": "operator",
+  "old": "        if ((filesys->flags & OS_FILESYS_FLAG_IS_MOUNTED_SYSTEM) != 0)",
+  "new": "        if ((filesys->flags & OS_FILESYS_FLAG_IS_MOUNTED_SYSTEM) == 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 613,
+  "kind": "operator",
+  "old": "            strncpy(PhysDriveName, filesys->system_mountpt, OS_FS_PHYS_NAME_LEN - 1);",
+  "new": "            strncpy(PhysDriveName, filesys->system_mountpt, OS_FS_PHYS_NAME_LEN + 1);",
+  "nasa": "survived"
+ },
+ {
+  "line": 613,
+  "kind": "drop_call",
+  "old": "            strncpy(PhysDriveName, filesys->system_mountpt, OS_FS_PHYS_NAME_LEN - 1);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 614,
+  "kind": "operator",
+  "old": "            PhysDriveName[OS_FS_PHYS_NAME_LEN - 1] = 0;",
+  "new": "            PhysDriveName[OS_FS_PHYS_NAME_LEN + 1] = 0;",
+  "nasa": "killed"
+ },
+ {
+  "line": 614,
+  "kind": "drop_assignment",
+  "old": "            PhysDriveName[OS_FS_PHYS_NAME_LEN - 1] = 0;",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 618,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_STATE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 621,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 625,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ERR_NAME_NOT_FOUND;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 642,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(filesys_info);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 644,
+  "kind": "drop_call",
+  "old": "    memset(filesys_info, 0, sizeof(*filesys_info));",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 646,
+  "kind": "drop_assignment",
+  "old": "    filesys_info->MaxFds     = OS_MAX_NUM_OPEN_FILES;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 647,
+  "kind": "drop_assignment",
+  "old": "    filesys_info->MaxVolumes = OS_MAX_FILE_SYSTEMS;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 649,
+  "kind": "drop_call",
+  "old": "    OS_ObjectIdIteratorInit(OS_FileSysFilterFree, NULL, OS_OBJECT_TYPE_OS_STREAM, &iter);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 652,
+  "kind": "operator",
+  "old": "        ++filesys_info->FreeFds;",
+  "new": "        --filesys_info->FreeFds;",
+  "nasa": "killed"
+ },
+ {
+  "line": 654,
+  "kind": "drop_call",
+  "old": "    OS_ObjectIdIteratorDestroy(&iter);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 656,
+  "kind": "drop_call",
+  "old": "    OS_ObjectIdIteratorInit(OS_FileSysFilterFree, NULL, OS_OBJECT_TYPE_OS_FILESYS, &iter);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 659,
+  "kind": "operator",
+  "old": "        ++filesys_info->FreeVolumes;",
+  "new": "        --filesys_info->FreeVolumes;",
+  "nasa": "killed"
+ },
+ {
+  "line": 661,
+  "kind": "drop_call",
+  "old": "    OS_ObjectIdIteratorDestroy(&iter);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 700,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(VirtualPath);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 701,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(LocalPath);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 707,
+  "kind": "operator",
+  "old": "    if (VirtPathLen >= OS_MAX_PATH_LEN)",
+  "new": "    if (VirtPathLen > OS_MAX_PATH_LEN)",
+  "nasa": "survived"
+ },
+ {
+  "line": 714,
+  "kind": "operator",
+  "old": "    if (name_ptr == NULL)",
+  "new": "    if (name_ptr != NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 720,
+  "kind": "operator",
+  "old": "    name_ptr = name_ptr + 1;",
+  "new": "    name_ptr = name_ptr - 1;",
+  "nasa": "survived"
+ },
+ {
+  "line": 720,
+  "kind": "drop_assignment",
+  "old": "    name_ptr = name_ptr + 1;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 721,
+  "kind": "operator",
+  "old": "    if (memchr(name_ptr, 0, OS_MAX_FILE_NAME) == NULL)",
+  "new": "    if (memchr(name_ptr, 0, OS_MAX_FILE_NAME) != NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 726,
+  "kind": "drop_assignment",
+  "old": "    SysMountPointLen = 0;",
+  "new": "    ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 727,
+  "kind": "drop_assignment",
+  "old": "    VirtPathBegin    = VirtPathLen;",
+  "new": "    ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 732,
+  "kind": "operator",
+  "old": "    if (VirtualPath[0] != '/')",
+  "new": "    if (VirtualPath[0] == '/')",
+  "nasa": "killed"
+ },
+ {
+  "line": 753,
+  "kind": "operator",
+  "old": "    if (return_code != OS_SUCCESS)",
+  "new": "    if (return_code == OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 755,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_FS_ERR_PATH_INVALID;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 761,
+  "kind": "operator",
+  "old": "        if ((filesys->flags & OS_FILESYS_FLAG_IS_MOUNTED_SYSTEM) != 0)",
+  "new": "        if ((filesys->flags & OS_FILESYS_FLAG_IS_MOUNTED_SYSTEM) == 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 763,
+  "kind": "drop_assignment",
+  "old": "            SysMountPointLen = OS_strnlen(filesys->system_mountpt, sizeof(filesys->system_mountpt));",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 764,
+  "kind": "drop_assignment",
+  "old": "            VirtPathBegin    = OS_strnlen(filesys->virtual_mountpt, sizeof(filesys->virtual_mountpt));",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 765,
+  "kind": "operator",
+  "old": "            if (SysMountPointLen < LocalPathSize)",
+  "new": "            if (SysMountPointLen <= LocalPathSize)",
+  "nasa": "survived"
+ },
+ {
+  "line": 767,
+  "kind": "drop_call",
+  "old": "                memcpy(LocalPath, filesys->system_mountpt, SysMountPointLen);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 772,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ERR_INCORRECT_OBJ_STATE;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 775,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 778,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 780,
+  "kind": "operator",
+  "old": "        if (VirtPathLen < VirtPathBegin)",
+  "new": "        if (VirtPathLen <= VirtPathBegin)",
+  "nasa": "survived"
+ },
+ {
+  "line": 782,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_FS_ERR_PATH_INVALID;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 786,
+  "kind": "drop_assignment",
+  "old": "            VirtPathLen -= VirtPathBegin;",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 787,
+  "kind": "operator",
+  "old": "            if ((SysMountPointLen + VirtPathLen) < LocalPathSize)",
+  "new": "            if ((SysMountPointLen + VirtPathLen) <= LocalPathSize)",
+  "nasa": "survived"
+ },
+ {
+  "line": 787,
+  "kind": "operator",
+  "old": "            if ((SysMountPointLen + VirtPathLen) < LocalPathSize)",
+  "new": "            if ((SysMountPointLen - VirtPathLen) < LocalPathSize)",
+  "nasa": "survived"
+ },
+ {
+  "line": 789,
+  "kind": "drop_call",
+  "old": "                memcpy(&LocalPath[SysMountPointLen], &VirtualPath[VirtPathBegin], VirtPathLen);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 790,
+  "kind": "operator",
+  "old": "                LocalPath[SysMountPointLen + VirtPathLen] = 0;",
+  "new": "                LocalPath[SysMountPointLen - VirtPathLen] = 0;",
+  "nasa": "killed"
+ },
+ {
+  "line": 794,
+  "kind": "drop_assignment",
+  "old": "                return_code = OS_FS_ERR_PATH_TOO_LONG;",
+  "new": "                ;",
+  "nasa": "killed"
+ }
+]

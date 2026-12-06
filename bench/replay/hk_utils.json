@@ -1,0 +1,34 @@
+{
+ "app": "hk",
+ "unit": "hk_utils",
+ "module": "apps/hk",
+ "source": "fsw/src/hk_utils.c",
+ "test": "unit-test/hk_utils_tests.c",
+ "nasa_tests": "nasa_tests_6c7b88be.c",
+ "versions": [
+  {
+   "id": "v00",
+   "sha": "6c7b88be06a2915af9518a36e9d731e04640d9cc",
+   "date": "2026-01-22",
+   "subject": "NASA Docket No. GSC-19,200-1, and identified as \"cFS Draco\"",
+   "test_changed": true,
+   "file": "6c7b88be.c"
+  },
+  {
+   "id": "v01",
+   "sha": "c10ac2671abab6343879a7cf526db26029fa3cce",
+   "date": "2026-04-07",
+   "subject": "Whitespace and formatting changes (applied via clang-format)",
+   "test_changed": true,
+   "file": "c10ac267.c"
+  },
+  {
+   "id": "v02",
+   "sha": "b5b6db1d4274a646e981373b0d6907b95119f12e",
+   "date": "2026-10-27",
+   "subject": "Fix nasa#96, removed assignments that are never used as detected by static code analysis",
+   "test_changed": false,
+   "file": "b5b6db1d.c"
+  }
+ ]
+}

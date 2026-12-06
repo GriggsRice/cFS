@@ -2,7 +2,7 @@
  "app": "fm",
  "unit": "fm_cmds",
  "candidate": "nasa",
- "started": "2026-12-05 13:39:57",
+ "started": "2026-12-06 03:01:23",
  "built": true,
  "build_errors": "",
  "run": {
@@ -12,8 +12,11 @@
   "passed": 234,
   "failed": 0,
   "summary": true,
-  "fail_lines": ""
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
  },
+ "flaky": false,
  "passes": true,
  "coverage": {
   "lines": 100.0,
@@ -41,13 +44,39 @@
   "survived",
   "killed",
   "survived",
-  "killed",
+  "unstable",
   "survived",
   "killed",
   "survived"
  ],
+ "mutant_reasons": [
+  "check",
+  "check",
+  "check",
+  null,
+  "check",
+  null,
+  "check",
+  null,
+  "check",
+  null,
+  null,
+  "check",
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  "check",
+  null,
+  null,
+  null,
+  "check",
+  null
+ ],
  "real_bugs": {
   "fm-c60c73f": "missed"
  },
- "seconds": 6.6
+ "seconds": 4.6
 }

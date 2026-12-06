@@ -1,0 +1,160 @@
+{
+ "app": "osal",
+ "unit": "vxworks-timebase",
+ "candidate": "/bench/replay/vxworks-timebase/nasa_tests_ff4f5231.c",
+ "started": "2026-12-06 02:58:16",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 22,
+  "passed": 22,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
+ },
+ "flaky": false,
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 90.32,
+  "branches_executed": 100.0
+ },
+ "versions": [
+  {
+   "id": "v01",
+   "built": true,
+   "status": "ok",
+   "total": 22,
+   "failed": 0,
+   "fail_ids": [],
+   "evidence": ""
+  },
+  {
+   "id": "v02",
+   "built": true,
+   "status": "ok",
+   "total": 22,
+   "failed": 0,
+   "fail_ids": [],
+   "evidence": ""
+  },
+  {
+   "id": "v03",
+   "built": true,
+   "status": "ok",
+   "total": 22,
+   "failed": 0,
+   "fail_ids": [],
+   "evidence": ""
+  },
+  {
+   "id": "v04",
+   "built": true,
+   "status": "check",
+   "total": 22,
+   "failed": 3,
+   "fail_ids": [
+    "coveragetest-timebase.c:166",
+    "coveragetest-timebase.c:171",
+    "coveragetest-timebase.c:215"
+   ],
+   "evidence": "[ FAIL] 02.007 coveragetest-timebase.c:166 - timer registration failure state\n[ FAIL] 02.008 coveragetest-timebase.c:171 - timer registration bad ID\n[ FAIL] 04.001 coveragetest-timebase.c:215 - OS_TimeBaseSet_Impl(&token, 1, 1) (0) == OS_ERR_NOT_IMPLEMENTED (-28)"
+  },
+  {
+   "id": "v05",
+   "built": true,
+   "status": "check",
+   "total": 22,
+   "failed": 3,
+   "fail_ids": [
+    "coveragetest-timebase.c:166",
+    "coveragetest-timebase.c:171",
+    "coveragetest-timebase.c:215"
+   ],
+   "evidence": "[ FAIL] 02.007 coveragetest-timebase.c:166 - timer registration failure state\n[ FAIL] 02.008 coveragetest-timebase.c:171 - timer registration bad ID\n[ FAIL] 04.001 coveragetest-timebase.c:215 - OS_TimeBaseSet_Impl(&token, 1, 1) (0) == OS_ERR_NOT_IMPLEMENTED (-28)"
+  },
+  {
+   "id": "v06",
+   "built": true,
+   "status": "check",
+   "total": 22,
+   "failed": 3,
+   "fail_ids": [
+    "coveragetest-timebase.c:166",
+    "coveragetest-timebase.c:171",
+    "coveragetest-timebase.c:215"
+   ],
+   "evidence": "[ FAIL] 02.007 coveragetest-timebase.c:166 - timer registration failure state\n[ FAIL] 02.008 coveragetest-timebase.c:171 - timer registration bad ID\n[ FAIL] 04.001 coveragetest-timebase.c:215 - OS_TimeBaseSet_Impl(&token, 1, 1) (0) == OS_ERR_NOT_IMPLEMENTED (-28)"
+  },
+  {
+   "id": "v07",
+   "built": true,
+   "status": "check",
+   "total": 22,
+   "failed": 3,
+   "fail_ids": [
+    "coveragetest-timebase.c:166",
+    "coveragetest-timebase.c:171",
+    "coveragetest-timebase.c:215"
+   ],
+   "evidence": "[ FAIL] 02.007 coveragetest-timebase.c:166 - timer registration failure state\n[ FAIL] 02.008 coveragetest-timebase.c:171 - timer registration bad ID\n[ FAIL] 04.001 coveragetest-timebase.c:215 - OS_TimeBaseSet_Impl(&token, 1, 1) (0) == OS_ERR_NOT_IMPLEMENTED (-28)"
+  },
+  {
+   "id": "v08",
+   "built": true,
+   "status": "check",
+   "total": 22,
+   "failed": 3,
+   "fail_ids": [
+    "coveragetest-timebase.c:166",
+    "coveragetest-timebase.c:171",
+    "coveragetest-timebase.c:215"
+   ],
+   "evidence": "[ FAIL] 02.007 coveragetest-timebase.c:166 - timer registration failure state\n[ FAIL] 02.008 coveragetest-timebase.c:171 - timer registration bad ID\n[ FAIL] 04.001 coveragetest-timebase.c:215 - OS_TimeBaseSet_Impl(&token, 1, 1) (0) == OS_ERR_NOT_IMPLEMENTED (-28)"
+  },
+  {
+   "id": "v09",
+   "built": true,
+   "status": "check",
+   "total": 22,
+   "failed": 3,
+   "fail_ids": [
+    "coveragetest-timebase.c:166",
+    "coveragetest-timebase.c:171",
+    "coveragetest-timebase.c:215"
+   ],
+   "evidence": "[ FAIL] 02.007 coveragetest-timebase.c:166 - timer registration failure state\n[ FAIL] 02.008 coveragetest-timebase.c:171 - timer registration bad ID\n[ FAIL] 04.001 coveragetest-timebase.c:215 - OS_TimeBaseSet_Impl(&token, 1, 1) (0) == OS_ERR_NOT_IMPLEMENTED (-28)"
+  },
+  {
+   "id": "v10",
+   "built": true,
+   "status": "check",
+   "total": 22,
+   "failed": 3,
+   "fail_ids": [
+    "coveragetest-timebase.c:166",
+    "coveragetest-timebase.c:171",
+    "coveragetest-timebase.c:215"
+   ],
+   "evidence": "[ FAIL] 02.007 coveragetest-timebase.c:166 - timer registration failure state\n[ FAIL] 02.008 coveragetest-timebase.c:171 - timer registration bad ID\n[ FAIL] 04.001 coveragetest-timebase.c:215 - OS_TimeBaseSet_Impl(&token, 1, 1) (0) == OS_ERR_NOT_IMPLEMENTED (-28)"
+  },
+  {
+   "id": "v11",
+   "built": true,
+   "status": "check",
+   "total": 22,
+   "failed": 3,
+   "fail_ids": [
+    "coveragetest-timebase.c:166",
+    "coveragetest-timebase.c:171",
+    "coveragetest-timebase.c:215"
+   ],
+   "evidence": "[ FAIL] 02.007 coveragetest-timebase.c:166 - timer registration failure state\n[ FAIL] 02.008 coveragetest-timebase.c:171 - timer registration bad ID\n[ FAIL] 04.001 coveragetest-timebase.c:215 - OS_TimeBaseSet_Impl(&token, 1, 1) (0) == OS_ERR_NOT_IMPLEMENTED (-28)"
+  }
+ ],
+ "seconds": 2.6
+}

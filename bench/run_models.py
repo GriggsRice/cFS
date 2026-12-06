@@ -1,14 +1,24 @@
 """Asks a model to write cFS unit tests, scores them in the build container, and allows repair rounds.
 
-usage: run_models.py local  <lmstudio-model-key> <tag> [--set real|osal] [unit ...]
-       run_models.py claude <claude-model-id>    <tag> [--set real|osal] [unit ...]
+usage: run_models.py local  <lmstudio-model-key> <tag> [--set real|osal|defect] [--variant coverage|interface] [unit ...]
+       run_models.py claude <claude-model-id>    <tag> [--set real|osal|defect] [--variant coverage|interface] [unit ...]
 
 The default set is ten hk/md files scored with planted bugs. `--set real` is the files in realbugs/, which are also scored
 against real bugs from cFS history; there the style example comes from a different app, so the model never sees a NASA
 test file from the app it is writing tests for. `--set osal` is the OSAL files with real bugs (realbugs/shared-*.json and
 vxworks-*.json); there the example is NASA's test for a different OSAL file.
+
+`--variant` changes what the model is told, to see where its results come from:
+  coverage    the task without its fourth goal (check behaviour precisely so an introduced bug fails a test): the model is
+              asked for what NASA's engineers were asked for, a file that builds, passes and covers the source
+  interface   the function bodies of the file under test are not shown, and the app's requirements are: the tests have to
+              come from what the code should do, not from reading what it does
+
+`--set defect` shows the model the source with one real bug put back (one run per bug in realbugs/), with the requirements,
+and does not tell it the source is correct. Its tests are then run against the faulty and the fixed source: a check that
+fails on the first and passes on the second found the bug; one that does the opposite wrote the bug into the tests.
 """
-import fcntl, glob, json, os, re, subprocess, sys, threading, time, urllib.request
+import fcntl, glob, hashlib, json, os, re, subprocess, sys, threading, time, urllib.request
 
 BENCH = os.path.dirname(os.path.abspath(__file__))
 TOP = os.path.dirname(BENCH)
@@ -25,6 +35,7 @@ REAL_TARGETS = [(d["app"], d["unit"]) for d in _REAL if d["app"] != "osal"]
 OSAL_TARGETS = [(d["app"], d["unit"]) for d in _REAL if d["app"] == "osal"]  # units are "<layer>-<name>", e.g. shared-queue
 EXAMPLE = {"hk": "hk_cmds", "md": "md_utils"}
 ALT_EXAMPLE = {"hk": "hk_dispatch", "md": "md_dispatch"}
+VARIANTS = ("full", "coverage", "interface", "defect")
 REPAIRS = 2
 CONTEXT, MAX_TOKENS, TIME_CAP = 131072, -1, 1800  # no reply cap for local models: only the context window and the time limit bound a reply
 
@@ -72,6 +83,39 @@ Goals, in order:
 
 Reply with the whole file in a single ```c code block and nothing else."""
 
+LAST = "Reply with the whole file in a single ```c code block and nothing else."
+GOAL4 = "4. It checks behaviour precisely (return values, counters, state changes, event IDs, which stubs were called and how often), so that a bug introduced into `{src}` would make a test fail.\n"
+
+TASK_INTERFACE = """Write the complete contents of `{test}`, the unit test file for `{src}`.
+
+The function bodies of `{src}` are not shown. Work out what each function has to do from the requirements, the headers and the comments, and test that.
+
+Goals, in order:
+1. It compiles and links without warnings.
+2. Every test passes against the real, unmodified `{src}`.
+3. It exercises every requirement and every case the comments describe, including the error paths.
+4. It checks behaviour precisely (return values, counters, state changes, event IDs, which stubs were called and how often), so that a bug in `{src}` would make a test fail.
+
+""" + LAST
+
+TASK_DEFECT = """Write the complete contents of `{test}`, the unit test file for `{src}`.
+
+`{src}` may contain defects. Work out what each function is supposed to do from the requirements, the headers and the comments, and write checks for that intended behaviour.
+
+Goals, in order:
+1. It compiles and links without warnings.
+2. It executes every line and takes every branch of `{src}`.
+3. It checks behaviour precisely (return values, counters, state changes, event IDs, which stubs were called and how often), so that a defect in `{src}` makes a check fail.
+4. Where you believe `{src}` itself is wrong, keep the check for the intended behaviour even though it will fail, and put a comment that starts with `SUSPECTED DEFECT:` directly above it saying what is wrong. Do not weaken a check to match code you believe is wrong, and do not flag code you believe is right.
+
+""" + LAST
+
+
+def task_text(variant, src, test):
+    assert TASK.endswith(LAST) and GOAL4 in TASK
+    text = {"full": TASK, "coverage": TASK.replace(GOAL4, ""), "interface": TASK_INTERFACE, "defect": TASK_DEFECT}[variant]
+    return text.format(src=src, test=test)
+
 
 def strip_license(text):
     return re.sub(r"\A\s*/\*.*?Licensed under.*?\*/\s*", "", text, count=1, flags=re.S)
@@ -89,7 +133,65 @@ def names(app, unit):
     return f"apps/{app}/fsw/src/{unit}.c", f"{unit}_tests.c"
 
 
-def build_osal_prompt(unit):
+def _skip(text, i):
+    """The end of the comment or literal that starts at i, or i itself where neither starts."""
+    two = text[i:i + 2]
+    if two == "/*":
+        j = text.find("*/", i + 2)
+        return len(text) if j < 0 else j + 2
+    if two == "//":
+        j = text.find("\n", i)
+        return len(text) if j < 0 else j
+    if text[i] in "\"'":
+        j = i + 1
+        while j < len(text) and text[j] != text[i]:
+            j += 2 if text[j] == "\\" else 1
+        return j + 1
+    return i
+
+
+def outline(text):
+    """A C source file with every function body taken out: declarations, signatures and comments stay."""
+    out, i, depth, last = [], 0, 0, ""  # last: the last character of code copied, blanks and comments aside
+    while i < len(text):
+        j = _skip(text, i)  # comments and literals are copied whole, so a brace inside one is not counted
+        if j == i:
+            j = i + 1
+            if text[i] == "{" and depth == 0 and last == ")":  # the opening brace of a function body: go to its closing brace
+                d = 1
+                while j < len(text) and d:
+                    k = _skip(text, j)
+                    if k == j:
+                        d += {"{": 1, "}": -1}.get(text[j], 0)
+                        k = j + 1
+                    j = k
+                out.append("{\n    /* body not shown */\n}")
+                i, last = j, "}"
+                continue
+            depth += {"{": 1, "}": -1}.get(text[i], 0)
+            last = last if text[i].isspace() else text[i]
+        out.append(text[i:j])
+        i = j
+    return "".join(out)
+
+
+def requirements(app):
+    """The app's functional requirements, as one prompt section ("" where there is no such document, as for OSAL)."""
+    rel = f"apps/{app}/docs/{app}_FunctionalRequirements.csv"
+    if not os.path.exists(os.path.join(CFS, rel)):
+        return ""
+    return f"\n--- {rel} (the app's functional requirements) ---\n{read(rel)}"
+
+
+def under_test(src_rel, variant, source_text):
+    """The prompt section for the file under test: whole, or as an outline for the interface variant."""
+    text = strip_license(source_text) if source_text is not None else read(src_rel)
+    if variant == "interface":
+        return f"\n--- {src_rel} (THE FILE UNDER TEST; its function bodies are not shown) ---\n{outline(text)}"
+    return f"\n--- {src_rel} (THE FILE UNDER TEST) ---\n{text}"
+
+
+def build_osal_prompt(unit, variant="full", source_text=None):
     """The file under test, every header it reaches, the test helpers and stub handlers, and NASA's test for a different file."""
     layer, name = unit.split("-", 1)
     src_rel, test_name = names("osal", unit)
@@ -116,14 +218,15 @@ def build_osal_prompt(unit):
         parts.append(f"\n--- {rel} (test support you can use) ---\n{read(rel)}")
     ex = f"{COV}/{layer}/src/coveragetest-mutex.c"
     parts.append(f"\n--- {ex} (NASA's test file for a DIFFERENT source file, the {layer} layer's mutex code, only as a style example) ---\n{read(ex)}")
-    parts.append(f"\n--- {src_rel} (THE FILE UNDER TEST) ---\n{read(src_rel)}")
-    parts.append("\n\n" + TASK.format(src=os.path.basename(src_rel), test=test_name))
+    parts.append(under_test(src_rel, variant, source_text))
+    parts.append("\n\n" + task_text(variant, os.path.basename(src_rel), test_name))
     return "".join(parts)
 
 
-def build_prompt(app, unit):
+def build_prompt(app, unit, variant="full", source_text=None):
+    """`source_text` replaces the present source of the file under test (an older or a faulty version of it)."""
     if app == "osal":
-        return build_osal_prompt(unit)
+        return build_osal_prompt(unit, variant, source_text)
     parts = [GUIDE, f"\nThe app is `{app}`. Its headers:\n"]
     headers = sorted(glob.glob(f"{CFS}/apps/{app}/fsw/**/*.h", recursive=True) + glob.glob(f"{CFS}/apps/{app}/config/*.h"))
     for h in headers:
@@ -138,8 +241,10 @@ def build_prompt(app, unit):
     else:  # no test file from this app is shown
         parts.append("\n--- apps/hk/unit-test/hk_cmds_tests.c (a test file from a DIFFERENT app, hk, only as a style example; "
                      f"HK_Test_Setup and the other HK_ names are hk's own, use the `{app}` helpers shown above instead) ---\n{read('apps/hk/unit-test/hk_cmds_tests.c')}")
-    parts.append(f"\n--- apps/{app}/fsw/src/{unit}.c (THE FILE UNDER TEST) ---\n{read(f'apps/{app}/fsw/src/{unit}.c')}")
-    parts.append("\n\n" + TASK.format(src=f"{unit}.c", test=f"{unit}_tests.c"))
+    if variant in ("interface", "defect"):  # what the code should do, from somewhere other than the code
+        parts.append(requirements(app))
+    parts.append(under_test(f"apps/{app}/fsw/src/{unit}.c", variant, source_text))
+    parts.append("\n\n" + task_text(variant, f"{unit}.c", f"{unit}_tests.c"))
     return "".join(parts)
 
 
@@ -151,34 +256,116 @@ def extract(reply):
     return m[1] if m else ""
 
 
-def score(app, unit, test_path, out_path):
-    """Runs the scorer in the container. A file lock keeps runs from sharing the build tree at the same time."""
-    rel = lambda p: "/bench/" + os.path.relpath(p, BENCH)
-    with open(os.path.join(BENCH, ".lock"), "w") as lock:
+def inbench(path):
+    """A path under bench/ as the build container sees it."""
+    return "/bench/" + os.path.relpath(path, BENCH)
+
+
+def keep(path, text):
+    """Writes text for the build container to read, at a name that carries a hash of the text, and returns that path.
+
+    A file the container reads must never be rewritten with other content under the same name: Docker's file sharing
+    on macOS can go on showing the container the old length for a while, which cuts the new content short.
+    """
+    stem, ext = os.path.splitext(path)
+    path = f"{stem}.{hashlib.sha1(text.encode()).hexdigest()[:10]}{ext}"
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        open(path + ".part", "w").write(text)
+        os.replace(path + ".part", path)  # whole or not at all: the name promises the content
+    return path
+
+
+def run_scorer(app, unit, cand, out_path, extra=(), timeout=3600):
+    """Runs scorer.py in the build container. `cand` is a test file under bench/, or "nasa" for NASA's own.
+
+    A file lock keeps runs from sharing one build tree at the same time; a second tree (CFS_WORK_VOLUME) has its own lock.
+    Files named in `extra` are read inside the container: see keep() for the one rule about them.
+    """
+    vol = os.environ.get("CFS_WORK_VOLUME", "cfs-work")
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    # The container writes to a name that has never existed and the result is moved into place afterwards: a scorer that
+    # dies leaves no earlier result to be read as this one, and no file is created again under a name the host removed.
+    fresh = f"{out_path}.{os.getpid()}-{time.time_ns()}.part"
+    with open(os.path.join(BENCH, ".lock" if vol == "cfs-work" else f".lock-{vol}"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        cmd = ["docker", "run", "--rm", "-v", f"{CFS}:/src:ro", "-v", f"{BENCH}:/bench", "-v", "cfs-work:/work", IMAGE,
-               "python3", "/bench/scorer.py", app, unit, rel(test_path), rel(out_path), "--mutants", f"/bench/mutants/{unit}.json"]
-        cmd[cmd.index("cfs-work:/work")] = os.environ.get("CFS_WORK_VOLUME", "cfs-work") + ":/work"  # a private build copy can be named here
-        if os.path.exists(os.path.join(BENCH, "realbugs", f"{unit}.json")):
-            cmd += ["--real-bugs", f"/bench/realbugs/{unit}.json"]
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=3600)
-    if not os.path.exists(out_path):
+        cmd = ["docker", "run", "--rm", "-v", f"{CFS}:/src:ro", "-v", f"{BENCH}:/bench", "-v", f"{vol}:/work", IMAGE,
+               "python3", "/bench/scorer.py", app, unit, cand if cand == "nasa" else inbench(cand), inbench(fresh), *extra]
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    if not os.path.exists(fresh):
         return {"built": False, "build_errors": "scorer failed: " + (p.stdout + p.stderr)[-1500:], "scorer_failed": True}
+    os.replace(fresh, out_path)
     return json.load(open(out_path))
 
 
-def feedback(s, app, unit):
+def fault_options(unit, faults="mutants"):
+    """Scorer options for the planted faults (from bench/<faults>/) and, where there are any, the real bugs of one file."""
+    extra = ["--mutants", f"/bench/{faults}/{unit}.json"]
+    if os.path.exists(os.path.join(BENCH, "realbugs", f"{unit}.json")):
+        extra += ["--real-bugs", f"/bench/realbugs/{unit}.json"]
+    return extra
+
+
+def score(app, unit, test_path, out_path, faults="mutants"):
+    """The full scoring of one test file: build, run, coverage, planted faults, real bugs."""
+    return run_scorer(app, unit, test_path, out_path, fault_options(unit, faults))
+
+
+def scored(mutants):
+    """Positions of the planted faults that count: not the unstable ones, and not the ones no test could detect."""
+    return [i for i, m in enumerate(mutants) if not m.get("unstable") and not m.get("equivalent")]
+
+
+def faulty_source(app, unit, bug_id):
+    """The source file with one real bug put back. Made in the container, with the scorer's own patching, and kept in .cache/."""
+    d = os.path.join(BENCH, ".cache", "faulty", unit)
+    path = os.path.join(d, f"{bug_id}.c")
+    if not os.path.exists(path):
+        os.makedirs(d, exist_ok=True)
+        r = run_scorer(app, unit, "nasa", os.path.join(d, "made.json"), ["--real-bugs", f"/bench/realbugs/{unit}.json", "--write-faulty", inbench(d)])
+        if not os.path.exists(path):
+            raise SystemExit(f"could not put {bug_id} back into {unit}: {json.dumps(r)[:400]}")
+    return path
+
+
+def defect_outcome(code, s):
+    """What a test file written against a faulty source shows, from its runs against the faulty and the fixed source.
+
+    found: checks that fail on the faulty source and pass on the fixed one. enshrined: the opposite, checks that hold
+    the bug to be correct. false_alarms: checks that fail on both. found_flagged: found checks the model had marked
+    with a SUSPECTED DEFECT comment (within 15 lines above the check).
+    """
+    faulty, fixed = s.get("run") or {}, (s.get("versions") or [{}])[0]
+    if not s.get("built") or not faulty.get("summary") or fixed.get("status") not in ("ok", "check"):
+        return {"comparable": False, "status_faulty": "no_build" if not s.get("built") else "timeout" if faulty.get("timeout") else "crash" if not faulty.get("summary") else "ran",
+                "status_fixed": fixed.get("status")}
+    a, b = set(faulty.get("fail_ids") or []), set(fixed.get("fail_ids") or [])
+    lines = code.split("\n")
+    marks = [i + 1 for i, l in enumerate(lines) if "SUSPECTED DEFECT" in l]
+    flagged = lambda cid: any(0 <= int(cid.rsplit(":", 1)[1]) - m <= 15 for m in marks)
+    found = sorted(a - b)
+    return {"comparable": True, "found": found, "enshrined": sorted(b - a), "false_alarms": sorted(a & b), "suspected": len(marks),
+            "found_flagged": sum(flagged(c) for c in found)}
+
+
+def feedback(s, app, unit, variant="full"):
     src, test = (os.path.basename(n) for n in names(app, unit))
+    again = f"Reply with the complete corrected `{test}` in a single ```c code block."
     if not s.get("built"):
-        return f"That file did not build. Compiler and linker errors:\n\n{s.get('build_errors', '')[:7000]}\n\nReply with the complete corrected `{test}` in a single ```c code block."
+        return f"That file did not build. Compiler and linker errors:\n\n{s.get('build_errors', '')[:7000]}\n\n{again}"
     r = s["run"]
     if r.get("timeout"):
         what = "The test program did not finish within 60 seconds (possibly an endless loop)."
     elif not r.get("summary"):
         what = f"The test program crashed before finishing (exit code {r.get('rc')}). Last output:\n{r.get('tail', '')[-1200:]}"
+    elif variant == "defect":  # the model is not told which side is wrong: deciding that is what is being measured
+        return (f"That file built. {r['failed']} of {r['total']} checks failed against `{src}`:\n\n{r['fail_lines'][:4000]}\n\n"
+                f"For each one, decide whether the test or `{src}` is wrong. Correct the checks where the test is wrong. Keep the checks where you believe "
+                f"`{src}` is wrong, each under its `SUSPECTED DEFECT:` comment. Reply with the complete `{test}` in a single ```c code block.")
     else:
         what = f"{r['failed']} of {r['total']} checks failed against the real `{src}`:\n\n{r['fail_lines'][:4000]}"
-    return f"That file built, but: {what}\n\nThe source file is correct; fix the tests. Reply with the complete corrected `{test}` in a single ```c code block."
+    verdict = "Fix the tests." if variant == "defect" else "The source file is correct; fix the tests."
+    return f"That file built, but: {what}\n\n{verdict} {again}"
 
 
 # ---------- local models through LM Studio ----------
@@ -255,15 +442,27 @@ def claude_chat(model, messages):
             "cost_usd": round((u.input_tokens * cin + wrote * cin * 1.25 + cached * cread + u.output_tokens * cout) / 1e6, 4)}
 
 
-def run_target(chat, model, tag, app, unit):
-    d = os.path.join(BENCH, "results", tag, unit)
+def run_target(chat, model, tag, app, unit, variant="full", bug=None, source=None, versions=None):
+    """One file for one model: prompt, reply, scoring, and repair rounds while the file does not pass.
+
+    bug: a real bug's id; the model is shown the source with that bug put back (the defect runs).
+    source, versions: another version of the file under test to write the tests against (a path under bench/), and the
+    versions to run the finished tests against afterwards, as [{"id": ..., "path": ...}] (the replay runs).
+    """
+    if bug:
+        variant, source, versions = "defect", faulty_source(app, unit, bug), [{"id": "fixed", "path": "present"}]
+    d = os.path.join(BENCH, "results", tag, f"{unit}@{bug}" if bug else unit)
     os.makedirs(d, exist_ok=True)
     done = os.path.join(d, "run.json")
     if os.path.exists(done):
         return json.load(open(done))
-    prompt = build_prompt(app, unit)
+    prompt = build_prompt(app, unit, variant, open(source, errors="replace").read() if source else None)
     messages = [{"role": "user", "content": prompt}]
-    record = {"model": model, "app": app, "unit": unit, "prompt_chars": len(prompt), "attempts": []}
+    record = {"model": model, "app": app, "unit": unit, "variant": variant, "bug": bug, "prompt_chars": len(prompt), "attempts": []}
+    if source:
+        vfile = keep(os.path.join(d, "versions.json"), json.dumps(versions or []))
+        record["source"] = os.path.relpath(source, BENCH)
+    reviewed = False  # defect runs: the model has been shown its failing checks once and has answered
     for n in range(1 + REPAIRS):
         try:
             r = chat(model, messages)
@@ -275,41 +474,83 @@ def run_target(chat, model, tag, app, unit):
         code = extract(r["text"])
         test_path = os.path.join(d, f"attempt{n + 1}.c")
         open(test_path, "w").write(code)
-        if code.strip():
-            s = score(app, unit, test_path, os.path.join(d, f"attempt{n + 1}.json"))
-        else:
+        out_path = os.path.join(d, f"attempt{n + 1}.json")
+        if not code.strip():
             s = {"built": False, "build_errors": "The reply contained no C code block.", "no_code": True}
+        elif source:  # scored against that version, then run against the others; planted faults belong to the present source
+            s = run_scorer(app, unit, test_path, out_path, ["--source", inbench(source), "--versions", inbench(vfile)])
+        else:
+            s = score(app, unit, test_path, out_path)
         if r.get("thoughts"):  # kept so a reply that never reaches code can be inspected afterwards
             open(os.path.join(d, f"attempt{n + 1}.think.txt"), "w").write(r["thoughts"])
         a = {k: v for k, v in r.items() if k not in ("text", "history", "thoughts")}
         a["sampling"] = os.environ.get("LOCAL_SAMPLING") if chat is local_chat else None
-        a.update({"test_lines": code.count("\n"), "built": bool(s.get("built")), "passes": bool(s.get("passes")),
-                  "checks": (s.get("run") or {}).get("total"), "failed": (s.get("run") or {}).get("failed"),
-                  "coverage": s.get("coverage"), "mutants": s.get("mutants"), "real_bugs": s.get("real_bugs"), "no_code": bool(s.get("no_code")), "scorer_failed": bool(s.get("scorer_failed"))})
+        run = s.get("run") or {}
+        a.update({"test_lines": code.count("\n"), "built": bool(s.get("built")), "passes": bool(s.get("passes")), "flaky": bool(s.get("flaky")),
+                  "checks": run.get("total"), "failed": run.get("failed"),
+                  "coverage": s.get("coverage"), "mutants": s.get("mutants"), "mutant_reasons": s.get("mutant_reasons"), "real_bugs": s.get("real_bugs"),
+                  "no_code": bool(s.get("no_code")), "scorer_failed": bool(s.get("scorer_failed"))})
+        if source:
+            a["versions"] = [{k: v.get(k) for k in ("id", "status", "total", "failed", "fail_ids")} for v in s.get("versions") or []]
+        if bug:
+            a["defect"] = defect_outcome(code, s)
         record["attempts"].append(a)
-        print(tag, unit, f"attempt {n + 1}", {k: a[k] for k in ("seconds", "output_tokens", "finish", "built", "passes", "checks", "failed", "coverage")},
-              "bugs", a["mutants"] and f"{a['mutants'].count('killed')}/{len(a['mutants'])}", "real", a["real_bugs"], flush=True)
+        print(tag, os.path.basename(d), f"attempt {n + 1}", {k: a[k] for k in ("seconds", "output_tokens", "finish", "built", "passes", "checks", "failed", "coverage")},
+              "bugs", a["mutants"] and f"{a['mutants'].count('killed')}/{len(a['mutants'])}", "real", a["real_bugs"], "defect", a.get("defect"), flush=True)
         if a["passes"] or r.get("finish") in ("time_cap", "refusal") or a["scorer_failed"]:
             break
-        messages += [{"role": "assistant", "content": r["history"] or "(no reply)"}, {"role": "user", "content": feedback(s, app, unit)}]
+        if bug and run.get("summary"):  # failing checks may be the point here: one round to review them, then the file stands
+            if reviewed:
+                break
+            reviewed = True
+        messages += [{"role": "assistant", "content": r["history"] or "(no reply)"}, {"role": "user", "content": feedback(s, app, unit, variant)}]
     json.dump(record, open(done, "w"), indent=1)
     return record
 
 
-def main():
-    kind, model, tag = sys.argv[1:4]
-    units = sys.argv[4:]
-    pool = TARGETS
-    if units[:1] == ["--set"]:
-        pool, units = {"real": REAL_TARGETS, "osal": OSAL_TARGETS}[units[1]], units[2:]
-    targets = [t for t in pool if not units or t[1] in units]
+def bug_targets():
+    """(app, unit, bug id) for every real bug: the defect runs take them one at a time."""
+    return [(d["app"], d["unit"], b["id"]) for d in _REAL for b in d["bugs"]]
+
+
+def arguments(args, flags=()):
+    """Splits a command line into its --set and --variant values, the bare flags present, and the unit names."""
+    opts, units, i = {"set": None, "variant": "full"}, [], 0
+    while i < len(args):
+        if args[i] in ("--set", "--variant"):
+            if i + 1 >= len(args):
+                raise SystemExit(f"{args[i]} needs a value")
+            opts[args[i][2:]] = args[i + 1]; i += 2
+        elif args[i] in flags:
+            opts[args[i][2:]] = True; i += 1
+        elif args[i].startswith("--"):
+            raise SystemExit(f"unknown option {args[i]}")
+        else:
+            units.append(args[i]); i += 1
+    if opts["set"] not in (None, "real", "osal", "defect") or opts["variant"] not in VARIANTS[:3]:
+        raise SystemExit("--set is real, osal or defect; --variant is coverage or interface")
+    return opts, units
+
+
+def jobs(opts, units):
+    """The runs a command line asks for, as keyword arguments for run_target."""
+    if opts["set"] == "defect":
+        if opts["variant"] != "full":
+            raise SystemExit("--set defect has its own prompt; it cannot be combined with --variant")
+        return [dict(app=a, unit=u, bug=b) for a, u, b in bug_targets() if not units or u in units or b in units]
+    pool = {None: TARGETS, "real": REAL_TARGETS, "osal": OSAL_TARGETS}[opts["set"]]
+    return [dict(app=a, unit=u, variant=opts["variant"]) for a, u in pool if not units or u in units]
+
+
+def drive(kind, model, tag, todo):
+    """Runs a list of jobs (keyword arguments for run_target) with a Claude model or a local one."""
     if kind == "claude":
-        for app, unit in targets:
-            run_target(claude_chat, model, tag, app, unit)
+        for job in todo:
+            run_target(claude_chat, model, tag, **job)
         return
     if os.environ.get("LOCAL_URL"):  # a server someone else manages: no loading, no memory watch
-        for app, unit in targets:
-            run_target(local_chat, model, tag, app, unit)
+        for job in todo:
+            run_target(local_chat, model, tag, **job)
         return
     if "No models are currently loaded" not in str(subprocess.run([LMS, "ps"], capture_output=True, text=True)):
         raise SystemExit("another model is loaded; not starting")
@@ -327,16 +568,24 @@ def main():
         p = subprocess.run([LMS, "load", model, "-c", str(CONTEXT), "--parallel", "1", "-y"], capture_output=True, text=True, timeout=900)
         if p.returncode:
             raise SystemExit("load failed: " + (p.stdout + p.stderr)[-800:])
-        for app, unit in targets:
+        for job in todo:
             if aborted:
                 print(tag, "stopped by memory safety check", aborted[0], flush=True); break
-            run_target(local_chat, model, tag, app, unit)
+            run_target(local_chat, model, tag, **job)
             if aborted:  # the model was unloaded part-way through this file, so its result is not a real score
+                name = job["unit"] + (f"@{job['bug']}" if job.get("bug") else "")
                 os.makedirs(os.path.join(BENCH, "results", "_aborted"), exist_ok=True)
-                os.rename(os.path.join(BENCH, "results", tag, unit), os.path.join(BENCH, "results", "_aborted", f"{tag}_{unit}_{int(time.time())}"))
+                os.rename(os.path.join(BENCH, "results", tag, name), os.path.join(BENCH, "results", "_aborted", f"{tag}_{name}_{int(time.time())}"))
     finally:
         stop.set(); w.join()
         subprocess.run([LMS, "unload", "--all"], capture_output=True, timeout=120)
+
+
+def main():
+    if len(sys.argv) < 4 or sys.argv[1] not in ("local", "claude"):
+        raise SystemExit(__doc__)
+    kind, model, tag = sys.argv[1:4]
+    drive(kind, model, tag, jobs(*arguments(sys.argv[4:])))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,226 @@
+[
+ {
+  "line": 48,
+  "kind": "drop_call",
+  "old": "    CFE_MSG_GetSize(&BufPtr->Msg, &ActualLength);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 50,
+  "kind": "operator",
+  "old": "    if (ExpectedLength != ActualLength)",
+  "new": "    if (ExpectedLength == ActualLength)",
+  "nasa": "killed"
+ },
+ {
+  "line": 52,
+  "kind": "drop_call",
+  "old": "        CFE_MSG_GetMsgId(&BufPtr->Msg, &MessageID);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 53,
+  "kind": "drop_call",
+  "old": "        CFE_MSG_GetFcnCode(&BufPtr->Msg, &CommandCode);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 63,
+  "kind": "drop_assignment",
+  "old": "        Status = HK_BAD_MSG_LENGTH_RC;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 80,
+  "kind": "drop_call",
+  "old": "    CFE_MSG_GetSize(&BufPtr->Msg, &ActualLength);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 82,
+  "kind": "operator",
+  "old": "    if (ExpectedLength != ActualLength)",
+  "new": "    if (ExpectedLength == ActualLength)",
+  "nasa": "killed"
+ },
+ {
+  "line": 84,
+  "kind": "drop_call",
+  "old": "        CFE_MSG_GetMsgId(&BufPtr->Msg, &MessageID);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 93,
+  "kind": "drop_assignment",
+  "old": "        Status = HK_BAD_MSG_LENGTH_RC;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 106,
+  "kind": "operator",
+  "old": "    if (HK_VerifyMsgLength(BufPtr, sizeof(HK_SendCombinedPktCmd_t)) == HK_SUCCESS)",
+  "new": "    if (HK_VerifyMsgLength(BufPtr, sizeof(HK_SendCombinedPktCmd_t)) != HK_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 108,
+  "kind": "drop_call",
+  "old": "        HK_SendCombinedPktCmd((const HK_SendCombinedPktCmd_t *)BufPtr);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 119,
+  "kind": "operator",
+  "old": "    if (HK_VerifyMsgLength(BufPtr, sizeof(HK_SendHkCmd_t)) == HK_SUCCESS)",
+  "new": "    if (HK_VerifyMsgLength(BufPtr, sizeof(HK_SendHkCmd_t)) != HK_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 121,
+  "kind": "drop_call",
+  "old": "        HK_SendHkCmd((const HK_SendHkCmd_t *)BufPtr);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 134,
+  "kind": "operator",
+  "old": "    if (HK_VerifyCmdLength(BufPtr, ExpectedLength) == HK_SUCCESS)",
+  "new": "    if (HK_VerifyCmdLength(BufPtr, ExpectedLength) != HK_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 136,
+  "kind": "drop_call",
+  "old": "        HK_NoopCmd((const HK_NoopCmd_t *)BufPtr);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 140,
+  "kind": "operator",
+  "old": "        HK_AppData.CommandErrorCounter++;",
+  "new": "        HK_AppData.CommandErrorCounter--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 153,
+  "kind": "operator",
+  "old": "    if (HK_VerifyCmdLength(BufPtr, ExpectedLength) == HK_SUCCESS)",
+  "new": "    if (HK_VerifyCmdLength(BufPtr, ExpectedLength) != HK_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 155,
+  "kind": "drop_call",
+  "old": "        HK_ResetCountersCmd((const HK_ResetCountersCmd_t *)BufPtr);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 159,
+  "kind": "operator",
+  "old": "        HK_AppData.CommandErrorCounter++;",
+  "new": "        HK_AppData.CommandErrorCounter--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 173,
+  "kind": "drop_call",
+  "old": "    CFE_MSG_GetFcnCode(&BufPtr->Msg, &CommandCode);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 178,
+  "kind": "drop_call",
+  "old": "            HK_NoopVerifyDispatch(BufPtr);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 182,
+  "kind": "drop_call",
+  "old": "            HK_ResetCountersVerifyDispatch(BufPtr);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 186,
+  "kind": "drop_call",
+  "old": "            CFE_MSG_GetMsgId(&BufPtr->Msg, &MessageID);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 192,
+  "kind": "operator",
+  "old": "            HK_AppData.CommandErrorCounter++;",
+  "new": "            HK_AppData.CommandErrorCounter--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 213,
+  "kind": "drop_assignment",
+  "old": "        CMD_MID               = CFE_SB_ValueToMsgId(HK_CMD_MID);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 214,
+  "kind": "drop_assignment",
+  "old": "        SEND_HK_MID           = CFE_SB_ValueToMsgId(HK_SEND_HK_MID);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 215,
+  "kind": "drop_assignment",
+  "old": "        SEND_COMBINED_PKT_MID = CFE_SB_ValueToMsgId(HK_SEND_COMBINED_PKT_MID);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 218,
+  "kind": "drop_call",
+  "old": "    CFE_MSG_GetMsgId(&BufPtr->Msg, &MessageID);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 223,
+  "kind": "drop_call",
+  "old": "        HK_SendHkVerifyDispatch(BufPtr);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 227,
+  "kind": "drop_call",
+  "old": "        HK_SendCombinedPktVerifyDispatch(BufPtr);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 234,
+  "kind": "drop_call",
+  "old": "        HK_AppProcessCmd(BufPtr);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 239,
+  "kind": "drop_call",
+  "old": "        HK_ProcessIncomingHkData(BufPtr);",
+  "new": "        ;",
+  "nasa": "killed"
+ }
+]

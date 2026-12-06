@@ -1,0 +1,26 @@
+{
+ "app": "osal",
+ "unit": "shared-file",
+ "module": "osal",
+ "source": "src/os/shared/src/osapi-file.c",
+ "test": "src/unit-test-coverage/shared/src/coveragetest-file.c",
+ "nasa_tests": "nasa_tests_24c86416.c",
+ "versions": [
+  {
+   "id": "v00",
+   "sha": "24c864161a7ab2d6ffbd1e0bc2f75df5f1c43057",
+   "date": "2026-01-22",
+   "subject": "NASA Docket No. GSC-19,200-1, and identified as \"cFS Draco\"",
+   "test_changed": true,
+   "file": "24c86416.c"
+  },
+  {
+   "id": "v01",
+   "sha": "ffc9d265abd5e21e257c3304fad54fe32c41407c",
+   "date": "2026-11-19",
+   "subject": "For #1608, Replaced calls to OS_TranslatePath() with calls to OS_TranslatePathWithSize()",
+   "test_changed": true,
+   "file": "ffc9d265.c"
+  }
+ ]
+}

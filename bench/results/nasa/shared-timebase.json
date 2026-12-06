@@ -2,7 +2,7 @@
  "app": "osal",
  "unit": "shared-timebase",
  "candidate": "nasa",
- "started": "2026-12-05 15:45:49",
+ "started": "2026-12-06 03:02:30",
  "built": true,
  "build_errors": "",
  "run": {
@@ -12,8 +12,11 @@
   "passed": 46,
   "failed": 0,
   "summary": true,
-  "fail_lines": ""
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
  },
+ "flaky": false,
  "passes": true,
  "coverage": {
   "lines": 100.0,
@@ -43,8 +46,34 @@
   "killed",
   "killed"
  ],
+ "mutant_reasons": [
+  null,
+  "check",
+  null,
+  null,
+  "check",
+  null,
+  null,
+  null,
+  null,
+  "crash",
+  "check",
+  null,
+  null,
+  "crash",
+  "check",
+  null,
+  null,
+  null,
+  "timeout",
+  "check",
+  "check"
+ ],
+ "real_bug_evidence": {
+  "osal-d81c5ab-timebase": "= 3333\n[ PASS] 06.006 coveragetest-timebase.c:192 - timebase_prop.accuracy (4444) == 4444\n[ PASS] 06.007 coveragetest-timebase.c:197 - OS_TimeBaseGetInfo(UT_OBJID_1, NULL) (-2) == OS_INVALID_POINTER (-2)\n[ PASS] 06.008 coveragetest-timebase.c:200 - OS_TimeBaseGetInfo(UT_OBJID_1, &timebase_prop) (-35) == OS_ERR_INCORRECT_OBJ_STATE (-35)\n[ PASS] 06.009 coveragetest-timebase.c:203 - OS_TimeBaseGetInfo(UT_OBJID_1, &timebase_prop) (-16) == OS_ERR_INVALID_ID (-16)\n[ INFO]                        ABORT::0     WARN::0     FLOW::0     DEBUG::0     N/A::0   \n[  END] 06 OS_TimeBaseGetInfo   TOTAL::9     PASS::9     FAIL::0     MIR::0     TSF::0     TTF::0   \n\n[BEGIN] 07 OS_TimeBaseGetFreeRun\n[ PASS] 07.001 coveragetest-timebase.c:214 - OS_TimeBaseGetFreeRun(UT_OBJID_1, &freerun) (0) == OS_SUCCESS (0)\n"
+ },
  "real_bugs": {
   "osal-d81c5ab-timebase": "caught"
  },
- "seconds": 27.0
+ "seconds": 9.3
 }

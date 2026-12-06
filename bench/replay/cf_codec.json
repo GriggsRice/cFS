@@ -1,0 +1,26 @@
+{
+ "app": "cf",
+ "unit": "cf_codec",
+ "module": "apps/cf",
+ "source": "fsw/src/cf_codec.c",
+ "test": "unit-test/cf_codec_tests.c",
+ "nasa_tests": "nasa_tests_92baf07d.c",
+ "versions": [
+  {
+   "id": "v00",
+   "sha": "92baf07dc04d92cb388d899119df060126f708a0",
+   "date": "2026-01-22",
+   "subject": "NASA Docket No. GSC-19,200-1, and identified as \"cFS Draco\"",
+   "test_changed": false,
+   "file": "92baf07d.c"
+  },
+  {
+   "id": "v01",
+   "sha": "20576fdf0e308343d58cbe7c0693efee87b5e0f0",
+   "date": "2026-04-07",
+   "subject": "Whitespace and formatting changes (applied via clang-format)",
+   "test_changed": true,
+   "file": "20576fdf.c"
+  }
+ ]
+}

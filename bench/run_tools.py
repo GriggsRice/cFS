@@ -1,27 +1,30 @@
 """Tool-using variant of run_models.py: the model can look things up in the cFS tree and build and run its tests as often
 as it likes inside a time budget, instead of getting one prompt and two repair rounds.
 
-usage: run_tools.py local <lmstudio-model-key> <tag> [--lean] [--set real|osal] [unit ...]
+usage: run_tools.py local <lmstudio-model-key> <tag> [--lean] [--set real|osal] [--variant coverage] [unit ...]
 
 Tools: list_dir, read_file, search (read-only, cFS tree), edit_test_file, run_tests. A reply holding a whole file in a
 ```c block (and no tool call) is a submission: it is built and run and the outcome goes back to the model, with the
 source lines and branches not yet covered. The model never gets planted-bug or real-bug results.
 
-Not readable through the tools: NASA's own test file for the file under test, git history, and (for `--set real`,
-where the prompt shows no test from the same app) every NASA test file of that app.
+Not readable through the tools: NASA's own test file for the file under test, git history, this bench/ directory
+(the planted faults, the real-bug patches and earlier results) and (for `--set real`, where the prompt shows no test
+from the same app) every NASA test file of that app.
 
 The prompt is the same one run_models.py sends, with the tool instructions in place of its last line. `--lean` leaves
 the headers and helper files out of the prompt and lists where they are, for files whose full prompt does not fit.
+`--variant coverage` leaves the fourth goal out of the task, as in run_models.py.
 
 Scored like run_models.py: the last version that passed (or, if none did, the last version) gets the full scoring,
 and results/<tag>/<unit>/run.json has the same shape, with one entry in `attempts` per version the model had tested.
 """
-import fcntl, json, os, re, subprocess, sys, threading, time, urllib.request
+import json, os, re, subprocess, sys, threading, time, urllib.request
 import run_models as rm
 
 BUDGET = 3600        # seconds per file, model time and tool time together
 RESULT_CAP = 24000   # characters of one tool result; longer results say how to ask for the rest
 CFS = os.path.realpath(rm.CFS)
+BENCH_REL = os.path.relpath(os.path.realpath(rm.BENCH), CFS)  # where bench/ is inside the tree, when it is (it is in the fork)
 
 TOOLS = [
     {"name": "list_dir", "description": "List a directory of the cFS source tree. Paths are relative to the repository root, e.g. apps/hk/fsw/src.",
@@ -61,6 +64,8 @@ def denied(rel, app, unit):
     rel = os.path.normpath(rel).strip("/")
     if any(part.startswith(".git") for part in rel.split("/")):
         return True
+    if rel == BENCH_REL or rel.startswith(BENCH_REL + "/"):  # the answer key: planted faults, real-bug patches, earlier results
+        return True
     if rel == target_paths(app, unit)[1]:
         return True
     # for apps whose prompt shows no test file from the same app, the tools do not show one either
@@ -84,6 +89,8 @@ def tool_list_dir(a, app, unit):
     full, rel = resolve(a.get("path"))
     if not full:
         return rel
+    if denied(rel, app, unit):
+        return f"{rel} is not available in this task."
     if not os.path.isdir(full):
         return f"{rel} is not a directory."
     out = []
@@ -137,16 +144,7 @@ def tool_search(a, app, unit):
 
 def quick_score(app, unit, test_path, out_path):
     """Build, run and coverage only, with the uncovered lines: what the model is told. No planted or real bugs."""
-    rel = lambda p: "/bench/" + os.path.relpath(p, rm.BENCH)
-    vol = os.environ.get("CFS_WORK_VOLUME", "cfs-work")
-    with open(os.path.join(rm.BENCH, ".lock" if vol == "cfs-work" else f".lock-{vol}"), "w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        cmd = ["docker", "run", "--rm", "-v", f"{rm.CFS}:/src:ro", "-v", f"{rm.BENCH}:/bench", "-v", f"{vol}:/work", rm.IMAGE,
-               "python3", "/bench/scorer.py", app, unit, rel(test_path), rel(out_path), "--detail"]
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
-    if not os.path.exists(out_path):
-        return {"built": False, "build_errors": "scorer failed: " + (p.stdout + p.stderr)[-1500:], "scorer_failed": True}
-    return json.load(open(out_path))
+    return rm.run_scorer(app, unit, test_path, out_path, ["--detail"], timeout=1800)
 
 
 def describe(s, app, unit):
@@ -175,17 +173,16 @@ def describe(s, app, unit):
     return f"The test file built and all {r['total']} checks pass.\n{covered}"
 
 
-def build_prompt(app, unit, lean):
+def build_prompt(app, unit, lean, variant="full"):
     src_rel, test_rel = target_paths(app, unit)
     src, test = os.path.basename(src_rel), os.path.basename(test_rel)
-    task = rm.TASK.format(src=src, test=test)
-    last = "Reply with the whole file in a single ```c code block and nothing else."
-    assert task.endswith(last)
-    task = task[:-len(last)] + HOWTO.format(src_rel=src_rel, src=src, minutes=BUDGET // 60)
+    plain = rm.task_text(variant, src, test)
+    assert plain.endswith(rm.LAST)
+    task = plain[:-len(rm.LAST)] + HOWTO.format(src_rel=src_rel, src=src, minutes=BUDGET // 60)
     if not lean:
-        full = rm.build_prompt(app, unit)
-        assert full.endswith(rm.TASK.format(src=src, test=test))
-        return full[:-len(rm.TASK.format(src=src, test=test))] + task
+        full = rm.build_prompt(app, unit, variant)
+        assert full.endswith(plain)
+        return full[:-len(plain)] + task
     if app == "osal":
         layer, name = unit.split("-", 1)
         cov = "osal/src/unit-test-coverage"
@@ -245,13 +242,13 @@ def chat(model, messages, deadline):
             "input_tokens": u.get("prompt_tokens"), "output_tokens": u.get("completion_tokens")}
 
 
-def run_target(model, tag, app, unit, lean, chat=chat):
+def run_target(model, tag, app, unit, lean, chat=chat, variant="full"):
     d = os.path.join(rm.BENCH, "results", tag, unit)
     os.makedirs(d, exist_ok=True)
     done = os.path.join(d, "run.json")
     if os.path.exists(done):
         return json.load(open(done))
-    prompt = build_prompt(app, unit, lean)
+    prompt = build_prompt(app, unit, lean, variant)
     messages = [{"role": "user", "content": prompt}]
     start = time.time(); deadline = start + BUDGET
     state = {"code": None, "dirty": False, "last_version": start, "last_result": None}
@@ -359,7 +356,7 @@ def run_target(model, tag, app, unit, lean, chat=chat):
 
     if state["code"] is not None and state["dirty"]:
         test_now()
-    record = {"model": model, "app": app, "unit": unit, "prompt_chars": len(prompt), "mode": "tools" + ("-lean" if lean else ""), "ended": ended,
+    record = {"model": model, "app": app, "unit": unit, "prompt_chars": len(prompt), "mode": "tools" + ("-lean" if lean else ""), "variant": variant, "ended": ended,
               "sampling": os.environ.get("LOCAL_SAMPLING"), "budget_s": BUDGET, "wall_s": round(time.time() - start, 1), "turns": turns, "versions": len(versions),
               "tool_calls": {name: sum(t["calls"].count(name) for t in turns) for name in [t["name"] for t in TOOLS]},
               "output_tokens": sum(t["output_tokens"] or 0 for t in turns), "attempts": versions}
@@ -371,8 +368,8 @@ def run_target(model, tag, app, unit, lean, chat=chat):
         record["scored_version"] = pick + 1
         if versions[pick]["passes"]:  # the full scoring: planted bugs and real bugs
             s = rm.score(app, unit, os.path.join(d, f"attempt{pick + 1}.c"), os.path.join(d, f"attempt{pick + 1}.json"))
-            final = dict(versions[pick], seconds=0, passes=bool(s.get("passes")), coverage=s.get("coverage"), mutants=s.get("mutants"),
-                         real_bugs=s.get("real_bugs"), scorer_failed=bool(s.get("scorer_failed")))
+            final = dict(versions[pick], seconds=0, passes=bool(s.get("passes")), flaky=bool(s.get("flaky")), coverage=s.get("coverage"), mutants=s.get("mutants"),
+                         mutant_reasons=s.get("mutant_reasons"), real_bugs=s.get("real_bugs"), scorer_failed=bool(s.get("scorer_failed")))
         else:
             final = dict(versions[pick], seconds=0)
         if pick == len(versions) - 1:
@@ -389,19 +386,19 @@ def run_target(model, tag, app, unit, lean, chat=chat):
 
 
 def main():
+    if len(sys.argv) < 4:
+        raise SystemExit(__doc__)
     kind, model, tag = sys.argv[1:4]
     if kind != "local":
         raise SystemExit("only local models so far")
-    units = sys.argv[4:]
-    lean = "--lean" in units
-    units = [u for u in units if u != "--lean"]
-    pool = rm.TARGETS
-    if units[:1] == ["--set"]:
-        pool, units = {"real": rm.REAL_TARGETS, "osal": rm.OSAL_TARGETS}[units[1]], units[2:]
-    targets = [t for t in pool if not units or t[1] in units]
+    opts, units = rm.arguments(sys.argv[4:], flags=("--lean",))
+    lean, variant = bool(opts.get("lean")), opts["variant"]
+    if opts["set"] == "defect" or variant == "interface":
+        raise SystemExit("the tools show the model the whole source file, so run_tools.py has no interface variant and no defect set")
+    targets = [(j["app"], j["unit"]) for j in rm.jobs(opts, units)]
     if os.environ.get("LOCAL_URL"):  # a server someone else manages: no loading, no memory watch
         for app, unit in targets:
-            run_target(model, tag, app, unit, lean)
+            run_target(model, tag, app, unit, lean, variant=variant)
         return
     if "No models are currently loaded" not in str(subprocess.run([rm.LMS, "ps"], capture_output=True, text=True)):
         raise SystemExit("another model is loaded; not starting")
@@ -430,7 +427,7 @@ def main():
     start()
     try:
         for app, unit in targets:
-            run_target(model, tag, app, unit, lean)
+            run_target(model, tag, app, unit, lean, variant=variant)
             if state["aborted"]:  # unloaded part-way through this file, so its result is not a real score: set it aside, reload, go on
                 print(tag, unit, "stopped by memory safety check", state["aborted"][0], flush=True)
                 os.makedirs(os.path.join(rm.BENCH, "results", "_aborted"), exist_ok=True)

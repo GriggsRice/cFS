@@ -1,0 +1,726 @@
+[
+ {
+  "line": 96,
+  "kind": "drop_call",
+  "old": "    memset(OS_stream_table, 0, sizeof(OS_stream_table));",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 114,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(filedes);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 122,
+  "kind": "operator",
+  "old": "    if (access_mode != OS_WRITE_ONLY && access_mode != OS_READ_ONLY && access_mode != OS_READ_WRITE)",
+  "new": "    if (access_mode == OS_WRITE_ONLY && access_mode != OS_READ_ONLY && access_mode != OS_READ_WRITE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 132,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 135,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ObjectIdAllocateNew(LOCAL_OBJID_TYPE, NULL, &token);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 136,
+  "kind": "operator",
+  "old": "        if (return_code == OS_SUCCESS)",
+  "new": "        if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 144,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_FileOpen_Impl(&token, local_path, flags, access_mode);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 147,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_ObjectIdFinalizeNew(return_code, &token, filedes);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 167,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 169,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_GenericClose_Impl(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 172,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_ObjectIdFinalizeDelete(return_code, &token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 190,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(buffer);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 191,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_SIZE(nbytes);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 194,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 196,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_GenericRead_Impl(&token, buffer, nbytes, abstime);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 198,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 227,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(buffer);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 228,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_SIZE(nbytes);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 231,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 233,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_GenericWrite_Impl(&token, buffer, nbytes, abstime);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 234,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 285,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 287,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_FileChmod_Impl(local_path, access_mode);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 305,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(filestats);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 307,
+  "kind": "drop_call",
+  "old": "    memset(filestats, 0, sizeof(*filestats));",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 310,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 312,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_FileStat_Impl(local_path, filestats);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 331,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 333,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_GenericSeek_Impl(&token, offset, whence);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 334,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 354,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 356,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_FileAllocate_Impl(&token, offset, length);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 357,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 380,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 382,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_FileTruncate_Impl(&token, length);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 383,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 401,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 403,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_FileRemove_Impl(local_path);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 424,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 426,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_TranslatePathWithSize(new_filename, new_path, sizeof(new_path));",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 429,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 431,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_FileRename_Impl(old_path, new_path);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 434,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 436,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdIterateActive(LOCAL_OBJID_TYPE, &iter);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 442,
+  "kind": "operator",
+  "old": "            if (stream->socket_domain == OS_SocketDomain_INVALID && strcmp(stream->stream_name, old_filename) == 0)",
+  "new": "            if (stream->socket_domain != OS_SocketDomain_INVALID && strcmp(stream->stream_name, old_filename) == 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 442,
+  "kind": "operator",
+  "old": "            if (stream->socket_domain == OS_SocketDomain_INVALID && strcmp(stream->stream_name, old_filename) == 0)",
+  "new": "            if (stream->socket_domain == OS_SocketDomain_INVALID || strcmp(stream->stream_name, old_filename) == 0)",
+  "nasa": "survived"
+ },
+ {
+  "line": 444,
+  "kind": "operator",
+  "old": "                strncpy(stream->stream_name, new_filename, sizeof(stream->stream_name) - 1);",
+  "new": "                strncpy(stream->stream_name, new_filename, sizeof(stream->stream_name) + 1);",
+  "nasa": "survived"
+ },
+ {
+  "line": 444,
+  "kind": "drop_call",
+  "old": "                strncpy(stream->stream_name, new_filename, sizeof(stream->stream_name) - 1);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 445,
+  "kind": "operator",
+  "old": "                stream->stream_name[sizeof(stream->stream_name) - 1] = 0;",
+  "new": "                stream->stream_name[sizeof(stream->stream_name) + 1] = 0;",
+  "nasa": "survived"
+ },
+ {
+  "line": 449,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdIteratorDestroy(&iter);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 472,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(src);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 473,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(dest);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 475,
+  "kind": "drop_assignment",
+  "old": "    file1       = OS_OBJECT_ID_UNDEFINED;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 476,
+  "kind": "drop_assignment",
+  "old": "    file2       = OS_OBJECT_ID_UNDEFINED;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 478,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 480,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_OpenCreate(&file2, dest, OS_FILE_FLAG_CREATE | OS_FILE_FLAG_TRUNCATE, OS_WRITE_ONLY);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 483,
+  "kind": "operator",
+  "old": "    while (return_code == OS_SUCCESS)",
+  "new": "    while (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 486,
+  "kind": "operator",
+  "old": "        if (rd_size < 0)",
+  "new": "        if (rd_size <= 0)",
+  "nasa": "survived"
+ },
+ {
+  "line": 488,
+  "kind": "drop_assignment",
+  "old": "            return_code = rd_size;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 491,
+  "kind": "operator",
+  "old": "        if (rd_size == 0)",
+  "new": "        if (rd_size != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 495,
+  "kind": "drop_assignment",
+  "old": "        wr_total = 0;",
+  "new": "        ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 496,
+  "kind": "operator",
+  "old": "        while (wr_total < rd_size)",
+  "new": "        while (wr_total <= rd_size)",
+  "nasa": "killed"
+ },
+ {
+  "line": 498,
+  "kind": "operator",
+  "old": "            wr_size = OS_write(file2, &copyblock[wr_total], rd_size - wr_total);",
+  "new": "            wr_size = OS_write(file2, &copyblock[wr_total], rd_size + wr_total);",
+  "nasa": "survived"
+ },
+ {
+  "line": 499,
+  "kind": "operator",
+  "old": "            if (wr_size < 0)",
+  "new": "            if (wr_size <= 0)",
+  "nasa": "survived"
+ },
+ {
+  "line": 501,
+  "kind": "drop_assignment",
+  "old": "                return_code = wr_size;",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 510,
+  "kind": "drop_call",
+  "old": "        OS_close(file1);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 514,
+  "kind": "drop_call",
+  "old": "        OS_close(file2);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 532,
+  "kind": "operator",
+  "old": "    if (return_code != OS_SUCCESS)",
+  "new": "    if (return_code == OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 534,
+  "kind": "drop_assignment",
+  "old": "        return_code = OS_cp(src, dest);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 535,
+  "kind": "operator",
+  "old": "        if (return_code == OS_SUCCESS)",
+  "new": "        if (return_code != OS_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 537,
+  "kind": "drop_call",
+  "old": "            OS_remove(src);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 557,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(fd_prop);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 559,
+  "kind": "drop_call",
+  "old": "    memset(fd_prop, 0, sizeof(OS_file_prop_t));",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 563,
+  "kind": "operator",
+  "old": "    if (return_code == OS_SUCCESS)",
+  "new": "    if (return_code != OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 567,
+  "kind": "operator",
+  "old": "        if (record->name_entry != NULL)",
+  "new": "        if (record->name_entry == NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 569,
+  "kind": "operator",
+  "old": "            strncpy(fd_prop->Path, record->name_entry, sizeof(fd_prop->Path) - 1);",
+  "new": "            strncpy(fd_prop->Path, record->name_entry, sizeof(fd_prop->Path) + 1);",
+  "nasa": "survived"
+ },
+ {
+  "line": 569,
+  "kind": "drop_call",
+  "old": "            strncpy(fd_prop->Path, record->name_entry, sizeof(fd_prop->Path) - 1);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 571,
+  "kind": "drop_assignment",
+  "old": "        fd_prop->User    = record->creator;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 572,
+  "kind": "operator",
+  "old": "        fd_prop->IsValid = true;",
+  "new": "        fd_prop->IsValid = false;",
+  "nasa": "survived"
+ },
+ {
+  "line": 572,
+  "kind": "drop_assignment",
+  "old": "        fd_prop->IsValid = true;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 574,
+  "kind": "drop_call",
+  "old": "        OS_ObjectIdRelease(&token);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 593,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(Filename);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 595,
+  "kind": "drop_assignment",
+  "old": "    return_code = OS_ERROR;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 597,
+  "kind": "drop_call",
+  "old": "    OS_ObjectIdIterateActive(LOCAL_OBJID_TYPE, &iter);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 602,
+  "kind": "operator",
+  "old": "        if (stream->socket_domain == OS_SocketDomain_INVALID && (strcmp(stream->stream_name, Filename) == 0))",
+  "new": "        if (stream->socket_domain != OS_SocketDomain_INVALID && (strcmp(stream->stream_name, Filename) == 0))",
+  "nasa": "killed"
+ },
+ {
+  "line": 602,
+  "kind": "operator",
+  "old": "        if (stream->socket_domain == OS_SocketDomain_INVALID && (strcmp(stream->stream_name, Filename) == 0))",
+  "new": "        if (stream->socket_domain == OS_SocketDomain_INVALID || (strcmp(stream->stream_name, Filename) == 0))",
+  "nasa": "survived"
+ },
+ {
+  "line": 604,
+  "kind": "drop_assignment",
+  "old": "            return_code = OS_SUCCESS;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 609,
+  "kind": "drop_call",
+  "old": "    OS_ObjectIdIteratorDestroy(&iter);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 628,
+  "kind": "drop_call",
+  "old": "    OS_CHECK_POINTER(Filename);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 630,
+  "kind": "drop_assignment",
+  "old": "    return_code = OS_FS_ERR_PATH_INVALID;",
+  "new": "    ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 632,
+  "kind": "drop_call",
+  "old": "    OS_ObjectIdIterateActive(LOCAL_OBJID_TYPE, &iter);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 638,
+  "kind": "operator",
+  "old": "        if (stream->socket_domain == OS_SocketDomain_INVALID && (strcmp(stream->stream_name, Filename) == 0))",
+  "new": "        if (stream->socket_domain != OS_SocketDomain_INVALID && (strcmp(stream->stream_name, Filename) == 0))",
+  "nasa": "killed"
+ },
+ {
+  "line": 638,
+  "kind": "operator",
+  "old": "        if (stream->socket_domain == OS_SocketDomain_INVALID && (strcmp(stream->stream_name, Filename) == 0))",
+  "new": "        if (stream->socket_domain == OS_SocketDomain_INVALID || (strcmp(stream->stream_name, Filename) == 0))",
+  "nasa": "survived"
+ },
+ {
+  "line": 643,
+  "kind": "operator",
+  "old": "            if (return_code == OS_FS_ERR_PATH_INVALID || close_code != OS_SUCCESS)",
+  "new": "            if (return_code != OS_FS_ERR_PATH_INVALID || close_code != OS_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 643,
+  "kind": "operator",
+  "old": "            if (return_code == OS_FS_ERR_PATH_INVALID || close_code != OS_SUCCESS)",
+  "new": "            if (return_code == OS_FS_ERR_PATH_INVALID || close_code == OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 643,
+  "kind": "operator",
+  "old": "            if (return_code == OS_FS_ERR_PATH_INVALID || close_code != OS_SUCCESS)",
+  "new": "            if (return_code == OS_FS_ERR_PATH_INVALID && close_code != OS_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 645,
+  "kind": "drop_assignment",
+  "old": "                return_code = close_code;",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 650,
+  "kind": "drop_call",
+  "old": "    OS_ObjectIdIteratorDestroy(&iter);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 667,
+  "kind": "drop_assignment",
+  "old": "    return_code = OS_SUCCESS;",
+  "new": "    ;",
+  "nasa": "survived",
+  "unstable": true
+ },
+ {
+  "line": 669,
+  "kind": "drop_call",
+  "old": "    OS_ObjectIdIterateActive(LOCAL_OBJID_TYPE, &iter);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 675,
+  "kind": "operator",
+  "old": "        if (close_code != OS_SUCCESS)",
+  "new": "        if (close_code == OS_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 677,
+  "kind": "drop_assignment",
+  "old": "            return_code = close_code;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 681,
+  "kind": "drop_call",
+  "old": "    OS_ObjectIdIteratorDestroy(&iter);",
+  "new": "    ;",
+  "nasa": "survived"
+ }
+]

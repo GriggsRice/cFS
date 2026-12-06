@@ -2,7 +2,7 @@
  "app": "hs",
  "unit": "hs_app_monitor",
  "candidate": "nasa",
- "started": "2026-12-05 13:40:03",
+ "started": "2026-12-06 03:01:27",
  "built": true,
  "build_errors": "",
  "run": {
@@ -12,8 +12,11 @@
   "passed": 196,
   "failed": 0,
   "summary": true,
-  "fail_lines": ""
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
  },
+ "flaky": false,
  "passes": true,
  "coverage": {
   "lines": 100.0,
@@ -22,8 +25,8 @@
  },
  "mutants": [
   "killed",
-  "survived",
-  "survived",
+  "equivalent",
+  "equivalent",
   "killed",
   "killed",
   "survived",
@@ -32,7 +35,7 @@
   "killed",
   "killed",
   "killed",
-  "survived",
+  "unstable",
   "killed",
   "survived",
   "killed",
@@ -46,8 +49,34 @@
   "killed",
   "killed"
  ],
+ "mutant_reasons": [
+  "check",
+  null,
+  null,
+  "check",
+  "check",
+  null,
+  null,
+  "check",
+  "check",
+  "crash",
+  "crash",
+  null,
+  "check",
+  null,
+  "check",
+  null,
+  "check",
+  "check",
+  "check",
+  "check",
+  null,
+  "check",
+  "check",
+  "check"
+ ],
  "real_bugs": {
   "hs-98d1c1d-hs_app_monitor": "missed"
  },
- "seconds": 6.6
+ "seconds": 4.3
 }

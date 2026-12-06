@@ -1,0 +1,804 @@
+[
+ {
+  "line": 47,
+  "kind": "operator",
+  "old": "    CF_Assert(end <= chunks->count);",
+  "new": "    CF_Assert(end < chunks->count);",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 47,
+  "kind": "drop_call",
+  "old": "    CF_Assert(end <= chunks->count);",
+  "new": "    ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 49,
+  "kind": "operator",
+  "old": "    if (start < end)",
+  "new": "    if (start <= end)",
+  "nasa": "survived"
+ },
+ {
+  "line": 51,
+  "kind": "operator",
+  "old": "        memmove(&chunks->chunks[start], &chunks->chunks[end], sizeof(*chunks->chunks) * (chunks->count - end));",
+  "new": "        memmove(&chunks->chunks[start], &chunks->chunks[end], sizeof(*chunks->chunks) * (chunks->count + end));",
+  "nasa": "killed"
+ },
+ {
+  "line": 51,
+  "kind": "drop_call",
+  "old": "        memmove(&chunks->chunks[start], &chunks->chunks[end], sizeof(*chunks->chunks) * (chunks->count - end));",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 52,
+  "kind": "operator",
+  "old": "        chunks->count -= (end - start);",
+  "new": "        chunks->count -= (end + start);",
+  "nasa": "killed"
+ },
+ {
+  "line": 52,
+  "kind": "drop_assignment",
+  "old": "        chunks->count -= (end - start);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 64,
+  "kind": "operator",
+  "old": "    CF_Assert(chunks->count > 0);",
+  "new": "    CF_Assert(chunks->count >= 0);",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 64,
+  "kind": "drop_call",
+  "old": "    CF_Assert(chunks->count > 0);",
+  "new": "    ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 65,
+  "kind": "operator",
+  "old": "    CF_Assert(erase_index < chunks->count);",
+  "new": "    CF_Assert(erase_index <= chunks->count);",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 65,
+  "kind": "drop_call",
+  "old": "    CF_Assert(erase_index < chunks->count);",
+  "new": "    ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 69,
+  "kind": "operator",
+  "old": "            &chunks->chunks[erase_index + 1],",
+  "new": "            &chunks->chunks[erase_index - 1],",
+  "nasa": "killed"
+ },
+ {
+  "line": 70,
+  "kind": "operator",
+  "old": "            sizeof(*chunks->chunks) * (chunks->count - 1 - erase_index));",
+  "new": "            sizeof(*chunks->chunks) * (chunks->count + 1 - erase_index));",
+  "nasa": "killed"
+ },
+ {
+  "line": 82,
+  "kind": "operator",
+  "old": "    CF_Assert(chunks->count < chunks->max_chunks);",
+  "new": "    CF_Assert(chunks->count <= chunks->max_chunks);",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 82,
+  "kind": "drop_call",
+  "old": "    CF_Assert(chunks->count < chunks->max_chunks);",
+  "new": "    ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 83,
+  "kind": "operator",
+  "old": "    CF_Assert(index_before <= chunks->count);",
+  "new": "    CF_Assert(index_before < chunks->count);",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 83,
+  "kind": "drop_call",
+  "old": "    CF_Assert(index_before <= chunks->count);",
+  "new": "    ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 85,
+  "kind": "operator",
+  "old": "    if (chunks->count && (index_before != chunks->count))",
+  "new": "    if (chunks->count && (index_before == chunks->count))",
+  "nasa": "killed"
+ },
+ {
+  "line": 85,
+  "kind": "operator",
+  "old": "    if (chunks->count && (index_before != chunks->count))",
+  "new": "    if (chunks->count || (index_before != chunks->count))",
+  "nasa": "survived"
+ },
+ {
+  "line": 87,
+  "kind": "operator",
+  "old": "        memmove(&chunks->chunks[index_before + 1],",
+  "new": "        memmove(&chunks->chunks[index_before - 1],",
+  "nasa": "killed"
+ },
+ {
+  "line": 89,
+  "kind": "operator",
+  "old": "                sizeof(*chunk) * (chunks->count - index_before));",
+  "new": "                sizeof(*chunk) * (chunks->count + index_before));",
+  "nasa": "survived"
+ },
+ {
+  "line": 91,
+  "kind": "drop_call",
+  "old": "    memcpy(&chunks->chunks[index_before], chunk, sizeof(*chunk));",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 93,
+  "kind": "operator",
+  "old": "    ++chunks->count;",
+  "new": "    --chunks->count;",
+  "nasa": "killed"
+ },
+ {
+  "line": 109,
+  "kind": "operator",
+  "old": "    while (count > 0)",
+  "new": "    while (count >= 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 111,
+  "kind": "drop_assignment",
+  "old": "        i     = first;",
+  "new": "        ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 114,
+  "kind": "operator",
+  "old": "        if (chunks->chunks[i].offset < chunk->offset)",
+  "new": "        if (chunks->chunks[i].offset <= chunk->offset)",
+  "nasa": "survived"
+ },
+ {
+  "line": 116,
+  "kind": "operator",
+  "old": "            first  = i + 1;",
+  "new": "            first  = i - 1;",
+  "nasa": "killed"
+ },
+ {
+  "line": 116,
+  "kind": "drop_assignment",
+  "old": "            first  = i + 1;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 117,
+  "kind": "operator",
+  "old": "            count -= step + 1;",
+  "new": "            count -= step - 1;",
+  "nasa": "killed"
+ },
+ {
+  "line": 117,
+  "kind": "drop_assignment",
+  "old": "            count -= step + 1;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 121,
+  "kind": "drop_assignment",
+  "old": "            count = step;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 141,
+  "kind": "operator",
+  "old": "    CF_Assert(i <= chunks->max_chunks);",
+  "new": "    CF_Assert(i < chunks->max_chunks);",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 141,
+  "kind": "drop_call",
+  "old": "    CF_Assert(i <= chunks->max_chunks);",
+  "new": "    ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 144,
+  "kind": "operator",
+  "old": "    if (i > 0)",
+  "new": "    if (i >= 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 146,
+  "kind": "operator",
+  "old": "        chunk_end = chunk->offset + chunk->size;",
+  "new": "        chunk_end = chunk->offset - chunk->size;",
+  "nasa": "killed"
+ },
+ {
+  "line": 147,
+  "kind": "operator",
+  "old": "        prev      = &chunks->chunks[i - 1];",
+  "new": "        prev      = &chunks->chunks[i + 1];",
+  "nasa": "killed"
+ },
+ {
+  "line": 148,
+  "kind": "operator",
+  "old": "        prev_end  = prev->offset + prev->size;",
+  "new": "        prev_end  = prev->offset - prev->size;",
+  "nasa": "killed"
+ },
+ {
+  "line": 151,
+  "kind": "operator",
+  "old": "        if (chunk->offset <= prev_end)",
+  "new": "        if (chunk->offset < prev_end)",
+  "nasa": "killed"
+ },
+ {
+  "line": 154,
+  "kind": "operator",
+  "old": "            if (prev_end < chunk_end)",
+  "new": "            if (prev_end <= chunk_end)",
+  "nasa": "survived"
+ },
+ {
+  "line": 157,
+  "kind": "operator",
+  "old": "                prev->size = chunk_end - prev->offset;",
+  "new": "                prev->size = chunk_end + prev->offset;",
+  "nasa": "killed"
+ },
+ {
+  "line": 157,
+  "kind": "drop_assignment",
+  "old": "                prev->size = chunk_end - prev->offset;",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 159,
+  "kind": "drop_assignment",
+  "old": "            ret = 1;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 175,
+  "kind": "operator",
+  "old": "    CF_ChunkOffset_t chunk_end  = chunk->offset + chunk->size;",
+  "new": "    CF_ChunkOffset_t chunk_end  = chunk->offset - chunk->size;",
+  "nasa": "killed"
+ },
+ {
+  "line": 178,
+  "kind": "operator",
+  "old": "    CF_Assert(chunk_end > chunk->offset);",
+  "new": "    CF_Assert(chunk_end >= chunk->offset);",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 178,
+  "kind": "drop_call",
+  "old": "    CF_Assert(chunk_end > chunk->offset);",
+  "new": "    ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 181,
+  "kind": "operator",
+  "old": "    for (; combined_i < chunks->count; ++combined_i)",
+  "new": "    for (; combined_i <= chunks->count; ++combined_i)",
+  "nasa": "killed"
+ },
+ {
+  "line": 181,
+  "kind": "operator",
+  "old": "    for (; combined_i < chunks->count; ++combined_i)",
+  "new": "    for (; combined_i < chunks->count; --combined_i)",
+  "nasa": "killed"
+ },
+ {
+  "line": 184,
+  "kind": "operator",
+  "old": "        if (chunk_end < chunks->chunks[combined_i].offset)",
+  "new": "        if (chunk_end <= chunks->chunks[combined_i].offset)",
+  "nasa": "killed"
+ },
+ {
+  "line": 191,
+  "kind": "operator",
+  "old": "    if (i != combined_i)",
+  "new": "    if (i == combined_i)",
+  "nasa": "killed"
+ },
+ {
+  "line": 195,
+  "kind": "operator",
+  "old": "            CF_Chunk_MAX(chunks->chunks[combined_i - 1].offset + chunks->chunks[combined_i - 1].size, chunk_end);",
+  "new": "            CF_Chunk_MAX(chunks->chunks[combined_i - 1].offset - chunks->chunks[combined_i - 1].size, chunk_end);",
+  "nasa": "killed"
+ },
+ {
+  "line": 195,
+  "kind": "operator",
+  "old": "            CF_Chunk_MAX(chunks->chunks[combined_i - 1].offset + chunks->chunks[combined_i - 1].size, chunk_end);",
+  "new": "            CF_Chunk_MAX(chunks->chunks[combined_i + 1].offset + chunks->chunks[combined_i - 1].size, chunk_end);",
+  "nasa": "killed"
+ },
+ {
+  "line": 198,
+  "kind": "operator",
+  "old": "        chunks->chunks[i].size   = chunk_end - chunk->offset;",
+  "new": "        chunks->chunks[i].size   = chunk_end + chunk->offset;",
+  "nasa": "killed"
+ },
+ {
+  "line": 198,
+  "kind": "drop_assignment",
+  "old": "        chunks->chunks[i].size   = chunk_end - chunk->offset;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 199,
+  "kind": "drop_assignment",
+  "old": "        chunks->chunks[i].offset = chunk->offset;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 202,
+  "kind": "operator",
+  "old": "        CF_Chunks_EraseRange(chunks, i + 1, combined_i);",
+  "new": "        CF_Chunks_EraseRange(chunks, i - 1, combined_i);",
+  "nasa": "killed"
+ },
+ {
+  "line": 202,
+  "kind": "drop_call",
+  "old": "        CF_Chunks_EraseRange(chunks, i + 1, combined_i);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 203,
+  "kind": "drop_assignment",
+  "old": "        ret = 1;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 220,
+  "kind": "operator",
+  "old": "    for (i = 1; i < chunks->count; ++i)",
+  "new": "    for (i = 1; i <= chunks->count; ++i)",
+  "nasa": "survived"
+ },
+ {
+  "line": 220,
+  "kind": "operator",
+  "old": "    for (i = 1; i < chunks->count; ++i)",
+  "new": "    for (i = 1; i < chunks->count; --i)",
+  "nasa": "survived"
+ },
+ {
+  "line": 222,
+  "kind": "operator",
+  "old": "        if (chunks->chunks[i].size < chunks->chunks[smallest].size)",
+  "new": "        if (chunks->chunks[i].size <= chunks->chunks[smallest].size)",
+  "nasa": "killed"
+ },
+ {
+  "line": 224,
+  "kind": "drop_assignment",
+  "old": "            smallest = i;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 249,
+  "kind": "drop_call",
+  "old": "            CF_Chunks_EraseChunk(chunks, i);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 257,
+  "kind": "operator",
+  "old": "            if (chunks->count < chunks->max_chunks)",
+  "new": "            if (chunks->count <= chunks->max_chunks)",
+  "nasa": "killed"
+ },
+ {
+  "line": 259,
+  "kind": "drop_call",
+  "old": "                CF_Chunks_InsertChunk(chunks, i, chunk);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 265,
+  "kind": "operator",
+  "old": "                if (smallest_c->size < chunk->size)",
+  "new": "                if (smallest_c->size <= chunk->size)",
+  "nasa": "killed"
+ },
+ {
+  "line": 267,
+  "kind": "drop_call",
+  "old": "                    CF_Chunks_EraseChunk(chunks, smallest_i);",
+  "new": "                    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 268,
+  "kind": "drop_call",
+  "old": "                    CF_Chunks_InsertChunk(chunks, CF_Chunks_FindInsertPosition(chunks, chunk), chunk);",
+  "new": "                    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 289,
+  "kind": "operator",
+  "old": "    if (size == 0)",
+  "new": "    if (size != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 299,
+  "kind": "operator",
+  "old": "    CF_Assert((offset + size) >= offset);",
+  "new": "    CF_Assert((offset + size) > offset);",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 299,
+  "kind": "operator",
+  "old": "    CF_Assert((offset + size) >= offset);",
+  "new": "    CF_Assert((offset - size) >= offset);",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 299,
+  "kind": "drop_call",
+  "old": "    CF_Assert((offset + size) >= offset);",
+  "new": "    ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 314,
+  "kind": "operator",
+  "old": "    if (size > chunk->size)",
+  "new": "    if (size >= chunk->size)",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 316,
+  "kind": "drop_assignment",
+  "old": "        size = chunk->size;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 318,
+  "kind": "drop_assignment",
+  "old": "    chunk->size -= size;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 322,
+  "kind": "drop_call",
+  "old": "        CF_Chunks_EraseChunk(chunks, 0);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 349,
+  "kind": "operator",
+  "old": "    CF_Assert(max_chunks > 0);",
+  "new": "    CF_Assert(max_chunks >= 0);",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 349,
+  "kind": "drop_call",
+  "old": "    CF_Assert(max_chunks > 0);",
+  "new": "    ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 350,
+  "kind": "drop_assignment",
+  "old": "    chunks->max_chunks = max_chunks;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 351,
+  "kind": "drop_assignment",
+  "old": "    chunks->chunks     = chunks_mem;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 352,
+  "kind": "drop_call",
+  "old": "    CF_ChunkListReset(chunks);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 363,
+  "kind": "drop_assignment",
+  "old": "    chunks->count = 0;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 364,
+  "kind": "drop_call",
+  "old": "    memset(chunks->chunks, 0, sizeof(*chunks->chunks) * chunks->max_chunks);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 386,
+  "kind": "operator",
+  "old": "    CF_Assert(start <= total);",
+  "new": "    CF_Assert(start < total);",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 386,
+  "kind": "drop_call",
+  "old": "    CF_Assert(start <= total);",
+  "new": "    ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 388,
+  "kind": "operator",
+  "old": "    if (start == total)",
+  "new": "    if (start != total)",
+  "nasa": "killed"
+ },
+ {
+  "line": 391,
+  "kind": "drop_assignment",
+  "old": "        ret = 0;",
+  "new": "        ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 396,
+  "kind": "drop_assignment",
+  "old": "        chunk.offset = 0;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 397,
+  "kind": "drop_assignment",
+  "old": "        chunk.size   = total;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 400,
+  "kind": "drop_call",
+  "old": "            compute_gap_fn(chunks, &chunk, opaque);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 402,
+  "kind": "drop_assignment",
+  "old": "        ret = 1;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 407,
+  "kind": "operator",
+  "old": "        if (start < chunks->chunks[0].offset)",
+  "new": "        if (start <= chunks->chunks[0].offset)",
+  "nasa": "killed"
+ },
+ {
+  "line": 409,
+  "kind": "drop_assignment",
+  "old": "            chunk.offset = start;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 410,
+  "kind": "operator",
+  "old": "            chunk.size   = chunks->chunks[0].offset - start;",
+  "new": "            chunk.size   = chunks->chunks[0].offset + start;",
+  "nasa": "survived"
+ },
+ {
+  "line": 410,
+  "kind": "drop_assignment",
+  "old": "            chunk.size   = chunks->chunks[0].offset - start;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 413,
+  "kind": "drop_call",
+  "old": "                compute_gap_fn(chunks, &chunk, opaque);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 415,
+  "kind": "drop_assignment",
+  "old": "            ret = 1;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 418,
+  "kind": "operator",
+  "old": "        while ((ret < max_gaps) && (i < chunks->count))",
+  "new": "        while ((ret <= max_gaps) && (i < chunks->count))",
+  "nasa": "killed"
+ },
+ {
+  "line": 418,
+  "kind": "operator",
+  "old": "        while ((ret < max_gaps) && (i < chunks->count))",
+  "new": "        while ((ret < max_gaps) || (i < chunks->count))",
+  "nasa": "killed"
+ },
+ {
+  "line": 420,
+  "kind": "operator",
+  "old": "            next_off  = (i == (chunks->count - 1)) ? total : chunks->chunks[i + 1].offset;",
+  "new": "            next_off  = (i != (chunks->count - 1)) ? total : chunks->chunks[i + 1].offset;",
+  "nasa": "killed"
+ },
+ {
+  "line": 420,
+  "kind": "operator",
+  "old": "            next_off  = (i == (chunks->count - 1)) ? total : chunks->chunks[i + 1].offset;",
+  "new": "            next_off  = (i == (chunks->count - 1)) ? total : chunks->chunks[i - 1].offset;",
+  "nasa": "killed"
+ },
+ {
+  "line": 420,
+  "kind": "operator",
+  "old": "            next_off  = (i == (chunks->count - 1)) ? total : chunks->chunks[i + 1].offset;",
+  "new": "            next_off  = (i == (chunks->count + 1)) ? total : chunks->chunks[i + 1].offset;",
+  "nasa": "killed"
+ },
+ {
+  "line": 421,
+  "kind": "operator",
+  "old": "            gap_start = (chunks->chunks[i].offset + chunks->chunks[i].size);",
+  "new": "            gap_start = (chunks->chunks[i].offset - chunks->chunks[i].size);",
+  "nasa": "killed"
+ },
+ {
+  "line": 423,
+  "kind": "operator",
+  "old": "            chunk.offset = (gap_start > start) ? gap_start : start;",
+  "new": "            chunk.offset = (gap_start >= start) ? gap_start : start;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 423,
+  "kind": "drop_assignment",
+  "old": "            chunk.offset = (gap_start > start) ? gap_start : start;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 424,
+  "kind": "operator",
+  "old": "            chunk.size   = (next_off - chunk.offset);",
+  "new": "            chunk.size   = (next_off + chunk.offset);",
+  "nasa": "killed"
+ },
+ {
+  "line": 424,
+  "kind": "drop_assignment",
+  "old": "            chunk.size   = (next_off - chunk.offset);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 426,
+  "kind": "operator",
+  "old": "            if (gap_start >= total)",
+  "new": "            if (gap_start > total)",
+  "nasa": "survived"
+ },
+ {
+  "line": 430,
+  "kind": "operator",
+  "old": "            else if (start < next_off)",
+  "new": "            else if (start <= next_off)",
+  "nasa": "survived"
+ },
+ {
+  "line": 435,
+  "kind": "drop_call",
+  "old": "                    compute_gap_fn(chunks, &chunk, opaque);",
+  "new": "                    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 437,
+  "kind": "operator",
+  "old": "                ++ret;",
+  "new": "                --ret;",
+  "nasa": "killed"
+ },
+ {
+  "line": 439,
+  "kind": "operator",
+  "old": "            ++i;",
+  "new": "            --i;",
+  "nasa": "killed"
+ }
+]

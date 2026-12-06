@@ -1,0 +1,26 @@
+{
+ "app": "sc",
+ "unit": "sc_app",
+ "module": "apps/sc",
+ "source": "fsw/src/sc_app.c",
+ "test": "unit-test/sc_app_tests.c",
+ "nasa_tests": "nasa_tests_e488b494.c",
+ "versions": [
+  {
+   "id": "v00",
+   "sha": "e488b4946f7b486986c29fca00ca9f4d2efe5365",
+   "date": "2026-06-10",
+   "subject": "Fix #162, change RTS IDs to correct pattern",
+   "test_changed": true,
+   "file": "e488b494.c"
+  },
+  {
+   "id": "v01",
+   "sha": "cd0fe54b31915ecd86c1ab46185ce1244a2f00e6",
+   "date": "2026-08-11",
+   "subject": "Fix #155, Add check for CFE_SB_NO_MESSAGE",
+   "test_changed": true,
+   "file": "cd0fe54b.c"
+  }
+ ]
+}

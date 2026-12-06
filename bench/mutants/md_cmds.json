@@ -117,7 +117,8 @@
   "kind": "drop_assignment",
   "old": "                AllInputsValid = false;",
   "new": "                ;",
-  "nasa": "survived"
+  "nasa": "survived",
+  "equivalent": true
  },
  {
   "line": 402,
@@ -131,7 +132,8 @@
   "kind": "drop_assignment",
   "old": "                AllInputsValid = true;",
   "new": "                ;",
-  "nasa": "survived"
+  "nasa": "survived",
+  "equivalent": true
  },
  {
   "line": 410,

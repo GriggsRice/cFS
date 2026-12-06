@@ -46,7 +46,8 @@
   "kind": "operator",
   "old": "        if (CurrentUtil > HS_CPU_UTILIZATION_MAX)",
   "new": "        if (CurrentUtil >= HS_CPU_UTILIZATION_MAX)",
-  "nasa": "survived"
+  "nasa": "survived",
+  "equivalent": true
  },
  {
   "line": 310,

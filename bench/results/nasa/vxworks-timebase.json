@@ -2,7 +2,7 @@
  "app": "osal",
  "unit": "vxworks-timebase",
  "candidate": "nasa",
- "started": "2026-12-05 15:46:16",
+ "started": "2026-12-06 03:02:40",
  "built": true,
  "build_errors": "",
  "run": {
@@ -12,8 +12,11 @@
   "passed": 30,
   "failed": 0,
   "summary": true,
-  "fail_lines": ""
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
  },
+ "flaky": false,
  "passes": true,
  "coverage": {
   "lines": 100.0,
@@ -27,7 +30,7 @@
   "killed",
   "killed",
   "killed",
-  "survived",
+  "unstable",
   "killed",
   "survived",
   "killed",
@@ -38,21 +41,55 @@
   "survived",
   "killed",
   "survived",
-  "survived",
+  "unstable",
   "survived",
   "survived",
   "killed",
   "survived",
+  "unstable",
   "killed",
-  "killed",
-  "killed",
+  "unstable",
   "killed",
   "survived",
   "survived"
  ],
+ "mutant_reasons": [
+  null,
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  null,
+  "check",
+  null,
+  "check",
+  null,
+  null,
+  "check",
+  null,
+  null,
+  "check",
+  null,
+  null,
+  null,
+  null,
+  "check",
+  null,
+  null,
+  "check",
+  null,
+  "check",
+  null,
+  null
+ ],
+ "real_bug_evidence": {
+  "osal-c8b9301": "[ FAIL] 02.009 coveragetest-timebase.c:179 - timer successfully registered, no signal\n[ FAIL] 04.001 coveragetest-timebase.c:240 - OS_TimeBaseSet_Impl(&token, 1, 1) (-28) == OS_SUCCESS (0)",
+  "osal-bb2f5a2": "[ FAIL] 03.003 coveragetest-timebase.c:211 - OS_TimeBaseSet_Impl(&token, 1111111, 2222222) (0) == OS_ERROR (-1)"
+ },
  "real_bugs": {
   "osal-c8b9301": "caught",
   "osal-bb2f5a2": "caught"
  },
- "seconds": 41.1
+ "seconds": 5.5
 }

@@ -2,7 +2,7 @@
  "app": "osal",
  "unit": "shared-filesys",
  "candidate": "nasa",
- "started": "2026-12-05 15:45:09",
+ "started": "2026-12-06 03:02:04",
  "built": true,
  "build_errors": "",
  "run": {
@@ -12,8 +12,11 @@
   "passed": 96,
   "failed": 0,
   "summary": true,
-  "fail_lines": ""
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
  },
+ "flaky": false,
  "passes": true,
  "coverage": {
   "lines": 100.0,
@@ -47,8 +50,38 @@
   "survived",
   "killed"
  ],
+ "mutant_reasons": [
+  "check",
+  "crash",
+  null,
+  null,
+  "check",
+  null,
+  null,
+  "crash",
+  null,
+  null,
+  "check",
+  "check",
+  "check",
+  null,
+  "crash",
+  null,
+  "check",
+  "check",
+  null,
+  "check",
+  "check",
+  null,
+  "check",
+  null,
+  "check"
+ ],
+ "real_bug_evidence": {
+  "osal-6b59b35": "[ FAIL] 02.004 coveragetest-filesys.c:59 - OS_FileSysAddFixedMap(NULL, \"/phys\", \"/virt\") (0) == OS_INVALID_POINTER (-2)"
+ },
  "real_bugs": {
   "osal-6b59b35": "caught"
  },
- "seconds": 7.7
+ "seconds": 5.2
 }

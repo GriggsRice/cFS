@@ -1,0 +1,759 @@
+[
+ {
+  "line": 64,
+  "kind": "operator",
+  "old": "        if (SC_OperData.AtsCtrlBlckAddr->AtpState == SC_Status_IDLE)",
+  "new": "        if (SC_OperData.AtsCtrlBlckAddr->AtpState != SC_Status_IDLE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 67,
+  "kind": "operator",
+  "old": "            if (AtsInfoPtr->NumberOfCommands > 0)",
+  "new": "            if (AtsInfoPtr->NumberOfCommands >= 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 73,
+  "kind": "drop_assignment",
+  "old": "                    SC_OperData.AtsCtrlBlckAddr->AtpState = SC_Status_EXECUTING;",
+  "new": "                    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 76,
+  "kind": "operator",
+  "old": "                    SC_OperData.HkPacket.Payload.CmdCtr++;",
+  "new": "                    SC_OperData.HkPacket.Payload.CmdCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 88,
+  "kind": "operator",
+  "old": "                    SC_OperData.HkPacket.Payload.CmdErrCtr++;",
+  "new": "                    SC_OperData.HkPacket.Payload.CmdErrCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 101,
+  "kind": "operator",
+  "old": "                SC_OperData.HkPacket.Payload.CmdErrCtr++;",
+  "new": "                SC_OperData.HkPacket.Payload.CmdErrCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 112,
+  "kind": "operator",
+  "old": "            SC_OperData.HkPacket.Payload.CmdErrCtr++;",
+  "new": "            SC_OperData.HkPacket.Payload.CmdErrCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 125,
+  "kind": "operator",
+  "old": "        SC_OperData.HkPacket.Payload.CmdErrCtr++;",
+  "new": "        SC_OperData.HkPacket.Payload.CmdErrCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 146,
+  "kind": "drop_assignment",
+  "old": "        Result = CFE_SUCCESS;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 149,
+  "kind": "operator",
+  "old": "    if (Result == CFE_SUCCESS)",
+  "new": "    if (Result != CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 158,
+  "kind": "drop_call",
+  "old": "        CFE_EVS_SendEvent(SC_STOPATS_NO_ATS_INF_EID, CFE_EVS_EventType_INFORMATION, \"There is no ATS running to stop\");",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 162,
+  "kind": "drop_call",
+  "old": "    SC_KillAts();",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 165,
+  "kind": "operator",
+  "old": "    SC_OperData.AtsCtrlBlckAddr->SwitchPendFlag = false;",
+  "new": "    SC_OperData.AtsCtrlBlckAddr->SwitchPendFlag = true;",
+  "nasa": "survived"
+ },
+ {
+  "line": 165,
+  "kind": "drop_assignment",
+  "old": "    SC_OperData.AtsCtrlBlckAddr->SwitchPendFlag = false;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 167,
+  "kind": "operator",
+  "old": "    SC_OperData.HkPacket.Payload.CmdCtr++;",
+  "new": "    SC_OperData.HkPacket.Payload.CmdCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 197,
+  "kind": "operator",
+  "old": "        return false;",
+  "new": "        return true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 208,
+  "kind": "drop_assignment",
+  "old": "    TimeIndex = SC_SEQUENCE_IDX_FIRST; /* pointer into the time index table */",
+  "new": "    ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 209,
+  "kind": "drop_assignment",
+  "old": "    CmdIndex  = SC_COMMAND_IDX_C(0);   /* updated in loop */",
+  "new": "    ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 214,
+  "kind": "drop_assignment",
+  "old": "        CmdIndex = SC_CommandNumToIndex(SC_GetAtsCommandNumAtSeq(AtsIndex, TimeIndex)->CmdNum);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 217,
+  "kind": "drop_call",
+  "old": "            SC_IDX_INCREMENT(TimeIndex);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 235,
+  "kind": "operator",
+  "old": "            CmdsSkipped++;",
+  "new": "            CmdsSkipped--;",
+  "nasa": "survived"
+ },
+ {
+  "line": 236,
+  "kind": "drop_call",
+  "old": "            SC_IDX_INCREMENT(TimeIndex);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 255,
+  "kind": "drop_call",
+  "old": "        SC_KillAts();",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 257,
+  "kind": "operator",
+  "old": "        ReturnCode = false;",
+  "new": "        ReturnCode = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 257,
+  "kind": "drop_assignment",
+  "old": "        ReturnCode = false;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 266,
+  "kind": "drop_assignment",
+  "old": "        SC_OperData.AtsCtrlBlckAddr->CurrAtsNum   = SC_AtsIndexToNum(AtsIndex);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 267,
+  "kind": "drop_assignment",
+  "old": "        SC_OperData.AtsCtrlBlckAddr->CmdNumber    = SC_CommandIndexToNum(CmdIndex);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 268,
+  "kind": "drop_assignment",
+  "old": "        SC_OperData.AtsCtrlBlckAddr->TimeIndexPtr = TimeIndex;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 278,
+  "kind": "drop_assignment",
+  "old": "        SC_AppData.NextCmdTime[SC_Process_ATP] = ListCmdTime;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 280,
+  "kind": "operator",
+  "old": "        ReturnCode = true;",
+  "new": "        ReturnCode = false;",
+  "nasa": "killed"
+ },
+ {
+  "line": 280,
+  "kind": "drop_assignment",
+  "old": "        ReturnCode = true;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 301,
+  "kind": "operator",
+  "old": "    if (SC_AtsIndexIsValid(AtsIndex) && SC_OperData.AtsCtrlBlckAddr->AtpState != SC_Status_IDLE)",
+  "new": "    if (SC_AtsIndexIsValid(AtsIndex) && SC_OperData.AtsCtrlBlckAddr->AtpState == SC_Status_IDLE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 301,
+  "kind": "operator",
+  "old": "    if (SC_AtsIndexIsValid(AtsIndex) && SC_OperData.AtsCtrlBlckAddr->AtpState != SC_Status_IDLE)",
+  "new": "    if (SC_AtsIndexIsValid(AtsIndex) || SC_OperData.AtsCtrlBlckAddr->AtpState != SC_Status_IDLE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 306,
+  "kind": "operator",
+  "old": "        AtsInfoPtr->AtsUseCtr++;",
+  "new": "        AtsInfoPtr->AtsUseCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 311,
+  "kind": "drop_assignment",
+  "old": "    SC_OperData.AtsCtrlBlckAddr->AtpState = SC_Status_IDLE;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 314,
+  "kind": "drop_assignment",
+  "old": "    SC_AppData.NextCmdTime[SC_Process_ATP] = SC_MAX_TIME;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 329,
+  "kind": "operator",
+  "old": "        && SC_OperData.AtsCtrlBlckAddr->AtpState == SC_Status_EXECUTING)",
+  "new": "        && SC_OperData.AtsCtrlBlckAddr->AtpState != SC_Status_EXECUTING)",
+  "nasa": "killed"
+ },
+ {
+  "line": 329,
+  "kind": "operator",
+  "old": "        && SC_OperData.AtsCtrlBlckAddr->AtpState == SC_Status_EXECUTING)",
+  "new": "        || SC_OperData.AtsCtrlBlckAddr->AtpState == SC_Status_EXECUTING)",
+  "nasa": "killed"
+ },
+ {
+  "line": 336,
+  "kind": "operator",
+  "old": "        if (AtsInfoPtr->NumberOfCommands > 0)",
+  "new": "        if (AtsInfoPtr->NumberOfCommands >= 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 339,
+  "kind": "operator",
+  "old": "            SC_OperData.AtsCtrlBlckAddr->SwitchPendFlag = true;",
+  "new": "            SC_OperData.AtsCtrlBlckAddr->SwitchPendFlag = false;",
+  "nasa": "killed"
+ },
+ {
+  "line": 339,
+  "kind": "drop_assignment",
+  "old": "            SC_OperData.AtsCtrlBlckAddr->SwitchPendFlag = true;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 342,
+  "kind": "operator",
+  "old": "            SC_OperData.HkPacket.Payload.CmdCtr++;",
+  "new": "            SC_OperData.HkPacket.Payload.CmdCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 344,
+  "kind": "drop_call",
+  "old": "            CFE_EVS_SendEvent(SC_SWITCH_ATS_CMD_INF_EID, CFE_EVS_EventType_INFORMATION, \"Switch ATS is Pending\");",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 354,
+  "kind": "operator",
+  "old": "            SC_OperData.HkPacket.Payload.CmdErrCtr++;",
+  "new": "            SC_OperData.HkPacket.Payload.CmdErrCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 356,
+  "kind": "operator",
+  "old": "            SC_OperData.AtsCtrlBlckAddr->SwitchPendFlag = false;",
+  "new": "            SC_OperData.AtsCtrlBlckAddr->SwitchPendFlag = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 356,
+  "kind": "drop_assignment",
+  "old": "            SC_OperData.AtsCtrlBlckAddr->SwitchPendFlag = false;",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 363,
+  "kind": "drop_call",
+  "old": "        CFE_EVS_SendEvent(SC_SWITCH_ATS_CMD_IDLE_ERR_EID, CFE_EVS_EventType_ERROR, \"Switch ATS Rejected: ATP is idle\");",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 366,
+  "kind": "operator",
+  "old": "        SC_OperData.HkPacket.Payload.CmdErrCtr++;",
+  "new": "        SC_OperData.HkPacket.Payload.CmdErrCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 368,
+  "kind": "operator",
+  "old": "        SC_OperData.AtsCtrlBlckAddr->SwitchPendFlag = false;",
+  "new": "        SC_OperData.AtsCtrlBlckAddr->SwitchPendFlag = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 368,
+  "kind": "drop_assignment",
+  "old": "        SC_OperData.AtsCtrlBlckAddr->SwitchPendFlag = false;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 393,
+  "kind": "operator",
+  "old": "        if (SC_OperData.AtsCtrlBlckAddr->AtpState == SC_Status_EXECUTING)",
+  "new": "        if (SC_OperData.AtsCtrlBlckAddr->AtpState != SC_Status_EXECUTING)",
+  "nasa": "killed"
+ },
+ {
+  "line": 401,
+  "kind": "operator",
+  "old": "            if (AtsInfoPtr->NumberOfCommands > 0)",
+  "new": "            if (AtsInfoPtr->NumberOfCommands >= 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 404,
+  "kind": "drop_call",
+  "old": "                SC_KillAts();",
+  "new": "                ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 414,
+  "kind": "drop_assignment",
+  "old": "                    SC_OperData.AtsCtrlBlckAddr->AtpState = SC_Status_EXECUTING;",
+  "new": "                    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 443,
+  "kind": "operator",
+  "old": "        SC_OperData.AtsCtrlBlckAddr->SwitchPendFlag = false;",
+  "new": "        SC_OperData.AtsCtrlBlckAddr->SwitchPendFlag = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 443,
+  "kind": "drop_assignment",
+  "old": "        SC_OperData.AtsCtrlBlckAddr->SwitchPendFlag = false;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 469,
+  "kind": "operator",
+  "old": "    if (AtsInfoPtr->NumberOfCommands > 0)",
+  "new": "    if (AtsInfoPtr->NumberOfCommands >= 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 474,
+  "kind": "drop_call",
+  "old": "        SC_KillAts();",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 481,
+  "kind": "drop_assignment",
+  "old": "            SC_OperData.AtsCtrlBlckAddr->AtpState = SC_Status_STARTING;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 492,
+  "kind": "operator",
+  "old": "            SC_OperData.HkPacket.Payload.CmdCtr++;",
+  "new": "            SC_OperData.HkPacket.Payload.CmdCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 493,
+  "kind": "operator",
+  "old": "            ReturnCode = true;",
+  "new": "            ReturnCode = false;",
+  "nasa": "killed"
+ },
+ {
+  "line": 493,
+  "kind": "drop_assignment",
+  "old": "            ReturnCode = true;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 501,
+  "kind": "operator",
+  "old": "            SC_OperData.HkPacket.Payload.CmdErrCtr++;",
+  "new": "            SC_OperData.HkPacket.Payload.CmdErrCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 502,
+  "kind": "operator",
+  "old": "            ReturnCode = false;",
+  "new": "            ReturnCode = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 502,
+  "kind": "drop_assignment",
+  "old": "            ReturnCode = false;",
+  "new": "            ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 514,
+  "kind": "operator",
+  "old": "        SC_OperData.HkPacket.Payload.CmdErrCtr++;",
+  "new": "        SC_OperData.HkPacket.Payload.CmdErrCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 515,
+  "kind": "operator",
+  "old": "        ReturnCode = false;",
+  "new": "        ReturnCode = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 515,
+  "kind": "drop_assignment",
+  "old": "        ReturnCode = false;",
+  "new": "        ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 520,
+  "kind": "operator",
+  "old": "    SC_OperData.AtsCtrlBlckAddr->SwitchPendFlag = false;",
+  "new": "    SC_OperData.AtsCtrlBlckAddr->SwitchPendFlag = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 520,
+  "kind": "drop_assignment",
+  "old": "    SC_OperData.AtsCtrlBlckAddr->SwitchPendFlag = false;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 545,
+  "kind": "operator",
+  "old": "    if (SC_OperData.AtsCtrlBlckAddr->AtpState == SC_Status_EXECUTING)",
+  "new": "    if (SC_OperData.AtsCtrlBlckAddr->AtpState != SC_Status_EXECUTING)",
+  "nasa": "killed"
+ },
+ {
+  "line": 556,
+  "kind": "drop_assignment",
+  "old": "        TimeIndex  = SC_SEQUENCE_IDX_FIRST;",
+  "new": "        ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 557,
+  "kind": "drop_assignment",
+  "old": "        CmdIndex   = SC_COMMAND_IDX_C(0); /* updated in loop */",
+  "new": "        ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 558,
+  "kind": "drop_assignment",
+  "old": "        NumSkipped = 0;",
+  "new": "        ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 563,
+  "kind": "drop_assignment",
+  "old": "            CmdIndex = SC_CommandNumToIndex(SC_GetAtsCommandNumAtSeq(AtsIndex, TimeIndex)->CmdNum);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 566,
+  "kind": "drop_call",
+  "old": "                SC_IDX_INCREMENT(TimeIndex);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 589,
+  "kind": "operator",
+  "old": "                if (StatusEntryPtr->Status == SC_Status_LOADED)",
+  "new": "                if (StatusEntryPtr->Status != SC_Status_LOADED)",
+  "nasa": "killed"
+ },
+ {
+  "line": 591,
+  "kind": "drop_assignment",
+  "old": "                    StatusEntryPtr->Status = SC_Status_SKIPPED;",
+  "new": "                    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 592,
+  "kind": "operator",
+  "old": "                    NumSkipped++;",
+  "new": "                    NumSkipped--;",
+  "nasa": "survived"
+ },
+ {
+  "line": 595,
+  "kind": "drop_call",
+  "old": "                SC_IDX_INCREMENT(TimeIndex);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 617,
+  "kind": "operator",
+  "old": "            SC_OperData.HkPacket.Payload.CmdErrCtr++;",
+  "new": "            SC_OperData.HkPacket.Payload.CmdErrCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 620,
+  "kind": "drop_call",
+  "old": "            SC_KillAts();",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 628,
+  "kind": "drop_assignment",
+  "old": "            SC_OperData.AtsCtrlBlckAddr->CmdNumber    = SC_CommandIndexToNum(CmdIndex);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 629,
+  "kind": "drop_assignment",
+  "old": "            SC_OperData.AtsCtrlBlckAddr->TimeIndexPtr = TimeIndex;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 634,
+  "kind": "drop_assignment",
+  "old": "            SC_AppData.NextCmdTime[SC_Process_ATP] = ListCmdTime;",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 636,
+  "kind": "operator",
+  "old": "            SC_OperData.HkPacket.Payload.CmdCtr++;",
+  "new": "            SC_OperData.HkPacket.Payload.CmdCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 639,
+  "kind": "drop_assignment",
+  "old": "            NewTime.Seconds    = ListCmdTime;",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 640,
+  "kind": "drop_assignment",
+  "old": "            NewTime.Subseconds = 0;",
+  "new": "            ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 648,
+  "kind": "operator",
+  "old": "            if (NumSkipped > 0)",
+  "new": "            if (NumSkipped >= 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 663,
+  "kind": "drop_call",
+  "old": "        CFE_EVS_SendEvent(SC_JUMPATS_CMD_NOT_ACT_ERR_EID, CFE_EVS_EventType_ERROR, \"ATS Jump Failed: No active ATS\");",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 664,
+  "kind": "operator",
+  "old": "        SC_OperData.HkPacket.Payload.CmdErrCtr++;",
+  "new": "        SC_OperData.HkPacket.Payload.CmdErrCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 682,
+  "kind": "operator",
+  "old": "    if (State != SC_AtsCont_TRUE && State != SC_AtsCont_FALSE)",
+  "new": "    if (State == SC_AtsCont_TRUE && State != SC_AtsCont_FALSE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 682,
+  "kind": "operator",
+  "old": "    if (State != SC_AtsCont_TRUE && State != SC_AtsCont_FALSE)",
+  "new": "    if (State != SC_AtsCont_TRUE || State != SC_AtsCont_FALSE)",
+  "nasa": "killed"
+ },
+ {
+  "line": 684,
+  "kind": "operator",
+  "old": "        SC_OperData.HkPacket.Payload.CmdErrCtr++;",
+  "new": "        SC_OperData.HkPacket.Payload.CmdErrCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 693,
+  "kind": "drop_assignment",
+  "old": "        SC_OperData.HkPacket.Payload.ContinueAtsOnFailureFlag = State;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 695,
+  "kind": "operator",
+  "old": "        SC_OperData.HkPacket.Payload.CmdCtr++;",
+  "new": "        SC_OperData.HkPacket.Payload.CmdCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 719,
+  "kind": "operator",
+  "old": "        SC_OperData.HkPacket.Payload.CmdErrCtr++;",
+  "new": "        SC_OperData.HkPacket.Payload.CmdErrCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 733,
+  "kind": "operator",
+  "old": "    if (AtsInfoPtr->NumberOfCommands == 0)",
+  "new": "    if (AtsInfoPtr->NumberOfCommands != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 736,
+  "kind": "operator",
+  "old": "        SC_OperData.HkPacket.Payload.CmdErrCtr++;",
+  "new": "        SC_OperData.HkPacket.Payload.CmdErrCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 743,
+  "kind": "operator",
+  "old": "    else if (SC_OperData.HkPacket.Payload.AppendEntryCount == 0)",
+  "new": "    else if (SC_OperData.HkPacket.Payload.AppendEntryCount != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 746,
+  "kind": "operator",
+  "old": "        SC_OperData.HkPacket.Payload.CmdErrCtr++;",
+  "new": "        SC_OperData.HkPacket.Payload.CmdErrCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 753,
+  "kind": "operator",
+  "old": "    else if ((AtsInfoPtr->AtsSize + SC_AppData.AppendWordCount) > SC_ATS_BUFF_SIZE32)",
+  "new": "    else if ((AtsInfoPtr->AtsSize + SC_AppData.AppendWordCount) >= SC_ATS_BUFF_SIZE32)",
+  "nasa": "survived"
+ },
+ {
+  "line": 753,
+  "kind": "operator",
+  "old": "    else if ((AtsInfoPtr->AtsSize + SC_AppData.AppendWordCount) > SC_ATS_BUFF_SIZE32)",
+  "new": "    else if ((AtsInfoPtr->AtsSize - SC_AppData.AppendWordCount) > SC_ATS_BUFF_SIZE32)",
+  "nasa": "killed"
+ },
+ {
+  "line": 756,
+  "kind": "operator",
+  "old": "        SC_OperData.HkPacket.Payload.CmdErrCtr++;",
+  "new": "        SC_OperData.HkPacket.Payload.CmdErrCtr--;",
+  "nasa": "killed"
+ },
+ {
+  "line": 769,
+  "kind": "drop_assignment",
+  "old": "        SC_OperData.HkPacket.Payload.AppendCmdArg = Cmd->Payload.AtsNum;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 772,
+  "kind": "drop_call",
+  "old": "        SC_ProcessAppend(AtsIndex);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 775,
+  "kind": "operator",
+  "old": "        SC_OperData.HkPacket.Payload.CmdCtr++;",
+  "new": "        SC_OperData.HkPacket.Payload.CmdCtr--;",
+  "nasa": "killed"
+ }
+]

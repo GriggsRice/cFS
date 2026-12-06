@@ -2,7 +2,7 @@
  "app": "hk",
  "unit": "hk_app",
  "candidate": "nasa",
- "started": "2026-12-05 07:58:20",
+ "started": "2026-12-06 02:59:46",
  "built": true,
  "build_errors": "",
  "run": {
@@ -12,8 +12,11 @@
   "passed": 99,
   "failed": 0,
   "summary": true,
-  "fail_lines": ""
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
  },
+ "flaky": false,
  "passes": true,
  "coverage": {
   "lines": 100.0,
@@ -50,5 +53,35 @@
   "killed",
   "killed"
  ],
- "seconds": 4.9
+ "mutant_reasons": [
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  null,
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  null,
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check"
+ ],
+ "seconds": 4.7
 }

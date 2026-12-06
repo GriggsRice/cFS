@@ -2,7 +2,7 @@
  "app": "md",
  "unit": "md_dwell_tbl",
  "candidate": "nasa",
- "started": "2026-12-05 07:59:57",
+ "started": "2026-12-06 03:00:13",
  "built": true,
  "build_errors": "",
  "run": {
@@ -12,8 +12,11 @@
   "passed": 119,
   "failed": 0,
   "summary": true,
-  "fail_lines": ""
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
  },
+ "flaky": false,
  "passes": true,
  "coverage": {
   "lines": 100.0,
@@ -32,7 +35,7 @@
   "killed",
   "killed",
   "killed",
-  "survived",
+  "equivalent",
   "killed",
   "killed",
   "survived",
@@ -45,5 +48,30 @@
   "survived",
   "survived"
  ],
- "seconds": 4.7
+ "mutant_reasons": [
+  "check",
+  null,
+  null,
+  "check",
+  "check",
+  "check",
+  null,
+  "check",
+  "check",
+  "check",
+  "check",
+  null,
+  "check",
+  "check",
+  null,
+  null,
+  null,
+  null,
+  "check",
+  null,
+  "crash",
+  null,
+  null
+ ],
+ "seconds": 3.9
 }

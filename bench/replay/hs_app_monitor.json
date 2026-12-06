@@ -1,0 +1,26 @@
+{
+ "app": "hs",
+ "unit": "hs_app_monitor",
+ "module": "apps/hs",
+ "source": "fsw/src/hs_app_monitor.c",
+ "test": "unit-test/hs_app_monitor_tests.c",
+ "nasa_tests": "nasa_tests_5807e2e2.c",
+ "versions": [
+  {
+   "id": "v00",
+   "sha": "5807e2e2e06e61b5fd2843b91d3bb6741532e7ca",
+   "date": "2026-09-15",
+   "subject": "Fix #151, refactor HS to reduce complexity; Fix #151, feedback from review",
+   "test_changed": true,
+   "file": "5807e2e2.c"
+  },
+  {
+   "id": "v01",
+   "sha": "1500e1f9d608fd63171dd5cfd67dc5510891505a",
+   "date": "2026-10-29",
+   "subject": "Fix nasa#169, Remove assignments that are never used",
+   "test_changed": false,
+   "file": "1500e1f9.c"
+  }
+ ]
+}

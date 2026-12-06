@@ -2,7 +2,7 @@
  "app": "osal",
  "unit": "shared-dir",
  "candidate": "nasa",
- "started": "2026-12-05 15:44:34",
+ "started": "2026-12-06 03:01:49",
  "built": true,
  "build_errors": "",
  "run": {
@@ -12,8 +12,11 @@
   "passed": 17,
   "failed": 0,
   "summary": true,
-  "fail_lines": ""
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
  },
+ "flaky": false,
  "passes": true,
  "coverage": {
   "lines": 100.0,
@@ -42,8 +45,30 @@
   "killed",
   "survived"
  ],
+ "mutant_reasons": [
+  null,
+  "check",
+  null,
+  "check",
+  "check",
+  "crash",
+  "crash",
+  null,
+  "check",
+  "check",
+  null,
+  null,
+  "check",
+  "check",
+  null,
+  null,
+  "check",
+  null,
+  "check",
+  null
+ ],
  "real_bugs": {
   "osal-9e85ba9": "missed"
  },
- "seconds": 6.2
+ "seconds": 4.0
 }

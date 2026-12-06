@@ -2,7 +2,7 @@
  "app": "osal",
  "unit": "shared-sockets",
  "candidate": "nasa",
- "started": "2026-12-05 15:45:33",
+ "started": "2026-12-06 03:02:20",
  "built": true,
  "build_errors": "",
  "run": {
@@ -12,8 +12,11 @@
   "passed": 117,
   "failed": 0,
   "summary": true,
-  "fail_lines": ""
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
  },
+ "flaky": false,
  "passes": true,
  "coverage": {
   "lines": 100.0,
@@ -46,9 +49,39 @@
   "killed",
   "survived"
  ],
+ "mutant_reasons": [
+  null,
+  null,
+  "check",
+  "crash",
+  "check",
+  "check",
+  "check",
+  null,
+  null,
+  null,
+  null,
+  "check",
+  "check",
+  "check",
+  "crash",
+  "check",
+  "check",
+  "check",
+  null,
+  "check",
+  "check",
+  null,
+  "check",
+  null
+ ],
+ "real_bug_evidence": {
+  "osal-479c021": "[ FAIL] 07.007 coveragetest-sockets.c:285 - OS_SocketAccept(UT_OBJID_1, &connsock_id, &Addr, 0) (-36) == OS_ERROR (-1)",
+  "osal-847a6d2": "[ FAIL] 10.003 coveragetest-sockets.c:486 - OS_SocketSendTo(UT_OBJID_1, &Buf, sizeof(Buf), NULL) (0) == OS_INVALID_POINTER (-2)"
+ },
  "real_bugs": {
   "osal-479c021": "caught",
   "osal-847a6d2": "caught"
  },
- "seconds": 7.9
+ "seconds": 5.2
 }

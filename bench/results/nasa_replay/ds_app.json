@@ -1,0 +1,40 @@
+{
+ "app": "ds",
+ "unit": "ds_app",
+ "candidate": "/bench/replay/ds_app/nasa_tests_6e980776.c",
+ "started": "2026-12-06 02:57:55",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 69,
+  "passed": 69,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
+ },
+ "flaky": false,
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 100.0,
+  "branches_executed": 100.0
+ },
+ "versions": [
+  {
+   "id": "v01",
+   "built": true,
+   "status": "check",
+   "total": 69,
+   "failed": 1,
+   "fail_ids": [
+    "ds_app_tests.c:140"
+   ],
+   "evidence": "[ FAIL] 04.002 ds_app_tests.c:140 - CallCount: CFE_EVS_SendEvent() (1) == 2 (2)"
+  }
+ ],
+ "seconds": 0.5
+}

@@ -1,0 +1,38 @@
+{
+ "app": "hs",
+ "unit": "hs_event_monitor",
+ "candidate": "/bench/replay/hs_event_monitor/nasa_tests_5807e2e2.c",
+ "started": "2026-12-06 02:57:58",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 142,
+  "passed": 142,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
+ },
+ "flaky": false,
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 100.0,
+  "branches_executed": 100.0
+ },
+ "versions": [
+  {
+   "id": "v01",
+   "built": true,
+   "status": "ok",
+   "total": 142,
+   "failed": 0,
+   "fail_ids": [],
+   "evidence": ""
+  }
+ ],
+ "seconds": 0.6
+}

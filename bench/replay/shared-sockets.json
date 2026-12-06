@@ -1,0 +1,42 @@
+{
+ "app": "osal",
+ "unit": "shared-sockets",
+ "module": "osal",
+ "source": "src/os/shared/src/osapi-sockets.c",
+ "test": "src/unit-test-coverage/shared/src/coveragetest-sockets.c",
+ "nasa_tests": "nasa_tests_269a5225.c",
+ "versions": [
+  {
+   "id": "v00",
+   "sha": "269a5225a52527d6134ecd547e61813f7732df10",
+   "date": "2024-07-02",
+   "subject": "Fix #1455, High-resolution timed ops",
+   "test_changed": false,
+   "file": "269a5225.c"
+  },
+  {
+   "id": "v01",
+   "sha": "24c864161a7ab2d6ffbd1e0bc2f75df5f1c43057",
+   "date": "2026-01-22",
+   "subject": "NASA Docket No. GSC-19,200-1, and identified as \"cFS Draco\"",
+   "test_changed": true,
+   "file": "24c86416.c"
+  },
+  {
+   "id": "v02",
+   "sha": "7e91f95ebd9d323c41f8498a0894a343be27d093",
+   "date": "2026-04-07",
+   "subject": "Whitespace and formatting changes (applied via clang-format)",
+   "test_changed": true,
+   "file": "7e91f95e.c"
+  },
+  {
+   "id": "v03",
+   "sha": "2a96a4fff5b3a3252cb33e95862a02667e509e24",
+   "date": "2026-10-29",
+   "subject": "Fix nasa#1601, Remove assignments that are never used",
+   "test_changed": false,
+   "file": "2a96a4ff.c"
+  }
+ ]
+}

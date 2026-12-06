@@ -1,0 +1,57 @@
+{
+ "app": "hk",
+ "unit": "hk_cmds",
+ "candidate": "/bench/results/qwen4/hk_cmds/attempt3.c",
+ "started": "2026-12-06 03:08:46",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 74,
+  "passed": 74,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
+ },
+ "flaky": false,
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 100.0,
+  "branches_executed": 100.0
+ },
+ "mutants": [
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "survived",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed",
+  "killed"
+ ],
+ "mutant_reasons": [
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  null,
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check"
+ ],
+ "seconds": 2.4
+}

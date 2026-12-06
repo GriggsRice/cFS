@@ -1,0 +1,1155 @@
+[
+ {
+  "line": 61,
+  "kind": "operator",
+  "old": "    return (State->CurrOffset >= State->TotalSize);",
+  "new": "    return (State->CurrOffset > State->TotalSize);",
+  "nasa": "killed"
+ },
+ {
+  "line": 74,
+  "kind": "operator",
+  "old": "    if (State->CurrOffset >= State->TotalSize)",
+  "new": "    if (State->CurrOffset > State->TotalSize)",
+  "nasa": "killed"
+ },
+ {
+  "line": 77,
+  "kind": "drop_assignment",
+  "old": "        State->CurrOffset   = 0;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 78,
+  "kind": "drop_assignment",
+  "old": "        State->ResultBuffer = 0;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 81,
+  "kind": "operator",
+  "old": "    NumBytesThisCycle = State->TotalSize - State->CurrOffset;",
+  "new": "    NumBytesThisCycle = State->TotalSize + State->CurrOffset;",
+  "nasa": "killed"
+ },
+ {
+  "line": 84,
+  "kind": "operator",
+  "old": "    if (NumBytesThisCycle > CS_AppData.MaxBytesPerCycle)",
+  "new": "    if (NumBytesThisCycle >= CS_AppData.MaxBytesPerCycle)",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 86,
+  "kind": "drop_assignment",
+  "old": "        NumBytesThisCycle = CS_AppData.MaxBytesPerCycle;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 89,
+  "kind": "operator",
+  "old": "    NewChecksumValue = CFE_ES_CalculateCRC(State->BufferAddr + State->CurrOffset,",
+  "new": "    NewChecksumValue = CFE_ES_CalculateCRC(State->BufferAddr - State->CurrOffset,",
+  "nasa": "killed"
+ },
+ {
+  "line": 95,
+  "kind": "operator",
+  "old": "    State->CurrOffset   = State->CurrOffset + NumBytesThisCycle;",
+  "new": "    State->CurrOffset   = State->CurrOffset - NumBytesThisCycle;",
+  "nasa": "killed"
+ },
+ {
+  "line": 95,
+  "kind": "drop_assignment",
+  "old": "    State->CurrOffset   = State->CurrOffset + NumBytesThisCycle;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 108,
+  "kind": "drop_assignment",
+  "old": "    Status = CFE_SUCCESS;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 115,
+  "kind": "operator",
+  "old": "            if (*CompareBuffer != State->ResultBuffer)",
+  "new": "            if (*CompareBuffer == State->ResultBuffer)",
+  "nasa": "killed"
+ },
+ {
+  "line": 118,
+  "kind": "drop_assignment",
+  "old": "                Status = CS_ERROR;",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 144,
+  "kind": "operator",
+  "old": "    if (Status >= CFE_SUCCESS)",
+  "new": "    if (Status > CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 146,
+  "kind": "drop_assignment",
+  "old": "        State->BufferAddr = Addr;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 150,
+  "kind": "drop_assignment",
+  "old": "        State->BufferAddr = NULL;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 169,
+  "kind": "operator",
+  "old": "    if (Result != CFE_SUCCESS)",
+  "new": "    if (Result == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 191,
+  "kind": "operator",
+  "old": "    if (Result >= CFE_SUCCESS)",
+  "new": "    if (Result > CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 193,
+  "kind": "drop_assignment",
+  "old": "        State->TotalSize = TblInfo.Size;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 194,
+  "kind": "drop_assignment",
+  "old": "        Result           = CFE_SUCCESS;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 198,
+  "kind": "drop_assignment",
+  "old": "        State->TotalSize = 0;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 199,
+  "kind": "drop_assignment",
+  "old": "        Result           = CS_ERR_NOT_FOUND;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 218,
+  "kind": "drop_call",
+  "old": "        CFE_TBL_Unregister(*LocalHandle);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 222,
+  "kind": "operator",
+  "old": "    if (Result < CFE_SUCCESS)",
+  "new": "    if (Result <= CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 229,
+  "kind": "drop_assignment",
+  "old": "        Result = CS_GetTableAddr(State, *LocalHandle);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 232,
+  "kind": "operator",
+  "old": "    if (Result >= CFE_SUCCESS)",
+  "new": "    if (Result > CFE_SUCCESS)",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 234,
+  "kind": "drop_assignment",
+  "old": "        Result = CFE_SUCCESS;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 250,
+  "kind": "drop_assignment",
+  "old": "    Status = CFE_SUCCESS;",
+  "new": "    ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 255,
+  "kind": "operator",
+  "old": "    if (State->TotalSize != 0)",
+  "new": "    if (State->TotalSize == 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 258,
+  "kind": "drop_assignment",
+  "old": "        Status      = CS_GetTableAddr(State, LocalHandle);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 262,
+  "kind": "drop_assignment",
+  "old": "        LocalHandle = CFE_TBL_BAD_TABLE_HANDLE;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 269,
+  "kind": "operator",
+  "old": "    if (Status != CFE_SUCCESS || State->TotalSize == 0)",
+  "new": "    if (Status != CFE_SUCCESS || State->TotalSize != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 269,
+  "kind": "operator",
+  "old": "    if (Status != CFE_SUCCESS || State->TotalSize == 0)",
+  "new": "    if (Status == CFE_SUCCESS || State->TotalSize == 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 269,
+  "kind": "operator",
+  "old": "    if (Status != CFE_SUCCESS || State->TotalSize == 0)",
+  "new": "    if (Status != CFE_SUCCESS && State->TotalSize == 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 271,
+  "kind": "drop_assignment",
+  "old": "        Status = CS_RefreshTableSize(State, Name);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 275,
+  "kind": "operator",
+  "old": "    if (Status == CFE_SUCCESS && State->BufferAddr == NULL)",
+  "new": "    if (Status != CFE_SUCCESS && State->BufferAddr == NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 275,
+  "kind": "operator",
+  "old": "    if (Status == CFE_SUCCESS && State->BufferAddr == NULL)",
+  "new": "    if (Status == CFE_SUCCESS || State->BufferAddr == NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 277,
+  "kind": "drop_assignment",
+  "old": "        Status = CS_RefreshTableHandleAndAddress(State, &LocalHandle, Name);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 280,
+  "kind": "operator",
+  "old": "    if (Status == CFE_SUCCESS)",
+  "new": "    if (Status != CFE_SUCCESS)",
+  "nasa": "survived"
+ },
+ {
+  "line": 303,
+  "kind": "operator",
+  "old": "    AppInfo.AddressesAreValid = false;",
+  "new": "    AppInfo.AddressesAreValid = true;",
+  "nasa": "survived"
+ },
+ {
+  "line": 303,
+  "kind": "drop_assignment",
+  "old": "    AppInfo.AddressesAreValid = false;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 304,
+  "kind": "drop_assignment",
+  "old": "    ResourceID                = CFE_RESOURCEID_UNDEFINED;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 307,
+  "kind": "operator",
+  "old": "    if (Result == CFE_ES_ERR_NAME_NOT_FOUND)",
+  "new": "    if (Result != CFE_ES_ERR_NAME_NOT_FOUND)",
+  "nasa": "killed"
+ },
+ {
+  "line": 310,
+  "kind": "drop_assignment",
+  "old": "        Result = CFE_ES_GetLibIDByName((CFE_ES_LibId_t *)&ResourceID, AppName);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 313,
+  "kind": "operator",
+  "old": "    if (Result == CFE_SUCCESS)",
+  "new": "    if (Result != CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 319,
+  "kind": "operator",
+  "old": "        if (Result == CFE_SUCCESS && !AppInfo.AddressesAreValid)",
+  "new": "        if (Result != CFE_SUCCESS && !AppInfo.AddressesAreValid)",
+  "nasa": "killed"
+ },
+ {
+  "line": 319,
+  "kind": "operator",
+  "old": "        if (Result == CFE_SUCCESS && !AppInfo.AddressesAreValid)",
+  "new": "        if (Result == CFE_SUCCESS || !AppInfo.AddressesAreValid)",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 326,
+  "kind": "drop_assignment",
+  "old": "            Result = CS_ERROR;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 330,
+  "kind": "operator",
+  "old": "    if (Result == CFE_SUCCESS)",
+  "new": "    if (Result != CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 333,
+  "kind": "drop_assignment",
+  "old": "        State->TotalSize  = CFE_ES_MEMOFFSET_TO_SIZET(AppInfo.CodeSize);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 334,
+  "kind": "drop_assignment",
+  "old": "        State->BufferAddr = CFE_ES_MEMADDRESS_TO_PTR(AppInfo.CodeAddress);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 335,
+  "kind": "drop_assignment",
+  "old": "        State->CurrOffset = 0;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 348,
+  "kind": "drop_assignment",
+  "old": "        Result = CS_ERR_NOT_FOUND;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 366,
+  "kind": "drop_call",
+  "old": "    memset(&State, 0, sizeof(State));",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 368,
+  "kind": "drop_assignment",
+  "old": "    State.BufferAddr = CFE_ES_MEMADDRESS_TO_PTR(ResultsEntry->StartAddress);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 369,
+  "kind": "drop_assignment",
+  "old": "    State.TotalSize  = ResultsEntry->NumBytesToChecksum;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 370,
+  "kind": "drop_assignment",
+  "old": "    State.CurrOffset = ResultsEntry->ByteOffset;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 375,
+  "kind": "drop_assignment",
+  "old": "        State.ResultBuffer = ResultsEntry->TempChecksumValue;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 378,
+  "kind": "drop_call",
+  "old": "    CS_DoChecksumChunk(&State);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 381,
+  "kind": "drop_assignment",
+  "old": "    ResultsEntry->TempChecksumValue  = State.ResultBuffer;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 382,
+  "kind": "drop_assignment",
+  "old": "    ResultsEntry->StartAddress       = (cpuaddr)State.BufferAddr;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 383,
+  "kind": "drop_assignment",
+  "old": "    ResultsEntry->ByteOffset         = State.CurrOffset;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 384,
+  "kind": "drop_assignment",
+  "old": "    ResultsEntry->NumBytesToChecksum = State.TotalSize;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 407,
+  "kind": "drop_call",
+  "old": "    memset(&State, 0, sizeof(State));",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 412,
+  "kind": "drop_assignment",
+  "old": "    State.TotalSize = ResultsEntry->NumBytesToChecksum;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 417,
+  "kind": "operator",
+  "old": "    if (Status != CFE_SUCCESS || State.BufferAddr == NULL)",
+  "new": "    if (Status != CFE_SUCCESS || State.BufferAddr != NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 417,
+  "kind": "operator",
+  "old": "    if (Status != CFE_SUCCESS || State.BufferAddr == NULL)",
+  "new": "    if (Status == CFE_SUCCESS || State.BufferAddr == NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 417,
+  "kind": "operator",
+  "old": "    if (Status != CFE_SUCCESS || State.BufferAddr == NULL)",
+  "new": "    if (Status != CFE_SUCCESS && State.BufferAddr == NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 425,
+  "kind": "drop_call",
+  "old": "        memset(&State, 0, sizeof(State));",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 428,
+  "kind": "drop_assignment",
+  "old": "        Status = CS_ERR_NOT_FOUND;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 433,
+  "kind": "operator",
+  "old": "        if (ResultsEntry->StartAddress == (cpuaddr)State.BufferAddr",
+  "new": "        if (ResultsEntry->StartAddress != (cpuaddr)State.BufferAddr",
+  "nasa": "killed"
+ },
+ {
+  "line": 434,
+  "kind": "operator",
+  "old": "            && ResultsEntry->NumBytesToChecksum == State.TotalSize)",
+  "new": "            && ResultsEntry->NumBytesToChecksum != State.TotalSize)",
+  "nasa": "killed"
+ },
+ {
+  "line": 434,
+  "kind": "operator",
+  "old": "            && ResultsEntry->NumBytesToChecksum == State.TotalSize)",
+  "new": "            || ResultsEntry->NumBytesToChecksum == State.TotalSize)",
+  "nasa": "killed"
+ },
+ {
+  "line": 436,
+  "kind": "drop_assignment",
+  "old": "            State.CurrOffset   = ResultsEntry->ByteOffset;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 437,
+  "kind": "drop_assignment",
+  "old": "            State.ResultBuffer = ResultsEntry->TempChecksumValue;",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 440,
+  "kind": "drop_call",
+  "old": "        CS_DoChecksumChunk(&State);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 446,
+  "kind": "drop_assignment",
+  "old": "        Status = CS_CheckOrUpdateReference(&State, &ResultsEntry->ComputedYet, &ResultsEntry->ComparisonValue);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 450,
+  "kind": "operator",
+  "old": "    if (State.BufferAddr != NULL)",
+  "new": "    if (State.BufferAddr == NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 453,
+  "kind": "drop_call",
+  "old": "        CS_ReleaseTableAddr(ResultsEntry->TblHandleID, ResultsEntry->Name);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 457,
+  "kind": "drop_assignment",
+  "old": "    ResultsEntry->TempChecksumValue  = State.ResultBuffer;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 458,
+  "kind": "drop_assignment",
+  "old": "    ResultsEntry->StartAddress       = (cpuaddr)State.BufferAddr;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 459,
+  "kind": "drop_assignment",
+  "old": "    ResultsEntry->ByteOffset         = State.CurrOffset;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 460,
+  "kind": "drop_assignment",
+  "old": "    ResultsEntry->NumBytesToChecksum = State.TotalSize;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 479,
+  "kind": "drop_call",
+  "old": "    memset(&State, 0, sizeof(State));",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 485,
+  "kind": "operator",
+  "old": "    if (Status == CFE_SUCCESS)",
+  "new": "    if (Status != CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 489,
+  "kind": "operator",
+  "old": "        if (!SameResource && CFE_ResourceId_IsDefined(ResultsEntry->ResourceID))",
+  "new": "        if (!SameResource || CFE_ResourceId_IsDefined(ResultsEntry->ResourceID))",
+  "nasa": "killed"
+ },
+ {
+  "line": 492,
+  "kind": "operator",
+  "old": "            ResultsEntry->ComputedYet     = false;",
+  "new": "            ResultsEntry->ComputedYet     = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 492,
+  "kind": "drop_assignment",
+  "old": "            ResultsEntry->ComputedYet     = false;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 493,
+  "kind": "drop_assignment",
+  "old": "            ResultsEntry->ComparisonValue = 0;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 501,
+  "kind": "operator",
+  "old": "        if (SameResource && ResultsEntry->StartAddress == (cpuaddr)State.BufferAddr",
+  "new": "        if (SameResource && ResultsEntry->StartAddress != (cpuaddr)State.BufferAddr",
+  "nasa": "killed"
+ },
+ {
+  "line": 502,
+  "kind": "operator",
+  "old": "            && ResultsEntry->NumBytesToChecksum == State.TotalSize)",
+  "new": "            && ResultsEntry->NumBytesToChecksum != State.TotalSize)",
+  "nasa": "killed"
+ },
+ {
+  "line": 504,
+  "kind": "drop_assignment",
+  "old": "            State.CurrOffset   = ResultsEntry->ByteOffset;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 505,
+  "kind": "drop_assignment",
+  "old": "            State.ResultBuffer = ResultsEntry->TempChecksumValue;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 509,
+  "kind": "drop_call",
+  "old": "        CS_DoChecksumChunk(&State);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 512,
+  "kind": "drop_assignment",
+  "old": "        ResultsEntry->ResourceID         = ResourceID;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 513,
+  "kind": "drop_assignment",
+  "old": "        ResultsEntry->TempChecksumValue  = State.ResultBuffer;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 514,
+  "kind": "drop_assignment",
+  "old": "        ResultsEntry->StartAddress       = (cpuaddr)State.BufferAddr;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 515,
+  "kind": "drop_assignment",
+  "old": "        ResultsEntry->ByteOffset         = State.CurrOffset;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 516,
+  "kind": "drop_assignment",
+  "old": "        ResultsEntry->NumBytesToChecksum = State.TotalSize;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 522,
+  "kind": "drop_assignment",
+  "old": "        Status = CS_CheckOrUpdateReference(&State, &ResultsEntry->ComputedYet, &ResultsEntry->ComparisonValue);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 528,
+  "kind": "drop_assignment",
+  "old": "        ResultsEntry->ByteOffset        = 0;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 529,
+  "kind": "drop_assignment",
+  "old": "        ResultsEntry->TempChecksumValue = 0;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 548,
+  "kind": "operator",
+  "old": "    bool                               DoneWithEntry    = false;",
+  "new": "    bool                               DoneWithEntry    = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 557,
+  "kind": "drop_assignment",
+  "old": "    ResultsEntry->State = CS_ChecksumState_DISABLED;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 562,
+  "kind": "drop_assignment",
+  "old": "    ResultsEntry->ByteOffset        = 0;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 563,
+  "kind": "drop_assignment",
+  "old": "    ResultsEntry->TempChecksumValue = 0;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 564,
+  "kind": "operator",
+  "old": "    ResultsEntry->ComputedYet       = false;",
+  "new": "    ResultsEntry->ComputedYet       = true;",
+  "nasa": "survived"
+ },
+ {
+  "line": 564,
+  "kind": "drop_assignment",
+  "old": "    ResultsEntry->ComputedYet       = false;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 568,
+  "kind": "operator",
+  "old": "    if (CS_CheckTableId(tw, CS_ChecksumType_EEPROM_TABLE) || CS_CheckTableId(tw, CS_ChecksumType_MEMORY_TABLE))",
+  "new": "    if (CS_CheckTableId(tw, CS_ChecksumType_EEPROM_TABLE) && CS_CheckTableId(tw, CS_ChecksumType_MEMORY_TABLE))",
+  "nasa": "survived"
+ },
+ {
+  "line": 570,
+  "kind": "drop_assignment",
+  "old": "        DefEntry = CS_GetDefEntryAddr(tw, EntryID);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 573,
+  "kind": "operator",
+  "old": "    if (DefEntry != NULL && ResultsEntry->StartAddress == DefEntry->StartAddress)",
+  "new": "    if (DefEntry != NULL && ResultsEntry->StartAddress != DefEntry->StartAddress)",
+  "nasa": "survived"
+ },
+ {
+  "line": 573,
+  "kind": "operator",
+  "old": "    if (DefEntry != NULL && ResultsEntry->StartAddress == DefEntry->StartAddress)",
+  "new": "    if (DefEntry == NULL && ResultsEntry->StartAddress == DefEntry->StartAddress)",
+  "nasa": "killed"
+ },
+ {
+  "line": 573,
+  "kind": "operator",
+  "old": "    if (DefEntry != NULL && ResultsEntry->StartAddress == DefEntry->StartAddress)",
+  "new": "    if (DefEntry != NULL || ResultsEntry->StartAddress == DefEntry->StartAddress)",
+  "nasa": "killed"
+ },
+ {
+  "line": 575,
+  "kind": "drop_assignment",
+  "old": "        PreviousDefState = CS_SetDefEntryState(tw, DefEntry, CS_ChecksumState_DISABLED);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 579,
+  "kind": "drop_assignment",
+  "old": "        DefEntry = NULL;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 584,
+  "kind": "drop_call",
+  "old": "        CS_ComputeEepromMemory(ResultsEntry, &NewChecksumValue, &DoneWithEntry);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 586,
+  "kind": "drop_call",
+  "old": "        OS_TaskDelay(CS_CHILD_TASK_DELAY);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 595,
+  "kind": "operator",
+  "old": "    if (DefEntry != NULL)",
+  "new": "    if (DefEntry == NULL)",
+  "nasa": "survived"
+ },
+ {
+  "line": 614,
+  "kind": "operator",
+  "old": "    CS_AppData.HkPacket.Payload.RecomputeInProgress = false;",
+  "new": "    CS_AppData.HkPacket.Payload.RecomputeInProgress = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 614,
+  "kind": "drop_assignment",
+  "old": "    CS_AppData.HkPacket.Payload.RecomputeInProgress = false;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 615,
+  "kind": "drop_call",
+  "old": "    CFE_ES_ExitChildTask();",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 628,
+  "kind": "operator",
+  "old": "    bool                      DoneWithEntry    = false;",
+  "new": "    bool                      DoneWithEntry    = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 638,
+  "kind": "drop_assignment",
+  "old": "    ResultsEntry->State = CS_ChecksumState_DISABLED;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 643,
+  "kind": "drop_assignment",
+  "old": "    ResultsEntry->ByteOffset        = 0;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 644,
+  "kind": "drop_assignment",
+  "old": "    ResultsEntry->TempChecksumValue = 0;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 645,
+  "kind": "operator",
+  "old": "    ResultsEntry->ComputedYet       = false;",
+  "new": "    ResultsEntry->ComputedYet       = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 645,
+  "kind": "drop_assignment",
+  "old": "    ResultsEntry->ComputedYet       = false;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 650,
+  "kind": "drop_call",
+  "old": "    CS_GetAppDefTblEntryByName(&DefTblEntry, ResultsEntry->Name);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 652,
+  "kind": "operator",
+  "old": "    if (DefTblEntry != NULL)",
+  "new": "    if (DefTblEntry == NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 654,
+  "kind": "drop_assignment",
+  "old": "        PreviousDefState = CS_SetDefEntryState(tw, DefTblEntry, CS_ChecksumState_DISABLED);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 659,
+  "kind": "drop_assignment",
+  "old": "        Status = CS_ComputeApp(ResultsEntry, &NewChecksumValue, &DoneWithEntry);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 661,
+  "kind": "operator",
+  "old": "        if (Status == CS_ERR_NOT_FOUND)",
+  "new": "        if (Status != CS_ERR_NOT_FOUND)",
+  "nasa": "killed"
+ },
+ {
+  "line": 666,
+  "kind": "drop_call",
+  "old": "        OS_TaskDelay(CS_CHILD_TASK_DELAY);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 674,
+  "kind": "operator",
+  "old": "    if (DefTblEntry != NULL)",
+  "new": "    if (DefTblEntry == NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 679,
+  "kind": "operator",
+  "old": "    if (Status == CS_ERR_NOT_FOUND)",
+  "new": "    if (Status != CS_ERR_NOT_FOUND)",
+  "nasa": "killed"
+ },
+ {
+  "line": 696,
+  "kind": "operator",
+  "old": "    CS_AppData.HkPacket.Payload.RecomputeInProgress = false;",
+  "new": "    CS_AppData.HkPacket.Payload.RecomputeInProgress = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 696,
+  "kind": "drop_assignment",
+  "old": "    CS_AppData.HkPacket.Payload.RecomputeInProgress = false;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 697,
+  "kind": "drop_call",
+  "old": "    CFE_ES_ExitChildTask();",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 710,
+  "kind": "operator",
+  "old": "    bool                         DoneWithEntry    = false;",
+  "new": "    bool                         DoneWithEntry    = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 720,
+  "kind": "drop_assignment",
+  "old": "    ResultsEntry->State = CS_ChecksumState_DISABLED;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 725,
+  "kind": "drop_assignment",
+  "old": "    ResultsEntry->ByteOffset        = 0;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 726,
+  "kind": "drop_assignment",
+  "old": "    ResultsEntry->TempChecksumValue = 0;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 727,
+  "kind": "operator",
+  "old": "    ResultsEntry->ComputedYet       = false;",
+  "new": "    ResultsEntry->ComputedYet       = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 727,
+  "kind": "drop_assignment",
+  "old": "    ResultsEntry->ComputedYet       = false;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 731,
+  "kind": "drop_call",
+  "old": "    CS_GetTableDefTblEntryByName(&DefTblEntry, ResultsEntry->Name);",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 732,
+  "kind": "operator",
+  "old": "    if (DefTblEntry != NULL)",
+  "new": "    if (DefTblEntry == NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 734,
+  "kind": "drop_assignment",
+  "old": "        PreviousDefState = CS_SetDefEntryState(tw, DefTblEntry, CS_ChecksumState_DISABLED);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 739,
+  "kind": "drop_assignment",
+  "old": "        Status = CS_ComputeTables(ResultsEntry, &NewChecksumValue, &DoneWithEntry);",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 741,
+  "kind": "operator",
+  "old": "        if (Status == CS_ERR_NOT_FOUND)",
+  "new": "        if (Status != CS_ERR_NOT_FOUND)",
+  "nasa": "survived"
+ },
+ {
+  "line": 746,
+  "kind": "drop_call",
+  "old": "        OS_TaskDelay(CS_CHILD_TASK_DELAY);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 750,
+  "kind": "operator",
+  "old": "    if (Status == CS_ERR_NOT_FOUND)",
+  "new": "    if (Status != CS_ERR_NOT_FOUND)",
+  "nasa": "killed"
+ },
+ {
+  "line": 771,
+  "kind": "operator",
+  "old": "    if (DefTblEntry != NULL)",
+  "new": "    if (DefTblEntry == NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 776,
+  "kind": "operator",
+  "old": "    CS_AppData.HkPacket.Payload.RecomputeInProgress = false;",
+  "new": "    CS_AppData.HkPacket.Payload.RecomputeInProgress = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 776,
+  "kind": "drop_assignment",
+  "old": "    CS_AppData.HkPacket.Payload.RecomputeInProgress = false;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 777,
+  "kind": "drop_call",
+  "old": "    CFE_ES_ExitChildTask();",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 793,
+  "kind": "operator",
+  "old": "    while (NumBytesRemainingCycles > 0)",
+  "new": "    while (NumBytesRemainingCycles >= 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 795,
+  "kind": "operator",
+  "old": "        NumBytesThisCycle = ((MaxBytesPerCycle < NumBytesRemainingCycles) ? MaxBytesPerCycle : NumBytesRemainingCycles);",
+  "new": "        NumBytesThisCycle = ((MaxBytesPerCycle <= NumBytesRemainingCycles) ? MaxBytesPerCycle : NumBytesRemainingCycles);",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 804,
+  "kind": "drop_assignment",
+  "old": "        NumBytesRemainingCycles -= NumBytesThisCycle;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 806,
+  "kind": "drop_call",
+  "old": "        OS_TaskDelay(CS_CHILD_TASK_DELAY);",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 812,
+  "kind": "drop_assignment",
+  "old": "    CS_AppData.HkPacket.Payload.LastOneShotChecksum = NewChecksumValue;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 822,
+  "kind": "operator",
+  "old": "    CS_AppData.HkPacket.Payload.OneShotInProgress = false;",
+  "new": "    CS_AppData.HkPacket.Payload.OneShotInProgress = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 822,
+  "kind": "drop_assignment",
+  "old": "    CS_AppData.HkPacket.Payload.OneShotInProgress = false;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 823,
+  "kind": "drop_assignment",
+  "old": "    CS_AppData.ChildTaskID                        = CFE_ES_TASKID_UNDEFINED;",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 825,
+  "kind": "drop_call",
+  "old": "    CFE_ES_ExitChildTask();",
+  "new": "    ;",
+  "nasa": "survived"
+ }
+]

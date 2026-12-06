@@ -2,7 +2,7 @@
  "app": "md",
  "unit": "md_utils",
  "candidate": "nasa",
- "started": "2026-12-05 08:00:02",
+ "started": "2026-12-06 02:59:59",
  "built": true,
  "build_errors": "",
  "run": {
@@ -12,8 +12,11 @@
   "passed": 51,
   "failed": 0,
   "summary": true,
-  "fail_lines": ""
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
  },
+ "flaky": false,
  "passes": true,
  "coverage": {
   "lines": 100.0,
@@ -41,12 +44,40 @@
   "killed",
   "killed",
   "killed",
+  "unstable",
+  "unstable",
   "killed",
   "killed",
-  "killed",
-  "killed",
-  "survived",
+  "unstable",
   "killed"
  ],
- "seconds": 4.7
+ "mutant_reasons": [
+  "check",
+  "check",
+  "check",
+  null,
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  "check",
+  null,
+  null,
+  "check",
+  "check",
+  null,
+  "check"
+ ],
+ "seconds": 3.9
 }

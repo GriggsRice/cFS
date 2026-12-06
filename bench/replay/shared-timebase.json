@@ -1,0 +1,74 @@
+{
+ "app": "osal",
+ "unit": "shared-timebase",
+ "module": "osal",
+ "source": "src/os/shared/src/osapi-timebase.c",
+ "test": "src/unit-test-coverage/shared/src/coveragetest-timebase.c",
+ "nasa_tests": "nasa_tests_ff4f5231.c",
+ "versions": [
+  {
+   "id": "v00",
+   "sha": "ff4f52312297a3cdf3ddc0cf5ead95f27954630b",
+   "date": "2021-02-12",
+   "subject": "Fix #742, make sure all pointers are checked for null; Fix #742, remove null checks from internal methods.; Fix #805, Null terminate when using strncpy; Fix #796, Apply formatting",
+   "test_changed": false,
+   "file": "ff4f5231.c"
+  },
+  {
+   "id": "v01",
+   "sha": "2a2defbb6b5ecc9a0f6d5af96ff73f88edc27327",
+   "date": "2021-09-10",
+   "subject": "Fix #1147, Correct code comment typos",
+   "test_changed": false,
+   "file": "2a2defbb.c"
+  },
+  {
+   "id": "v02",
+   "sha": "92fbf08afdcf44803d4c27f6df8cdf5154a64b44",
+   "date": "2022-02-25",
+   "subject": "Fix #1216, Remove explicit filename doxygen comments",
+   "test_changed": true,
+   "file": "92fbf08a.c"
+  },
+  {
+   "id": "v03",
+   "sha": "88f72d788d33a12e7bf9d9f01c77346438730ffa",
+   "date": "2022-03-25",
+   "subject": "Fix #1235, Remove old copyright headers; Fix #1235, Add new copyright header",
+   "test_changed": true,
+   "file": "88f72d78.c"
+  },
+  {
+   "id": "v04",
+   "sha": "fa9671fa608ff5113f24990a78e6e7f8d47eb392",
+   "date": "2022-10-17",
+   "subject": "Fix #1308, Comments and empty lines cleanup",
+   "test_changed": false,
+   "file": "fa9671fa.c"
+  },
+  {
+   "id": "v05",
+   "sha": "53550cafb718f5f608da4240a8525f75ff5bb612",
+   "date": "2024-02-23",
+   "subject": "Fix #1353, Align mismatched function prototype/implementation parameter names",
+   "test_changed": true,
+   "file": "53550caf.c"
+  },
+  {
+   "id": "v06",
+   "sha": "24c864161a7ab2d6ffbd1e0bc2f75df5f1c43057",
+   "date": "2026-01-22",
+   "subject": "NASA Docket No. GSC-19,200-1, and identified as \"cFS Draco\"",
+   "test_changed": true,
+   "file": "24c86416.c"
+  },
+  {
+   "id": "v07",
+   "sha": "7e91f95ebd9d323c41f8498a0894a343be27d093",
+   "date": "2026-04-07",
+   "subject": "Whitespace and formatting changes (applied via clang-format)",
+   "test_changed": true,
+   "file": "7e91f95e.c"
+  }
+ ]
+}

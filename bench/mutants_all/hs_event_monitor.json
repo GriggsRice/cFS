@@ -1,0 +1,596 @@
+[
+ {
+  "line": 41,
+  "kind": "operator",
+  "old": "    bool IsValid = true;",
+  "new": "    bool IsValid = false;",
+  "nasa": "killed"
+ },
+ {
+  "line": 43,
+  "kind": "operator",
+  "old": "    if (ActionType < HS_EMTActType_NOACT)",
+  "new": "    if (ActionType <= HS_EMTActType_NOACT)",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 45,
+  "kind": "operator",
+  "old": "        IsValid = false;",
+  "new": "        IsValid = true;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 45,
+  "kind": "drop_assignment",
+  "old": "        IsValid = false;",
+  "new": "        ;",
+  "nasa": "survived",
+  "equivalent": true
+ },
+ {
+  "line": 47,
+  "kind": "operator",
+  "old": "    else if (ActionType > (HS_EMTActType_LAST_NONMSG + HS_MAX_MSG_ACT_TYPES))",
+  "new": "    else if (ActionType >= (HS_EMTActType_LAST_NONMSG + HS_MAX_MSG_ACT_TYPES))",
+  "nasa": "survived"
+ },
+ {
+  "line": 47,
+  "kind": "operator",
+  "old": "    else if (ActionType > (HS_EMTActType_LAST_NONMSG + HS_MAX_MSG_ACT_TYPES))",
+  "new": "    else if (ActionType > (HS_EMTActType_LAST_NONMSG - HS_MAX_MSG_ACT_TYPES))",
+  "nasa": "killed"
+ },
+ {
+  "line": 52,
+  "kind": "operator",
+  "old": "        IsValid = false;",
+  "new": "        IsValid = true;",
+  "nasa": "killed"
+ },
+ {
+  "line": 52,
+  "kind": "drop_assignment",
+  "old": "        IsValid = false;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 102,
+  "kind": "operator",
+  "old": "            if (HS_AppData.CDSData.ResetsPerformed < HS_AppData.CDSData.MaxResets)",
+  "new": "            if (HS_AppData.CDSData.ResetsPerformed <= HS_AppData.CDSData.MaxResets)",
+  "nasa": "survived"
+ },
+ {
+  "line": 104,
+  "kind": "operator",
+  "old": "                HS_SetCDSData((HS_AppData.CDSData.ResetsPerformed + 1), HS_AppData.CDSData.MaxResets);",
+  "new": "                HS_SetCDSData((HS_AppData.CDSData.ResetsPerformed - 1), HS_AppData.CDSData.MaxResets);",
+  "nasa": "survived"
+ },
+ {
+  "line": 104,
+  "kind": "drop_call",
+  "old": "                HS_SetCDSData((HS_AppData.CDSData.ResetsPerformed + 1), HS_AppData.CDSData.MaxResets);",
+  "new": "                ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 106,
+  "kind": "drop_call",
+  "old": "                OS_TaskDelay(HS_RESET_TASK_DELAY);",
+  "new": "                ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 110,
+  "kind": "drop_assignment",
+  "old": "                HS_AppData.ServiceWatchdogFlag = HS_State_DISABLED;",
+  "new": "                ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 111,
+  "kind": "drop_call",
+  "old": "                CFE_ES_ResetCFE(CFE_PSP_RST_TYPE_PROCESSOR);",
+  "new": "                ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 127,
+  "kind": "operator",
+  "old": "            if (Status == CFE_SUCCESS)",
+  "new": "            if (Status != CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 134,
+  "kind": "drop_assignment",
+  "old": "                Status = CFE_ES_RestartApp(AppId);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 137,
+  "kind": "operator",
+  "old": "            if (Status != CFE_SUCCESS)",
+  "new": "            if (Status == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 153,
+  "kind": "operator",
+  "old": "            if (Status == CFE_SUCCESS)",
+  "new": "            if (Status != CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 160,
+  "kind": "drop_assignment",
+  "old": "                Status = CFE_ES_DeleteApp(AppId);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 163,
+  "kind": "operator",
+  "old": "            if (Status != CFE_SUCCESS)",
+  "new": "            if (Status == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 178,
+  "kind": "operator",
+  "old": "            HS_MsgAct_TriggerAction(EMEntryPtr->ActionType - HS_EMTActType_LAST_NONMSG,",
+  "new": "            HS_MsgAct_TriggerAction(EMEntryPtr->ActionType + HS_EMTActType_LAST_NONMSG,",
+  "nasa": "survived"
+ },
+ {
+  "line": 196,
+  "kind": "operator",
+  "old": "    for (TableIndex = 0;; ++TableIndex)",
+  "new": "    for (TableIndex = 0;; --TableIndex)",
+  "nasa": "survived"
+ },
+ {
+  "line": 199,
+  "kind": "operator",
+  "old": "        if (EMEntryPtr == NULL)",
+  "new": "        if (EMEntryPtr != NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 208,
+  "kind": "operator",
+  "old": "        if (EMEntryPtr->ActionType != HS_EMTActType_NOACT && EMEntryPtr->EventID == EventPtr->Payload.PacketID.EventID",
+  "new": "        if (EMEntryPtr->ActionType != HS_EMTActType_NOACT && EMEntryPtr->EventID != EventPtr->Payload.PacketID.EventID",
+  "nasa": "killed"
+ },
+ {
+  "line": 208,
+  "kind": "operator",
+  "old": "        if (EMEntryPtr->ActionType != HS_EMTActType_NOACT && EMEntryPtr->EventID == EventPtr->Payload.PacketID.EventID",
+  "new": "        if (EMEntryPtr->ActionType == HS_EMTActType_NOACT && EMEntryPtr->EventID == EventPtr->Payload.PacketID.EventID",
+  "nasa": "killed"
+ },
+ {
+  "line": 209,
+  "kind": "operator",
+  "old": "            && strncmp(EMEntryPtr->AppName, EventPtr->Payload.PacketID.AppName, sizeof(EMEntryPtr->AppName)) == 0)",
+  "new": "            && strncmp(EMEntryPtr->AppName, EventPtr->Payload.PacketID.AppName, sizeof(EMEntryPtr->AppName)) != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 211,
+  "kind": "drop_call",
+  "old": "            HS_EventMon_TriggerAction(EMEntryPtr);",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 239,
+  "kind": "operator",
+  "old": "    if (TableData == NULL)",
+  "new": "    if (TableData != NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 248,
+  "kind": "operator",
+  "old": "    for (TableIndex = 0; TableIndex < HS_MAX_MONITORED_EVENTS; ++TableIndex)",
+  "new": "    for (TableIndex = 0; TableIndex <= HS_MAX_MONITORED_EVENTS; ++TableIndex)",
+  "nasa": "survived"
+ },
+ {
+  "line": 248,
+  "kind": "operator",
+  "old": "    for (TableIndex = 0; TableIndex < HS_MAX_MONITORED_EVENTS; ++TableIndex)",
+  "new": "    for (TableIndex = 0; TableIndex < HS_MAX_MONITORED_EVENTS; --TableIndex)",
+  "nasa": "survived"
+ },
+ {
+  "line": 253,
+  "kind": "drop_assignment",
+  "old": "        EntryResult = HS_EMTVal_NO_ERR;",
+  "new": "        ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 255,
+  "kind": "operator",
+  "old": "        if ((EventID == 0) || (ActionType == HS_EMTActType_NOACT))",
+  "new": "        if ((EventID != 0) || (ActionType == HS_EMTActType_NOACT))",
+  "nasa": "killed"
+ },
+ {
+  "line": 255,
+  "kind": "operator",
+  "old": "        if ((EventID == 0) || (ActionType == HS_EMTActType_NOACT))",
+  "new": "        if ((EventID == 0) && (ActionType == HS_EMTActType_NOACT))",
+  "nasa": "killed"
+ },
+ {
+  "line": 260,
+  "kind": "operator",
+  "old": "            UnusedCount++;",
+  "new": "            UnusedCount--;",
+  "nasa": "survived"
+ },
+ {
+  "line": 262,
+  "kind": "operator",
+  "old": "        else if (NullTerm != 0)",
+  "new": "        else if (NullTerm == 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 267,
+  "kind": "drop_assignment",
+  "old": "            EntryResult = HS_EMTVal_ERR_NUL;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 268,
+  "kind": "operator",
+  "old": "            BadCount++;",
+  "new": "            BadCount--;",
+  "nasa": "survived"
+ },
+ {
+  "line": 275,
+  "kind": "drop_assignment",
+  "old": "            EntryResult = HS_EMTVal_ERR_ACT;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 276,
+  "kind": "operator",
+  "old": "            BadCount++;",
+  "new": "            BadCount--;",
+  "nasa": "survived"
+ },
+ {
+  "line": 283,
+  "kind": "operator",
+  "old": "            GoodCount++;",
+  "new": "            GoodCount--;",
+  "nasa": "survived"
+ },
+ {
+  "line": 288,
+  "kind": "operator",
+  "old": "        if ((EntryResult != HS_EMTVal_NO_ERR) && (TableResult == CFE_SUCCESS))",
+  "new": "        if ((EntryResult != HS_EMTVal_NO_ERR) && (TableResult != CFE_SUCCESS))",
+  "nasa": "killed"
+ },
+ {
+  "line": 288,
+  "kind": "operator",
+  "old": "        if ((EntryResult != HS_EMTVal_NO_ERR) && (TableResult == CFE_SUCCESS))",
+  "new": "        if ((EntryResult == HS_EMTVal_NO_ERR) && (TableResult == CFE_SUCCESS))",
+  "nasa": "killed"
+ },
+ {
+  "line": 288,
+  "kind": "operator",
+  "old": "        if ((EntryResult != HS_EMTVal_NO_ERR) && (TableResult == CFE_SUCCESS))",
+  "new": "        if ((EntryResult != HS_EMTVal_NO_ERR) || (TableResult == CFE_SUCCESS))",
+  "nasa": "killed"
+ },
+ {
+  "line": 290,
+  "kind": "operator",
+  "old": "            strncpy(BadName, TableArray[TableIndex].AppName, OS_MAX_API_NAME - 1);",
+  "new": "            strncpy(BadName, TableArray[TableIndex].AppName, OS_MAX_API_NAME + 1);",
+  "nasa": "survived"
+ },
+ {
+  "line": 290,
+  "kind": "drop_call",
+  "old": "            strncpy(BadName, TableArray[TableIndex].AppName, OS_MAX_API_NAME - 1);",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 291,
+  "kind": "operator",
+  "old": "            BadName[OS_MAX_API_NAME - 1] = '\\0';",
+  "new": "            BadName[OS_MAX_API_NAME + 1] = '\\0';",
+  "nasa": "survived"
+ },
+ {
+  "line": 291,
+  "kind": "drop_assignment",
+  "old": "            BadName[OS_MAX_API_NAME - 1] = '\\0';",
+  "new": "            ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 300,
+  "kind": "drop_assignment",
+  "old": "            TableResult = EntryResult;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 332,
+  "kind": "operator",
+  "old": "    for (TableIndex = 0; TableIndex < HS_MAX_MONITORED_EVENTS; ++TableIndex)",
+  "new": "    for (TableIndex = 0; TableIndex <= HS_MAX_MONITORED_EVENTS; ++TableIndex)",
+  "nasa": "survived"
+ },
+ {
+  "line": 332,
+  "kind": "operator",
+  "old": "    for (TableIndex = 0; TableIndex < HS_MAX_MONITORED_EVENTS; ++TableIndex)",
+  "new": "    for (TableIndex = 0; TableIndex < HS_MAX_MONITORED_EVENTS; --TableIndex)",
+  "nasa": "survived"
+ },
+ {
+  "line": 337,
+  "kind": "drop_assignment",
+  "old": "        EMStatePtr->AppId  = CFE_ES_APPID_UNDEFINED;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 338,
+  "kind": "operator",
+  "old": "        EMStatePtr->Enable = (EMEntryPtr != NULL && EMEntryPtr->ActionType != HS_EMTActType_NOACT);",
+  "new": "        EMStatePtr->Enable = (EMEntryPtr == NULL && EMEntryPtr->ActionType != HS_EMTActType_NOACT);",
+  "nasa": "killed"
+ },
+ {
+  "line": 338,
+  "kind": "operator",
+  "old": "        EMStatePtr->Enable = (EMEntryPtr != NULL && EMEntryPtr->ActionType != HS_EMTActType_NOACT);",
+  "new": "        EMStatePtr->Enable = (EMEntryPtr != NULL || EMEntryPtr->ActionType != HS_EMTActType_NOACT);",
+  "nasa": "killed"
+ },
+ {
+  "line": 360,
+  "kind": "drop_call",
+  "old": "    CFE_TBL_ReleaseAddress(HS_AppData.EMTableHandle);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 365,
+  "kind": "drop_call",
+  "old": "    CFE_TBL_Manage(HS_AppData.EMTableHandle);",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 375,
+  "kind": "operator",
+  "old": "    if (Status < CFE_SUCCESS)",
+  "new": "    if (Status <= CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 380,
+  "kind": "operator",
+  "old": "        if ((HS_AppData.EventMonLoaded == HS_State_ENABLED) || (HS_AppData.CurrentEventMonState == HS_State_ENABLED))",
+  "new": "        if ((HS_AppData.EventMonLoaded != HS_State_ENABLED) || (HS_AppData.CurrentEventMonState == HS_State_ENABLED))",
+  "nasa": "killed"
+ },
+ {
+  "line": 380,
+  "kind": "operator",
+  "old": "        if ((HS_AppData.EventMonLoaded == HS_State_ENABLED) || (HS_AppData.CurrentEventMonState == HS_State_ENABLED))",
+  "new": "        if ((HS_AppData.EventMonLoaded == HS_State_ENABLED) && (HS_AppData.CurrentEventMonState == HS_State_ENABLED))",
+  "nasa": "killed"
+ },
+ {
+  "line": 387,
+  "kind": "operator",
+  "old": "            if (HS_AppData.CurrentEventMonState == HS_State_ENABLED)",
+  "new": "            if (HS_AppData.CurrentEventMonState != HS_State_ENABLED)",
+  "nasa": "killed"
+ },
+ {
+  "line": 389,
+  "kind": "drop_assignment",
+  "old": "                Status = CFE_SB_Unsubscribe(CFE_SB_ValueToMsgId(CFE_EVS_LONG_EVENT_MSG_MID), HS_AppData.EventPipe);",
+  "new": "                ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 391,
+  "kind": "operator",
+  "old": "                if (Status != CFE_SUCCESS)",
+  "new": "                if (Status == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 399,
+  "kind": "drop_assignment",
+  "old": "                Status = CFE_SB_Unsubscribe(CFE_SB_ValueToMsgId(CFE_EVS_SHORT_EVENT_MSG_MID), HS_AppData.EventPipe);",
+  "new": "                ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 401,
+  "kind": "operator",
+  "old": "                if (Status != CFE_SUCCESS)",
+  "new": "                if (Status == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 410,
+  "kind": "drop_assignment",
+  "old": "            HS_AppData.CurrentEventMonState = HS_State_DISABLED;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 411,
+  "kind": "drop_assignment",
+  "old": "            HS_AppData.EventMonLoaded       = HS_State_DISABLED;",
+  "new": "            ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 414,
+  "kind": "drop_assignment",
+  "old": "        TableTempPtr = NULL;",
+  "new": "        ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 421,
+  "kind": "drop_assignment",
+  "old": "        HS_AppData.EventMonLoaded = HS_State_ENABLED;",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 424,
+  "kind": "drop_assignment",
+  "old": "    HS_AppData.EMTablePtr = TableTempPtr;",
+  "new": "    ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 429,
+  "kind": "operator",
+  "old": "    if (HS_AppData.EventMonLoaded != WasLoaded || Status == CFE_TBL_INFO_UPDATED)",
+  "new": "    if (HS_AppData.EventMonLoaded != WasLoaded || Status != CFE_TBL_INFO_UPDATED)",
+  "nasa": "killed"
+ },
+ {
+  "line": 429,
+  "kind": "operator",
+  "old": "    if (HS_AppData.EventMonLoaded != WasLoaded || Status == CFE_TBL_INFO_UPDATED)",
+  "new": "    if (HS_AppData.EventMonLoaded == WasLoaded || Status == CFE_TBL_INFO_UPDATED)",
+  "nasa": "killed"
+ },
+ {
+  "line": 429,
+  "kind": "operator",
+  "old": "    if (HS_AppData.EventMonLoaded != WasLoaded || Status == CFE_TBL_INFO_UPDATED)",
+  "new": "    if (HS_AppData.EventMonLoaded != WasLoaded && Status == CFE_TBL_INFO_UPDATED)",
+  "nasa": "killed"
+ },
+ {
+  "line": 431,
+  "kind": "drop_call",
+  "old": "        HS_EventMon_StatusRefresh();",
+  "new": "        ;",
+  "nasa": "killed"
+ },
+ {
+  "line": 434,
+  "kind": "drop_call",
+  "old": "    HS_EventMon_CheckEntries();",
+  "new": "    ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 452,
+  "kind": "drop_assignment",
+  "old": "    InactiveCount = 0;",
+  "new": "    ;",
+  "nasa": "killed",
+  "unstable": true
+ },
+ {
+  "line": 453,
+  "kind": "operator",
+  "old": "    for (TableIndex = 0;; ++TableIndex)",
+  "new": "    for (TableIndex = 0;; --TableIndex)",
+  "nasa": "killed"
+ },
+ {
+  "line": 456,
+  "kind": "operator",
+  "old": "        if (EMEntryPtr == NULL)",
+  "new": "        if (EMEntryPtr != NULL)",
+  "nasa": "killed"
+ },
+ {
+  "line": 466,
+  "kind": "drop_assignment",
+  "old": "            Status = CFE_ES_GetAppName(AppNameBuf, EMStatePtr->AppId, sizeof(AppNameBuf));",
+  "new": "            ;",
+  "nasa": "survived",
+  "unstable": true
+ },
+ {
+  "line": 467,
+  "kind": "operator",
+  "old": "            if (Status != CFE_SUCCESS || strncmp(AppNameBuf, EMEntryPtr->AppName, sizeof(AppNameBuf)) != 0)",
+  "new": "            if (Status == CFE_SUCCESS || strncmp(AppNameBuf, EMEntryPtr->AppName, sizeof(AppNameBuf)) != 0)",
+  "nasa": "killed"
+ },
+ {
+  "line": 467,
+  "kind": "operator",
+  "old": "            if (Status != CFE_SUCCESS || strncmp(AppNameBuf, EMEntryPtr->AppName, sizeof(AppNameBuf)) != 0)",
+  "new": "            if (Status != CFE_SUCCESS && strncmp(AppNameBuf, EMEntryPtr->AppName, sizeof(AppNameBuf)) != 0)",
+  "nasa": "survived"
+ },
+ {
+  "line": 471,
+  "kind": "drop_assignment",
+  "old": "                Status = CFE_ES_GetAppIDByName(&EMStatePtr->AppId, EMEntryPtr->AppName);",
+  "new": "                ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 473,
+  "kind": "operator",
+  "old": "            if (Status != CFE_SUCCESS)",
+  "new": "            if (Status == CFE_SUCCESS)",
+  "nasa": "killed"
+ },
+ {
+  "line": 477,
+  "kind": "drop_assignment",
+  "old": "                EMStatePtr->AppId = CFE_ES_APPID_UNDEFINED;",
+  "new": "                ;",
+  "nasa": "survived"
+ },
+ {
+  "line": 478,
+  "kind": "operator",
+  "old": "                ++InactiveCount;",
+  "new": "                --InactiveCount;",
+  "nasa": "killed"
+ },
+ {
+  "line": 484,
+  "kind": "drop_assignment",
+  "old": "    HS_AppData.InactiveEventMonCount = InactiveCount;",
+  "new": "    ;",
+  "nasa": "killed"
+ }
+]

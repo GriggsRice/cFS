@@ -1,0 +1,38 @@
+{
+ "app": "fm",
+ "unit": "fm_cmds",
+ "candidate": "/bench/replay/fm_cmds/nasa_tests_f9e744b1.c",
+ "started": "2026-12-06 02:57:57",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 234,
+  "passed": 234,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
+ },
+ "flaky": false,
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 100.0,
+  "branches_executed": 100.0
+ },
+ "versions": [
+  {
+   "id": "v01",
+   "built": true,
+   "status": "ok",
+   "total": 234,
+   "failed": 0,
+   "fail_ids": [],
+   "evidence": ""
+  }
+ ],
+ "seconds": 0.6
+}

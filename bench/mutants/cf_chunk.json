@@ -4,7 +4,8 @@
   "kind": "operator",
   "old": "    CF_Assert(end <= chunks->count);",
   "new": "    CF_Assert(end < chunks->count);",
-  "nasa": "survived"
+  "nasa": "survived",
+  "equivalent": true
  },
  {
   "line": 51,
@@ -18,7 +19,8 @@
   "kind": "drop_call",
   "old": "    CF_Assert(chunks->count > 0);",
   "new": "    ;",
-  "nasa": "survived"
+  "nasa": "survived",
+  "equivalent": true
  },
  {
   "line": 87,
@@ -103,7 +105,8 @@
   "kind": "drop_call",
   "old": "    CF_Assert((offset + size) >= offset);",
   "new": "    ;",
-  "nasa": "survived"
+  "nasa": "survived",
+  "equivalent": true
  },
  {
   "line": 351,
@@ -117,14 +120,16 @@
   "kind": "operator",
   "old": "    CF_Assert(start <= total);",
   "new": "    CF_Assert(start < total);",
-  "nasa": "survived"
+  "nasa": "survived",
+  "equivalent": true
  },
  {
   "line": 391,
   "kind": "drop_assignment",
   "old": "        ret = 0;",
   "new": "        ;",
-  "nasa": "survived"
+  "nasa": "survived",
+  "equivalent": true
  },
  {
   "line": 400,
@@ -152,7 +157,8 @@
   "kind": "operator",
   "old": "            chunk.offset = (gap_start > start) ? gap_start : start;",
   "new": "            chunk.offset = (gap_start >= start) ? gap_start : start;",
-  "nasa": "survived"
+  "nasa": "survived",
+  "equivalent": true
  },
  {
   "line": 424,

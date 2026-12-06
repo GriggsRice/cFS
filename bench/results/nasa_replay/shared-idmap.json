@@ -1,0 +1,229 @@
+{
+ "app": "osal",
+ "unit": "shared-idmap",
+ "candidate": "/bench/replay/shared-idmap/nasa_tests_1d183e9a.c",
+ "started": "2026-12-06 02:58:04",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 759,
+  "passed": 759,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.03
+ },
+ "flaky": false,
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 93.94,
+  "branches_executed": 100.0
+ },
+ "versions": [
+  {
+   "id": "v01",
+   "built": true,
+   "status": "ok",
+   "total": 759,
+   "failed": 0,
+   "fail_ids": [],
+   "evidence": ""
+  },
+  {
+   "id": "v02",
+   "built": true,
+   "status": "check",
+   "total": 759,
+   "failed": 4,
+   "fail_ids": [
+    "coveragetest-idmap.c:1067",
+    "coveragetest-idmap.c:529",
+    "coveragetest-idmap.c:735",
+    "coveragetest-idmap.c:825"
+   ],
+   "evidence": "[ FAIL] 05.009 coveragetest-idmap.c:529 - OS_ObjectIdGetById() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 06.017 coveragetest-idmap.c:825 - OS_ObjectIdTransactionInit(OS_LOCK_MODE_GLOBAL, OS_OBJECT_TYPE_UNDEFINED, &token) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)\n[ FAIL] 07.009 coveragetest-idmap.c:735 - OS_ObjectIdAllocate() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 16.001 coveragetest-idmap.c:1067 - OS_ObjectIdIteratorInit(NULL, NULL, OS_OBJECT_TYPE_UNDEFINED, &iter) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)"
+  },
+  {
+   "id": "v03",
+   "built": true,
+   "status": "check",
+   "total": 759,
+   "failed": 4,
+   "fail_ids": [
+    "coveragetest-idmap.c:1067",
+    "coveragetest-idmap.c:529",
+    "coveragetest-idmap.c:735",
+    "coveragetest-idmap.c:825"
+   ],
+   "evidence": "[ FAIL] 05.009 coveragetest-idmap.c:529 - OS_ObjectIdGetById() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 06.017 coveragetest-idmap.c:825 - OS_ObjectIdTransactionInit(OS_LOCK_MODE_GLOBAL, OS_OBJECT_TYPE_UNDEFINED, &token) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)\n[ FAIL] 07.009 coveragetest-idmap.c:735 - OS_ObjectIdAllocate() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 16.001 coveragetest-idmap.c:1067 - OS_ObjectIdIteratorInit(NULL, NULL, OS_OBJECT_TYPE_UNDEFINED, &iter) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)"
+  },
+  {
+   "id": "v04",
+   "built": true,
+   "status": "check",
+   "total": 759,
+   "failed": 4,
+   "fail_ids": [
+    "coveragetest-idmap.c:1067",
+    "coveragetest-idmap.c:529",
+    "coveragetest-idmap.c:735",
+    "coveragetest-idmap.c:825"
+   ],
+   "evidence": "[ FAIL] 05.009 coveragetest-idmap.c:529 - OS_ObjectIdGetById() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 06.017 coveragetest-idmap.c:825 - OS_ObjectIdTransactionInit(OS_LOCK_MODE_GLOBAL, OS_OBJECT_TYPE_UNDEFINED, &token) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)\n[ FAIL] 07.009 coveragetest-idmap.c:735 - OS_ObjectIdAllocate() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 16.001 coveragetest-idmap.c:1067 - OS_ObjectIdIteratorInit(NULL, NULL, OS_OBJECT_TYPE_UNDEFINED, &iter) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)"
+  },
+  {
+   "id": "v05",
+   "built": true,
+   "status": "check",
+   "total": 759,
+   "failed": 4,
+   "fail_ids": [
+    "coveragetest-idmap.c:1067",
+    "coveragetest-idmap.c:529",
+    "coveragetest-idmap.c:735",
+    "coveragetest-idmap.c:825"
+   ],
+   "evidence": "[ FAIL] 05.009 coveragetest-idmap.c:529 - OS_ObjectIdGetById() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 06.017 coveragetest-idmap.c:825 - OS_ObjectIdTransactionInit(OS_LOCK_MODE_GLOBAL, OS_OBJECT_TYPE_UNDEFINED, &token) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)\n[ FAIL] 07.009 coveragetest-idmap.c:735 - OS_ObjectIdAllocate() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 16.001 coveragetest-idmap.c:1067 - OS_ObjectIdIteratorInit(NULL, NULL, OS_OBJECT_TYPE_UNDEFINED, &iter) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)"
+  },
+  {
+   "id": "v06",
+   "built": true,
+   "status": "check",
+   "total": 765,
+   "failed": 5,
+   "fail_ids": [
+    "coveragetest-idmap.c:1067",
+    "coveragetest-idmap.c:529",
+    "coveragetest-idmap.c:735",
+    "coveragetest-idmap.c:825",
+    "coveragetest-idmap.c:999"
+   ],
+   "evidence": "[ FAIL] 05.009 coveragetest-idmap.c:529 - OS_ObjectIdGetById() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 06.017 coveragetest-idmap.c:825 - OS_ObjectIdTransactionInit(OS_LOCK_MODE_GLOBAL, OS_OBJECT_TYPE_UNDEFINED, &token) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)\n[ FAIL] 07.009 coveragetest-idmap.c:735 - OS_ObjectIdAllocate() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 12.004 coveragetest-idmap.c:999 - OS_ForEachObject() OtherCount (10) == 9\n[ FAIL] 16.001 coveragetest-idmap.c:1067 - OS_ObjectIdIteratorInit(NULL, NULL, OS_OBJECT_TYPE_UNDEFINED, &iter) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)"
+  },
+  {
+   "id": "v07",
+   "built": true,
+   "status": "check",
+   "total": 765,
+   "failed": 5,
+   "fail_ids": [
+    "coveragetest-idmap.c:1067",
+    "coveragetest-idmap.c:529",
+    "coveragetest-idmap.c:735",
+    "coveragetest-idmap.c:825",
+    "coveragetest-idmap.c:999"
+   ],
+   "evidence": "[ FAIL] 05.009 coveragetest-idmap.c:529 - OS_ObjectIdGetById() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 06.017 coveragetest-idmap.c:825 - OS_ObjectIdTransactionInit(OS_LOCK_MODE_GLOBAL, OS_OBJECT_TYPE_UNDEFINED, &token) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)\n[ FAIL] 07.009 coveragetest-idmap.c:735 - OS_ObjectIdAllocate() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 12.004 coveragetest-idmap.c:999 - OS_ForEachObject() OtherCount (10) == 9\n[ FAIL] 16.001 coveragetest-idmap.c:1067 - OS_ObjectIdIteratorInit(NULL, NULL, OS_OBJECT_TYPE_UNDEFINED, &iter) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)"
+  },
+  {
+   "id": "v08",
+   "built": true,
+   "status": "check",
+   "total": 765,
+   "failed": 5,
+   "fail_ids": [
+    "coveragetest-idmap.c:1067",
+    "coveragetest-idmap.c:529",
+    "coveragetest-idmap.c:735",
+    "coveragetest-idmap.c:825",
+    "coveragetest-idmap.c:999"
+   ],
+   "evidence": "[ FAIL] 05.009 coveragetest-idmap.c:529 - OS_ObjectIdGetById() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 06.017 coveragetest-idmap.c:825 - OS_ObjectIdTransactionInit(OS_LOCK_MODE_GLOBAL, OS_OBJECT_TYPE_UNDEFINED, &token) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)\n[ FAIL] 07.009 coveragetest-idmap.c:735 - OS_ObjectIdAllocate() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 12.004 coveragetest-idmap.c:999 - OS_ForEachObject() OtherCount (10) == 9\n[ FAIL] 16.001 coveragetest-idmap.c:1067 - OS_ObjectIdIteratorInit(NULL, NULL, OS_OBJECT_TYPE_UNDEFINED, &iter) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)"
+  },
+  {
+   "id": "v09",
+   "built": true,
+   "status": "check",
+   "total": 765,
+   "failed": 5,
+   "fail_ids": [
+    "coveragetest-idmap.c:1067",
+    "coveragetest-idmap.c:529",
+    "coveragetest-idmap.c:735",
+    "coveragetest-idmap.c:825",
+    "coveragetest-idmap.c:999"
+   ],
+   "evidence": "[ FAIL] 05.009 coveragetest-idmap.c:529 - OS_ObjectIdGetById() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 06.017 coveragetest-idmap.c:825 - OS_ObjectIdTransactionInit(OS_LOCK_MODE_GLOBAL, OS_OBJECT_TYPE_UNDEFINED, &token) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)\n[ FAIL] 07.009 coveragetest-idmap.c:735 - OS_ObjectIdAllocate() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 12.004 coveragetest-idmap.c:999 - OS_ForEachObject() OtherCount (10) == 9\n[ FAIL] 16.001 coveragetest-idmap.c:1067 - OS_ObjectIdIteratorInit(NULL, NULL, OS_OBJECT_TYPE_UNDEFINED, &iter) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)"
+  },
+  {
+   "id": "v10",
+   "built": true,
+   "status": "check",
+   "total": 765,
+   "failed": 5,
+   "fail_ids": [
+    "coveragetest-idmap.c:1067",
+    "coveragetest-idmap.c:529",
+    "coveragetest-idmap.c:735",
+    "coveragetest-idmap.c:825",
+    "coveragetest-idmap.c:999"
+   ],
+   "evidence": "[ FAIL] 05.009 coveragetest-idmap.c:529 - OS_ObjectIdGetById() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 06.017 coveragetest-idmap.c:825 - OS_ObjectIdTransactionInit(OS_LOCK_MODE_GLOBAL, OS_OBJECT_TYPE_UNDEFINED, &token) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)\n[ FAIL] 07.009 coveragetest-idmap.c:735 - OS_ObjectIdAllocate() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 12.004 coveragetest-idmap.c:999 - OS_ForEachObject() OtherCount (10) == 9\n[ FAIL] 16.001 coveragetest-idmap.c:1067 - OS_ObjectIdIteratorInit(NULL, NULL, OS_OBJECT_TYPE_UNDEFINED, &iter) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)"
+  },
+  {
+   "id": "v11",
+   "built": true,
+   "status": "check",
+   "total": 803,
+   "failed": 5,
+   "fail_ids": [
+    "coveragetest-idmap.c:1067",
+    "coveragetest-idmap.c:529",
+    "coveragetest-idmap.c:735",
+    "coveragetest-idmap.c:825",
+    "coveragetest-idmap.c:999"
+   ],
+   "evidence": "[ FAIL] 05.009 coveragetest-idmap.c:529 - OS_ObjectIdGetById() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 06.017 coveragetest-idmap.c:825 - OS_ObjectIdTransactionInit(OS_LOCK_MODE_GLOBAL, OS_OBJECT_TYPE_UNDEFINED, &token) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)\n[ FAIL] 07.009 coveragetest-idmap.c:735 - OS_ObjectIdAllocate() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 12.004 coveragetest-idmap.c:999 - OS_ForEachObject() OtherCount (11) == 9\n[ FAIL] 16.001 coveragetest-idmap.c:1067 - OS_ObjectIdIteratorInit(NULL, NULL, OS_OBJECT_TYPE_UNDEFINED, &iter) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)"
+  },
+  {
+   "id": "v12",
+   "built": true,
+   "status": "check",
+   "total": 803,
+   "failed": 5,
+   "fail_ids": [
+    "coveragetest-idmap.c:1067",
+    "coveragetest-idmap.c:529",
+    "coveragetest-idmap.c:735",
+    "coveragetest-idmap.c:825",
+    "coveragetest-idmap.c:999"
+   ],
+   "evidence": "[ FAIL] 05.009 coveragetest-idmap.c:529 - OS_ObjectIdGetById() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 06.017 coveragetest-idmap.c:825 - OS_ObjectIdTransactionInit(OS_LOCK_MODE_GLOBAL, OS_OBJECT_TYPE_UNDEFINED, &token) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)\n[ FAIL] 07.009 coveragetest-idmap.c:735 - OS_ObjectIdAllocate() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 12.004 coveragetest-idmap.c:999 - OS_ForEachObject() OtherCount (11) == 9\n[ FAIL] 16.001 coveragetest-idmap.c:1067 - OS_ObjectIdIteratorInit(NULL, NULL, OS_OBJECT_TYPE_UNDEFINED, &iter) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)"
+  },
+  {
+   "id": "v13",
+   "built": true,
+   "status": "check",
+   "total": 803,
+   "failed": 5,
+   "fail_ids": [
+    "coveragetest-idmap.c:1067",
+    "coveragetest-idmap.c:529",
+    "coveragetest-idmap.c:735",
+    "coveragetest-idmap.c:825",
+    "coveragetest-idmap.c:999"
+   ],
+   "evidence": "[ FAIL] 05.009 coveragetest-idmap.c:529 - OS_ObjectIdGetById() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 06.017 coveragetest-idmap.c:825 - OS_ObjectIdTransactionInit(OS_LOCK_MODE_GLOBAL, OS_OBJECT_TYPE_UNDEFINED, &token) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)\n[ FAIL] 07.009 coveragetest-idmap.c:735 - OS_ObjectIdAllocate() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 12.004 coveragetest-idmap.c:999 - OS_ForEachObject() OtherCount (11) == 9\n[ FAIL] 16.001 coveragetest-idmap.c:1067 - OS_ObjectIdIteratorInit(NULL, NULL, OS_OBJECT_TYPE_UNDEFINED, &iter) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)"
+  },
+  {
+   "id": "v14",
+   "built": true,
+   "status": "check",
+   "total": 803,
+   "failed": 5,
+   "fail_ids": [
+    "coveragetest-idmap.c:1067",
+    "coveragetest-idmap.c:529",
+    "coveragetest-idmap.c:735",
+    "coveragetest-idmap.c:825",
+    "coveragetest-idmap.c:999"
+   ],
+   "evidence": "[ FAIL] 05.009 coveragetest-idmap.c:529 - OS_ObjectIdGetById() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 06.017 coveragetest-idmap.c:825 - OS_ObjectIdTransactionInit(OS_LOCK_MODE_GLOBAL, OS_OBJECT_TYPE_UNDEFINED, &token) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)\n[ FAIL] 07.009 coveragetest-idmap.c:735 - OS_ObjectIdAllocate() (-16) == OS_ERR_INCORRECT_OBJ_TYPE\n[ FAIL] 12.004 coveragetest-idmap.c:999 - OS_ForEachObject() OtherCount (11) == 9\n[ FAIL] 16.001 coveragetest-idmap.c:1067 - OS_ObjectIdIteratorInit(NULL, NULL, OS_OBJECT_TYPE_UNDEFINED, &iter) (-16) == OS_ERR_INCORRECT_OBJ_TYPE (-36)"
+  }
+ ],
+ "seconds": 3.7
+}

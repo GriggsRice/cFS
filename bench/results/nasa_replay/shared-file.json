@@ -1,0 +1,47 @@
+{
+ "app": "osal",
+ "unit": "shared-file",
+ "candidate": "/bench/replay/shared-file/nasa_tests_24c86416.c",
+ "started": "2026-12-06 02:58:03",
+ "built": true,
+ "build_errors": "",
+ "run": {
+  "rc": 0,
+  "timeout": false,
+  "total": 67,
+  "passed": 67,
+  "failed": 0,
+  "summary": true,
+  "fail_lines": "",
+  "fail_ids": [],
+  "seconds": 0.0
+ },
+ "flaky": false,
+ "passes": true,
+ "coverage": {
+  "lines": 100.0,
+  "branches_taken": 100.0,
+  "branches_executed": 100.0
+ },
+ "versions": [
+  {
+   "id": "v01",
+   "built": true,
+   "status": "check",
+   "total": 67,
+   "failed": 8,
+   "fail_ids": [
+    "coveragetest-file.c:191",
+    "coveragetest-file.c:205",
+    "coveragetest-file.c:231",
+    "coveragetest-file.c:248",
+    "coveragetest-file.c:250",
+    "coveragetest-file.c:278",
+    "coveragetest-file.c:296",
+    "coveragetest-file.c:82"
+   ],
+   "evidence": "[ FAIL] 02.006 coveragetest-file.c:82 - OS_OpenCreate() (-14) == OS_ERROR (bad path)\n[ FAIL] 10.002 coveragetest-file.c:191 - OS_chmod(\"/cf/file\", 0) (0) == OS_ERROR (-1)\n[ FAIL] 11.002 coveragetest-file.c:205 - OS_stat(\"/cf/file\", &statbuf) (0) == OS_ERROR (-1)\n[ FAIL] 13.002 coveragetest-file.c:231 - OS_remove(\"/cf/file\") (0) == OS_ERROR (-1)\n[ FAIL] 14.003 coveragetest-file.c:248 - OS_rename(\"/cf/file1\", \"/cf/file2\") (0) == OS_ERROR (-1)\n[ FAIL] 14.004 coveragetest-file.c:250 - OS_rename(\"/cf/file1\", \"/cf/file2\") (0) == OS_ERROR (-1)\n[ FAIL] 15.006 coveragetest-file.c:278 - OS_cp(\"/cf/file1\", \"/cf/file2\") (0) == -666 (-666)\n[ FAIL] 16.003 coveragetest-file.c:296 - OS_mv(\"/cf/file1\", \"/cf/file2\") (0) == OS_ERROR (-1)"
+  }
+ ],
+ "seconds": 0.6
+}

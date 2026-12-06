@@ -1,0 +1,26 @@
+{
+ "app": "md",
+ "unit": "md_cmds",
+ "module": "apps/md",
+ "source": "fsw/src/md_cmds.c",
+ "test": "unit-test/md_cmds_tests.c",
+ "nasa_tests": "nasa_tests_bffa9c71.c",
+ "versions": [
+  {
+   "id": "v00",
+   "sha": "bffa9c719121e20f6b1ba35cc8f0ec5a82ba5dba",
+   "date": "2026-04-07",
+   "subject": "Whitespace and formatting changes (applied via clang-format); Fix #24, Adjust MD Files to Work with an EDS Build and Default COSMOS Packet Definition Files",
+   "test_changed": true,
+   "file": "bffa9c71.c"
+  },
+  {
+   "id": "v01",
+   "sha": "314f9433e5d413607e6db2759e71c045d4bab80d",
+   "date": "2026-10-27",
+   "subject": "Fix nasa#107, Remove assignments that are never used",
+   "test_changed": false,
+   "file": "314f9433.c"
+  }
+ ]
+}
