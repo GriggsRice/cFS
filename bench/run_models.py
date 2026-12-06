@@ -267,11 +267,12 @@ def keep(path, text):
     A file the container reads must never be rewritten with other content under the same name: Docker's file sharing
     on macOS can go on showing the container the old length for a while, which cuts the new content short.
     """
+    data = text.encode() if isinstance(text, str) else text
     stem, ext = os.path.splitext(path)
-    path = f"{stem}.{hashlib.sha1(text.encode()).hexdigest()[:10]}{ext}"
+    path = f"{stem}.{hashlib.sha1(data).hexdigest()[:10]}{ext}"
     if not os.path.exists(path):
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        open(path + ".part", "w").write(text)
+        open(path + ".part", "wb").write(data)
         os.replace(path + ".part", path)  # whole or not at all: the name promises the content
     return path
 
@@ -280,20 +281,33 @@ def run_scorer(app, unit, cand, out_path, extra=(), timeout=3600):
     """Runs scorer.py in the build container. `cand` is a test file under bench/, or "nasa" for NASA's own.
 
     A file lock keeps runs from sharing one build tree at the same time; a second tree (CFS_WORK_VOLUME) has its own lock.
-    Files named in `extra` are read inside the container: see keep() for the one rule about them.
+    Files named in `extra` are read inside the container: see keep() for the one rule about them. The test file is
+    handed over as a copy made with keep(), so it may be written again under its own name between runs.
     """
     vol = os.environ.get("CFS_WORK_VOLUME", "cfs-work")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     # The container writes to a name that has never existed and the result is moved into place afterwards: a scorer that
     # dies leaves no earlier result to be read as this one, and no file is created again under a name the host removed.
-    fresh = f"{out_path}.{os.getpid()}-{time.time_ns()}.part"
+    stamp = f"{os.getpid()}-{time.time_ns()}"
+    fresh = f"{out_path}.{stamp}.part"
+    if cand != "nasa":
+        cand = inbench(keep(os.path.join(BENCH, ".cache", "tests", "test.c"), open(cand, "rb").read()))
+    failed = lambda why: {"built": False, "build_errors": "scorer failed: " + why[-1500:], "scorer_failed": True}
     with open(os.path.join(BENCH, ".lock" if vol == "cfs-work" else f".lock-{vol}"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        cmd = ["docker", "run", "--rm", "-v", f"{CFS}:/src:ro", "-v", f"{BENCH}:/bench", "-v", f"{vol}:/work", IMAGE,
-               "python3", "/bench/scorer.py", app, unit, cand if cand == "nasa" else inbench(cand), inbench(fresh), *extra]
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
-    if not os.path.exists(fresh):
-        return {"built": False, "build_errors": "scorer failed: " + (p.stdout + p.stderr)[-1500:], "scorer_failed": True}
+        cmd = ["docker", "run", "--rm", "--name", f"cfs-scorer-{stamp}", "-v", f"{CFS}:/src:ro", "-v", f"{BENCH}:/bench", "-v", f"{vol}:/work", IMAGE,
+               "python3", "/bench/scorer.py", app, unit, cand, inbench(fresh), *extra]
+        try:
+            p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            # the timeout stops only the docker client: stop the container too, before the lock on its build tree is given up
+            subprocess.run(["docker", "kill", f"cfs-scorer-{stamp}"], capture_output=True)
+            return failed(f"no result within {timeout} seconds")
+    # the scorer writes its file even when it stops on an error, so the file alone does not show that it finished
+    if p.returncode or not os.path.exists(fresh):
+        if os.path.exists(fresh):
+            os.remove(fresh)
+        return failed(p.stdout + p.stderr)
     os.replace(fresh, out_path)
     return json.load(open(out_path))
 
@@ -442,20 +456,39 @@ def claude_chat(model, messages):
             "cost_usd": round((u.input_tokens * cin + wrote * cin * 1.25 + cached * cread + u.output_tokens * cout) / 1e6, 4)}
 
 
-def run_target(chat, model, tag, app, unit, variant="full", bug=None, source=None, versions=None):
+def result_dir(tag, unit, bug=None, subdir=None, **_):
+    """Where one run is kept: results/<tag>/[<subdir>/]<unit>, or <unit>@<bug> for a defect run."""
+    return os.path.join(BENCH, "results", tag, subdir or "", f"{unit}@{bug}" if bug else unit)
+
+
+def finished(d, variant):
+    """The record of a run that is already in d, or None. A tag holds one variant of a file, so asking for another is an error."""
+    done = os.path.join(d, "run.json")
+    if not os.path.exists(done):
+        return None
+    r = json.load(open(done))
+    if r.get("variant", "full") != variant:
+        raise SystemExit(f"{os.path.relpath(d, BENCH)} already holds a {r.get('variant', 'full')} run; use another tag for the {variant} variant")
+    return r
+
+
+def run_target(chat, model, tag, app, unit, variant="full", bug=None, source=None, versions=None, subdir=None):
     """One file for one model: prompt, reply, scoring, and repair rounds while the file does not pass.
 
     bug: a real bug's id; the model is shown the source with that bug put back (the defect runs).
     source, versions: another version of the file under test to write the tests against (a path under bench/), and the
     versions to run the finished tests against afterwards, as [{"id": ..., "path": ...}] (the replay runs).
+    subdir: a directory under the tag to keep the run in, so that it is not taken for an ordinary run of the same file.
     """
-    if bug:
-        variant, source, versions = "defect", faulty_source(app, unit, bug), [{"id": "fixed", "path": "present"}]
-    d = os.path.join(BENCH, "results", tag, f"{unit}@{bug}" if bug else unit)
-    os.makedirs(d, exist_ok=True)
+    variant = "defect" if bug else variant
+    d = result_dir(tag, unit, bug, subdir)
     done = os.path.join(d, "run.json")
-    if os.path.exists(done):
-        return json.load(open(done))
+    record = finished(d, variant)
+    if record:
+        return record
+    os.makedirs(d, exist_ok=True)
+    if bug:
+        source, versions = faulty_source(app, unit, bug), [{"id": "fixed", "path": "present"}]
     prompt = build_prompt(app, unit, variant, open(source, errors="replace").read() if source else None)
     messages = [{"role": "user", "content": prompt}]
     record = {"model": model, "app": app, "unit": unit, "variant": variant, "bug": bug, "prompt_chars": len(prompt), "attempts": []}
@@ -573,9 +606,9 @@ def drive(kind, model, tag, todo):
                 print(tag, "stopped by memory safety check", aborted[0], flush=True); break
             run_target(local_chat, model, tag, **job)
             if aborted:  # the model was unloaded part-way through this file, so its result is not a real score
-                name = job["unit"] + (f"@{job['bug']}" if job.get("bug") else "")
+                d = result_dir(tag, **job)
                 os.makedirs(os.path.join(BENCH, "results", "_aborted"), exist_ok=True)
-                os.rename(os.path.join(BENCH, "results", tag, name), os.path.join(BENCH, "results", "_aborted", f"{tag}_{name}_{int(time.time())}"))
+                os.rename(d, os.path.join(BENCH, "results", "_aborted", f"{tag}_{os.path.basename(d)}_{int(time.time())}"))
     finally:
         stop.set(); w.join()
         subprocess.run([LMS, "unload", "--all"], capture_output=True, timeout=120)

@@ -61,12 +61,14 @@ def target_paths(app, unit):
 
 def denied(rel, app, unit):
     """True for paths the model may not see."""
-    rel = os.path.normpath(rel).strip("/")
+    # Compared without regard to case: on a file system that ignores case (the macOS default) BENCH/ opens bench/.
+    rel = os.path.normpath(rel).strip("/").casefold()
     if any(part.startswith(".git") for part in rel.split("/")):
         return True
-    if rel == BENCH_REL or rel.startswith(BENCH_REL + "/"):  # the answer key: planted faults, real-bug patches, earlier results
+    hidden = BENCH_REL.casefold()
+    if rel == hidden or rel.startswith(hidden + "/"):  # the answer key: planted faults, real-bug patches, earlier results
         return True
-    if rel == target_paths(app, unit)[1]:
+    if rel == target_paths(app, unit)[1].casefold():
         return True
     # for apps whose prompt shows no test file from the same app, the tools do not show one either
     return app != "osal" and app not in rm.EXAMPLE and re.fullmatch(rf"apps/{re.escape(app)}/unit-test/[^/]*_tests\.c", rel) is not None
@@ -243,11 +245,12 @@ def chat(model, messages, deadline):
 
 
 def run_target(model, tag, app, unit, lean, chat=chat, variant="full"):
-    d = os.path.join(rm.BENCH, "results", tag, unit)
-    os.makedirs(d, exist_ok=True)
+    d = rm.result_dir(tag, unit)
     done = os.path.join(d, "run.json")
-    if os.path.exists(done):
-        return json.load(open(done))
+    record = rm.finished(d, variant)
+    if record:
+        return record
+    os.makedirs(d, exist_ok=True)
     prompt = build_prompt(app, unit, lean, variant)
     messages = [{"role": "user", "content": prompt}]
     start = time.time(); deadline = start + BUDGET

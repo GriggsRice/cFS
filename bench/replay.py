@@ -4,7 +4,8 @@ usage: replay.py plan [unit ...]            find, per file, the oldest version t
                                             the commits after it -> replay/<unit>.json and replay/<unit>/
        replay.py nasa [unit ...]            run NASA's tests of that oldest version through the later versions
        replay.py local|claude <model> <tag> [--variant coverage] [unit ...]
-                                            have a model write tests against the oldest version, then run them the same way
+                                            have a model write tests against the oldest version, then run them the same
+                                            way; kept in results/<tag>/replay/, apart from ordinary runs under the tag
        replay.py report <tag> ...           what each test file did at each later commit, next to NASA's
 
 The other measurements plant faults in, or put bugs back into, the very code the tests were written against. Here the
@@ -35,14 +36,20 @@ def paths(app, unit):
     return f"apps/{app}", f"fsw/src/{unit}.c", f"unit-test/{unit}_tests.c"
 
 
-def git(repo, *args):
-    return subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, errors="replace")
+def git(repo, *args, check=False):
+    p = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, errors="replace")
+    if check and p.returncode:
+        raise SystemExit(f"git {' '.join(args)} failed in {repo}: {p.stderr.strip()[:300]}")
+    return p
 
 
 def history_repo(module):
     """A repository holding the submodule's whole history."""
     sub = os.path.join(rm.CFS, module)
-    if git(sub, "rev-parse", "--is-shallow-repository").stdout.strip() == "false":
+    # an empty submodule directory would answer with the repository around it, and with that repository's commits
+    if os.path.realpath(git(sub, "rev-parse", "--show-toplevel").stdout.strip() or "/") != os.path.realpath(sub):
+        raise SystemExit(f"{sub} is not a checked-out submodule: run git submodule update --init --recursive, or point CFS_SRC at a tree that has it")
+    if git(sub, "rev-parse", "--is-shallow-repository", check=True).stdout.strip() == "false":
         return sub
     mirror = os.path.join(os.environ.get("CFS_HISTORY", ""), module.replace("/", "_") + ".git")
     if os.environ.get("CFS_HISTORY") and os.path.isdir(mirror):
@@ -53,10 +60,10 @@ def history_repo(module):
 def plan(app, unit):
     module, src, test = paths(app, unit)
     repo = history_repo(module)
-    head = git(os.path.join(rm.CFS, module), "rev-parse", "HEAD").stdout.strip()
+    head = git(os.path.join(rm.CFS, module), "rev-parse", "HEAD", check=True).stdout.strip()
     # Only the main line (first parents): the states the file really went through there, one after the other. Commits
     # on a branch that was merged later would show the file without changes the main line already had.
-    log = git(repo, "log", "--first-parent", "--reverse", "--date=short", "--format=%H%x09%ad%x09%P%x09%s", head, "--", src).stdout.splitlines()
+    log = git(repo, "log", "--first-parent", "--reverse", "--date=short", "--format=%H%x09%ad%x09%P%x09%s", head, "--", src, check=True).stdout.splitlines()
     commits = []
     for row in log:
         sha, date, parents, subject = row.split("\t", 3)
@@ -72,11 +79,14 @@ def plan(app, unit):
         commits.append({"sha": sha, "date": date, "subject": subject, "text": text.stdout, "tests": tests.stdout if tests.returncode == 0 else None,
                         "test_changed": test in changed.stdout.split("\n")})
     d = os.path.join(PLANS, unit)
-    if os.path.exists(os.path.join(PLANS, f"{unit}.json")):  # an earlier plan: it is replaced below, or dropped if there is nothing to replay now
-        os.remove(os.path.join(PLANS, f"{unit}.json"))
+
+    def nothing(why):
+        """There is nothing to replay for this file: says so, and takes away a plan left from an earlier run."""
+        if os.path.exists(os.path.join(PLANS, f"{unit}.json")):
+            os.remove(os.path.join(PLANS, f"{unit}.json"))
+        print(f"{unit:22s} {why}; no replay", flush=True)
     if not commits or commits[-1]["text"] != open(os.path.join(rm.CFS, module, src), errors="replace").read():
-        print(f"{unit:22s} history does not end at the present source; no replay", flush=True)
-        return
+        return nothing("history does not end at the present source")
     # walk back from the present while each version builds here and NASA's tests of the same commit pass against it
     first, scratch = len(commits), os.path.join(rm.BENCH, ".cache", "replay", unit)
     for i in range(len(commits) - 1, -1, -1):
@@ -94,8 +104,7 @@ def plan(app, unit):
         first = i
     kept = commits[first:]
     if len(kept) < 2:
-        print(f"{unit:22s} {len(commits):3d} versions in history, none before the present one works in this tree; no replay", flush=True)
-        return
+        return nothing(f"{len(commits):3d} versions in history, none before the present one works in this tree")
     versions, files = [], {f"nasa_tests_{kept[0]['sha'][:8]}.c": kept[0]["tests"]}
     for n, c in enumerate(kept):
         name = f"{c['sha'][:8]}.c"  # named by commit, so a name never comes to hold other content
@@ -143,7 +152,7 @@ def outcome(tag, unit):
         path = os.path.join(rm.BENCH, "results", "nasa_replay", f"{unit}.json")
         s = json.load(open(path)) if os.path.exists(path) else {}
         return (bool(s.get("passes")), s.get("versions") or []) if s else None
-    path = os.path.join(rm.BENCH, "results", tag, unit, "run.json")
+    path = os.path.join(rm.result_dir(tag, unit, subdir="replay"), "run.json")
     if not os.path.exists(path):
         return None
     a = json.load(open(path))["attempts"][-1]
@@ -154,9 +163,13 @@ def alarms(versions):
     """Where a test file first objects to the moving source, and whether each objection later goes away.
 
     Returns (repaired, lasting): lists of version ids. A failure is followed check by check; a run that crashes,
-    hangs or does not build counts as one failure of the whole file.
+    hangs or does not build counts as one failure of the whole file, and says nothing about single checks, so the
+    checks that were failing before it are taken to be failing still.
     """
-    failing = [set(v.get("fail_ids") or []) | ({"(whole file)"} if v.get("status") in ("crash", "timeout", "no_build") else set()) for v in versions]
+    failing = []
+    for v in versions:
+        whole = v.get("status") in ("crash", "timeout", "no_build")
+        failing.append((failing[-1] - {"(whole file)"} if failing else set()) | {"(whole file)"} if whole else set(v.get("fail_ids") or []))
     repaired, lasting = set(), set()
     for i, now in enumerate(failing):
         for check in now - (failing[i - 1] if i else set()):  # starts failing at this version
@@ -214,7 +227,7 @@ def main():
         todo = []
         for p in plans(units):
             source, later = start_and_later(p)
-            todo.append(dict(app=p["app"], unit=p["unit"], variant=opts["variant"], source=source, versions=later))
+            todo.append(dict(app=p["app"], unit=p["unit"], variant=opts["variant"], source=source, versions=later, subdir="replay"))
         rm.drive(args[0], args[1], args[2], todo)
     else:
         raise SystemExit(__doc__)

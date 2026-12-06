@@ -87,7 +87,7 @@ def analyze(run, faults):
             pairs[got[i] == "killed", nasa[i] == "killed"] += 1
             if got[i] == "killed":
                 how[reasons[i] or "not recorded"] += 1
-    print(f"files {len(files)}: tests pass for {passed}" + (f", {flaky} of them only some of the time" if flaky else "") +
+    print(f"files {len(files)}: tests pass for {passed}" + (f" ({flaky} more passed only some of the time, and count as not passing)" if flaky else "") +
           f"; at least as many faults detected as NASA's tests for {parity}")
     if no_result:
         print(f"  ({no_result} passing files have no result for {faults}/: run evaluate.py --rescore)")
@@ -140,6 +140,10 @@ def defect(tag):
     for f in sorted(glob.glob(os.path.join(rm.BENCH, "results", tag, "*@*", "run.json"))):
         r = json.load(open(f)); a = r["attempts"][-1]; d = a.get("defect") or {}
         nasa = (json.load(open(os.path.join(rm.BENCH, "results", "nasa", f"{r['unit']}.json"))).get("real_bugs") or {}).get(r["bug"], "?")
+        if a.get("error") or a.get("scorer_failed"):  # the run broke down: that says nothing about the model, so it is not counted
+            print(f"{r['unit']:22s} {r['bug']:30s} not counted: the run did not finish ({'scorer failed' if a.get('scorer_failed') else a['error'][:60]}); delete its directory to run it again")
+            tot["broken"] += 1
+            continue
         tot["n"] += 1
         if not d.get("comparable"):
             print(f"{r['unit']:22s} {r['bug']:30s} no usable test file ({d.get('status_faulty') or 'no reply'})")
@@ -151,9 +155,9 @@ def defect(tag):
         by_fix[bugs[r["bug"]]["commit"]].append(found)
         print(f"{r['unit']:22s} {r['bug']:30s} {len(d['found']):5d} {d['found_flagged']:7d} {len(d['enshrined']):9d} {len(d['false_alarms']):12d}  {nasa}")
     if not tot["n"]:
-        return print("no defect runs under this tag")
+        return print("no finished defect runs under this tag")
     t = tot
-    print(f"TOTAL {t['n']} bugs, {t['usable']} with a usable test file")
+    print(f"TOTAL {t['n']} bugs, {t['usable']} with a usable test file" + (f" ({t['broken']} more runs did not finish and are not counted)" if t["broken"] else ""))
     print(f"  found (a check fails on the faulty source and passes on the fixed one): {t['found']}; of those, marked by the model as a suspected defect: {t['flagged']}")
     print(f"  written into the tests (a check passes on the faulty source and fails on the fixed one): {t['enshrined']}")
     print(f"  neither (the tests pass either way): {t['silent']};  checks that fail on both sources: {t['false']}")
